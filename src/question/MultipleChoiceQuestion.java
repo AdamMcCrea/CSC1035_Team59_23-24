@@ -7,6 +7,7 @@ import java.util.Objects;
 public class MultipleChoiceQuestion extends AbstractQuestion {
 
     static boolean isValidOptions(String NOptions){
+
         try {
             if(Objects.equals(NOptions, "")){
                 throw new IllegalArgumentException();

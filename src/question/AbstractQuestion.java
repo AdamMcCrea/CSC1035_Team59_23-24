@@ -4,24 +4,17 @@ import java.util.InputMismatchException;
 import java.util.Objects;
 
 public abstract class AbstractQuestion implements Question{
-    static boolean isValidId(int NId)
-    {
-
-        try{
-            if(NId <= 0){
-                throw new IllegalArgumentException();
-            }
-            return true;
-        }catch (IllegalArgumentException | InputMismatchException e){
-            return false;
-        }
-    }
 
     static boolean isValidDescription(String NDescription){
         try{
             if(Objects.equals(NDescription, "")){
                 throw new IllegalArgumentException();
             }
+            //making sure description only contains letters, question marks and backslashed (for \n)
+            for(char c : NDescription.toCharArray())
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 63 || c == 92)){
+                    throw new IllegalArgumentException();
+                }
             return true;
         }catch (InputMismatchException | IllegalArgumentException e){
             return false;
