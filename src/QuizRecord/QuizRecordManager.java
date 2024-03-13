@@ -1,4 +1,4 @@
-package QuizRecord;
+package src.QuizRecord;
 
 import java.io.IOException;
 

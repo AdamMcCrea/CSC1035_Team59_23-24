@@ -1,8 +1,8 @@
-package QuizRecord;
+package src.QuizRecord;
 
 import java.io.IOException;
 
-//public class QuizRecord.QuizRecord implements Serializable {
+//public class src.QuizRecord.src.QuizRecord implements Serializable {
 //
 //}
 
