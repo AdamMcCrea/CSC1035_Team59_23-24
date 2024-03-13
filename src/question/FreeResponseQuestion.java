@@ -24,8 +24,8 @@ public class FreeResponseQuestion extends AbstractQuestion{
     public void setAnswer(String NAnswer){
         this.answer = NAnswer;
     }
-    private FreeResponseQuestion(int NId, String NDescription, Type NType, String NAnswer){
-        super.setAll(NId, NDescription, NType);
+    private FreeResponseQuestion(String NDescription, Type NType, String NAnswer){
+        super.setAll(NDescription, NType);
         this.answer = NAnswer;
     }
     static FreeResponseQuestion getInstance(int NId, String NDescription, Type NType, String NAnswer){

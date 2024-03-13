@@ -54,7 +54,7 @@ public abstract class AbstractQuestion implements Question{
         return this.getDescription();
     }
 
-    public void setAll(int Nid, String NDescription, Type NType){
+    public void setAll(String NDescription, Type NType){
         this.id = hashCode();
         this.description = NDescription;
         this.type = NType;
