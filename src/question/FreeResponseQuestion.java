@@ -34,9 +34,13 @@ public class FreeResponseQuestion extends AbstractQuestion{
         super.setAll(NDescription, NType);
         this.answer = NAnswer;
     }
-    static FreeResponseQuestion getInstance(int NId, String NDescription, Type NType, String NAnswer){
-        //checks if input is valid (uses superclass' isValid() method), if valid, object created
-        return null;
+    static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
+        if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
+            return new FreeResponseQuestion(NDescription, NType, NAnswer);
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
     }
     public boolean checkAnswer(String response){
         //checks if answer is equal to the response, returns true if so, false if not

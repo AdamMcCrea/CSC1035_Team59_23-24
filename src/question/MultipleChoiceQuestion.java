@@ -32,9 +32,9 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
         }
     }
 
-    static boolean isValidAnswers(List<String> NAnswers, String Noptions){
+    static boolean isValidAnswers(List<String> NAnswers, String NOptions){
         //iterating through NOptions to find number of questions by finding number of lines-1
-        List<String> optionsList = List.of(Noptions.split("\n"));
+        List<String> optionsList = List.of(NOptions.split("\n"));
         try{
             if(NAnswers.size() < 2 || NAnswers.size() > optionsList.size() - 1){
                 throw new IllegalArgumentException();
@@ -70,10 +70,13 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
         this.answers = NAnswers;
     }
 
-    static MultipleChoiceQuestion getInstance(int Nid, String NDescription, Type NType, String NOptions, List<String>
-            NAnswers) {
-        //checks if input is valid using isValid methods, creates an object if so
-        return null;
+    static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
+        if(isValidDescription(NDescription) && isValidOptions(NOptions) && isValidAnswers(NAnswers, NOptions)){
+            return new MultipleChoiceQuestion(NDescription, NType, NOptions, NAnswers);
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
     }
     public boolean checkAnswer(String response){
         //checks if inputted response is in answer list, returns true if so
