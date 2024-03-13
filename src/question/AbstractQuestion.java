@@ -7,9 +7,9 @@ public abstract class AbstractQuestion implements Question{
         return false;
     }
 
-    int id;
-    String description;
-    Type type;
+    private int id;
+    private String description;
+    private Type type;
 
     public int getId() {
         return this.id;
