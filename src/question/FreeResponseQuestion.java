@@ -43,12 +43,7 @@ public class FreeResponseQuestion extends AbstractQuestion{
         }
     }
     public boolean checkAnswer(String response){
-        //checks if answer is equal to the response, returns true if so, false if not
-    return false;
+        return response.equalsIgnoreCase(this.answer);
     }
 
-    public boolean equals(FreeResponseQuestion question) {
-        //checks if 2 free response questions are the same, returns true if so
-        return false;
-    }
 }

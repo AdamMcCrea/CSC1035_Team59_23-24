@@ -64,5 +64,15 @@ public abstract class AbstractQuestion implements Question{
         return Objects.hash(description);
     }
 
+    public boolean equals(Question question){
+        if(this == question){
+            return true;
+        }
+        else if(question == null || getClass() != question.getClass()){
+            return false;
+        }
+        AbstractQuestion that = (AbstractQuestion) question;
+        return Objects.equals(description, that.description);
+    }
 
 }

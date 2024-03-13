@@ -79,14 +79,16 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
         }
     }
     public boolean checkAnswer(String response){
-        //checks if inputted response is in answer list, returns true if so
-        return false;
+        boolean correct = false;
+        for(int i = 0; i < this.getAnswers().size(); i++){
+            if (this.getAnswers().get(i).equalsIgnoreCase(response)) {
+                correct = true;
+                break;
+            }
+        }
+        return correct;
+    }
 
-    }
-    public boolean equals(MultipleChoiceQuestion question){
-        //checks if inputted multiple choice question is the same as the existing question, returns true if so
-        return false;
-    }
 
 }
 
