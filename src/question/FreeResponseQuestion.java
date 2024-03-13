@@ -11,6 +11,12 @@ public class FreeResponseQuestion extends AbstractQuestion{
             if(Objects.equals(NAnswer, "")){
                 throw new IllegalArgumentException();
             }
+            //making sure answer does not contain special characters, only letters and numbers
+            for(char c : NAnswer.toCharArray())
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 32 || c <= 9)){
+                    throw new IllegalArgumentException();
+
+            }
             return true;
         }catch (IllegalArgumentException |InputMismatchException e){
             return false;

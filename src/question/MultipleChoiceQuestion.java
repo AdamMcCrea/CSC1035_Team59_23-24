@@ -7,11 +7,25 @@ import java.util.Objects;
 public class MultipleChoiceQuestion extends AbstractQuestion {
 
     static boolean isValidOptions(String NOptions){
-
+        //iterating through NOptions to find number of options by finding number of lines
+        List<String> optionsList = List.of(NOptions.split("\n"));
         try {
             if(Objects.equals(NOptions, "")){
                 throw new IllegalArgumentException();
             }
+            /*
+             checking n.o. options does not exceed 26 as options listed from a-z and does not subceed 2 as it must be
+             multiple choice
+             */
+            else if (optionsList.size() < 2 || optionsList.size() > 26){
+                throw new IllegalArgumentException();
+            }
+
+            //making sure options only contains letters, numbers and backslashes (for \n)
+            for(char c : NOptions.toCharArray())
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 92 || c == 32 || c <= 9)){
+                    throw new IllegalArgumentException();
+                }
             return true;
         }catch (InputMismatchException | IllegalArgumentException e){
             return false;
@@ -50,8 +64,8 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
         this.options = NOptions;
     }
 
-    private MultipleChoiceQuestion(int Nid, String NDescription, Type NType, String NOptions, List<String> NAnswers) {
-        super.setAll(Nid, NDescription, NType);
+    private MultipleChoiceQuestion(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
+        super.setAll(NDescription, NType);
         this.options = NOptions;
         this.answers = NAnswers;
     }

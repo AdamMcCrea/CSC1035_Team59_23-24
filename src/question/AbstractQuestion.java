@@ -12,7 +12,7 @@ public abstract class AbstractQuestion implements Question{
             }
             //making sure description only contains letters, question marks and backslashed (for \n)
             for(char c : NDescription.toCharArray())
-                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 63 || c == 92)){
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 63 || c == 32 || c <= 9)){
                     throw new IllegalArgumentException();
                 }
             return true;
