@@ -1,4 +1,4 @@
-package question;
+package src.question;
 
 public class AbstractQuestion {
 }
