@@ -1,21 +1,33 @@
 package src.question;
 
+import java.util.InputMismatchException;
+import java.util.Objects;
+
 public abstract class AbstractQuestion implements Question{
     static boolean isValidId(int NId)
     {
-        //checks if id parameter will create valid object
-        return false;
+
+        try{
+            if(NId <= 0){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (IllegalArgumentException | InputMismatchException e){
+            return false;
+        }
     }
 
     static boolean isValidDescription(String NDescription){
-        //checks if description parameter will create a valid object
-        return false;
+        try{
+            if(Objects.equals(NDescription, "")){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (InputMismatchException | IllegalArgumentException e){
+            return false;
+        }
     }
 
-    static boolean isValidType(Type NType){
-        //checks if description parameter will create a valid object
-        return false;
-    }
 
     private int id;
     private String description;
@@ -50,9 +62,13 @@ public abstract class AbstractQuestion implements Question{
     }
 
     public void setAll(int Nid, String NDescription, Type NType){
-        this.id = Nid;
+        this.id = hashCode();
         this.description = NDescription;
         this.type = NType;
+    }
+
+    public int hashCode(){
+        return Objects.hash(description);
     }
 
 

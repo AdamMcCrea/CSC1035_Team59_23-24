@@ -11,4 +11,5 @@ public interface Question {
     public void setId(int NId);
     public void setDescription(String NDescription);
     public void setType(Type NType);
+    public int hashCode();
 }

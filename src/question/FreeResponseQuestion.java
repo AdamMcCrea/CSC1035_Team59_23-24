@@ -1,12 +1,20 @@
 package src.question;
 
 import javax.print.attribute.standard.MediaSize;
+import java.util.InputMismatchException;
+import java.util.Objects;
 
 public class FreeResponseQuestion extends AbstractQuestion{
 
     static boolean isValidAnswer(String NAnswer){
-        //checks if description parameter will create a valid object
-        return false;
+        try{
+            if(Objects.equals(NAnswer, "")){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (IllegalArgumentException |InputMismatchException e){
+            return false;
+        }
     }
     private String answer;
 

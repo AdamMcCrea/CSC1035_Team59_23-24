@@ -1,9 +1,35 @@
 package src.question;
 
-import javax.print.attribute.standard.MediaSize;
+import java.util.InputMismatchException;
 import java.util.List;
+import java.util.Objects;
 
 public class MultipleChoiceQuestion extends AbstractQuestion {
+
+    static boolean isValidOptions(String NOptions){
+        try {
+            if(Objects.equals(NOptions, "")){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (InputMismatchException | IllegalArgumentException e){
+            return false;
+        }
+    }
+
+    static boolean isValidAnswers(List<String> NAnswers, String Noptions){
+        //iterating through NOptions to find number of questions by finding number of lines-1
+        List<String> optionsList = List.of(Noptions.split("\n"));
+        try{
+            if(NAnswers.size() < 2 || NAnswers.size() > optionsList.size() - 1){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (IllegalArgumentException | InputMismatchException e){
+            return false;
+        }
+    }
+
     private String options;
     private List<String> answers;
 
