@@ -1,9 +1,19 @@
 package src.question;
 
 public abstract class AbstractQuestion implements Question{
-    static boolean isValid()
+    static boolean isValidId(int NId)
     {
-        //checks if parameters will create valid object
+        //checks if id parameter will create valid object
+        return false;
+    }
+
+    static boolean isValidDescription(String NDescription){
+        //checks if description parameter will create a valid object
+        return false;
+    }
+
+    static boolean isValidType(Type NType){
+        //checks if description parameter will create a valid object
         return false;
     }
 
@@ -38,5 +48,12 @@ public abstract class AbstractQuestion implements Question{
     public String toString(){
         return this.getDescription();
     }
+
+    public void setAll(int Nid, String NDescription, Type NType){
+        this.id = Nid;
+        this.description = NDescription;
+        this.type = NType;
+    }
+
 
 }
