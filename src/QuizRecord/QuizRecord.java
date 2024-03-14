@@ -1,22 +1,23 @@
 package src.QuizRecord;
 
-import java.io.IOException;
+import src.question.Question;
 
-//public class src.QuizRecord.src.QuizRecord implements Serializable {
-//
-//}
+import java.io.IOException;
+import java.util.List;
 
 public interface QuizRecord {
-    void readQuestions() throws IOException, ClassNotFoundException;
-    void addQuestion(String questionText, String option1, String option2, String option3, String option4, int correctOption) throws IOException;
+    // File Reading Methods ---------
+    void loadQuestions() throws IOException, ClassNotFoundException;
     void writeQuestions() throws IOException;
-    void readUsers() throws IOException, ClassNotFoundException;
-    void addUser(String username) throws IOException;
+    void loadUsers() throws IOException, ClassNotFoundException;
     void writeUsers() throws IOException;
-    void removeQuestion(String questionID) throws IOException;
-    void removeUser(String username) throws IOException;
-    void modifyQuestion(String questionID, String newQuestionText, String newOption1, String newOption2, String newOption3, String newOption4, int newCorrectOption) throws IOException;
-    void modifyUser(String username, String newUsername) throws IOException;
-    void listQuestions();
-    void listUsers();
+    // List Access Methods ---------
+    List<Question> getQuestions();
+    List<User> getUsers();
+    void addQuestion(Question question);
+    void removeQuestion(String questionID);
+    void addUser(User user);
+    void removeUser(User user);
+    void modifyQuestion(String questionID, Question newQuestion);
+    void modifyUser(String username, User newUser);
 }
