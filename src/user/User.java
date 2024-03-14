@@ -1,3 +1,5 @@
+package src.user;
+
 import java.io.File;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -13,9 +15,9 @@ public class User {
     public void addUser(String username) {
         if (!userScores.containsKey(username)) {
             userScores.put(username, 0);
-            System.out.println("User" + username + "successfully added");
+            System.out.println("src.user.User" + username + "successfully added");
         } else {
-            System.out.println("User already exists. Please change to another username.");
+            System.out.println("src.user.User already exists. Please change to another username.");
         }
     }
     private String Username;
