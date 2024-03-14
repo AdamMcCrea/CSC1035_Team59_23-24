@@ -13,5 +13,6 @@ public interface Question {
     void setType(Type NType);
     int hashCode();
     String getAnswer();
+    boolean checkAnswer();
 
 }

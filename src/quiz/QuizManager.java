@@ -2,10 +2,7 @@ package src.quiz;
 
 import src.question.Question;
 
-import java.util.ArrayList;
-import java.util.InputMismatchException;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class QuizImpl implements Quiz{
     static boolean isValidId(int NId){
@@ -109,11 +106,19 @@ public class QuizImpl implements Quiz{
         return this.questionList.size();
     }
     public void addGiven(int index, String response){
-        //adds response to givenList in same position as corresponding question in questionList
+        this.givenList.set(index, response);
 
     }
     public void takeQuiz(){
-        //iterates through the questions in the quiz, allowing the user to answer them and giving summary at end
+        Scanner s = new Scanner(System.in);
+        for(int i = 0; i < this.questionList.size(); i++){
+            Question current = this.questionList.get(i);
+            System.out.println((i + 1) + " " + current);
+            System.out.println("\n> ");
+            String response = s.nextLine();
+            current.c
+
+        }
     }
     static Quiz getInstance(int NId, List<Question> NQuestionList){
         if(isValidId(NId) && isValidQuestionList(NQuestionList)){
