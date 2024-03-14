@@ -1,0 +1,97 @@
+package src.quiz;
+
+import src.question.Question;
+
+import java.util.InputMismatchException;
+import java.util.List;
+
+public class QuizManager implements Quiz{
+    static boolean isValidId(int NId){
+        try{
+            if(NId <= 0){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (IllegalArgumentException | InputMismatchException e){
+            return false;
+        }
+    }
+
+    static boolean isValidQuestionList(List<Question> NQuestionList){
+        try {
+            if(NQuestionList.isEmpty()){
+                throw new IllegalArgumentException();
+            }
+            if(NQuestionList.size() < 20){
+                throw new IllegalArgumentException();
+            }
+            return true;
+        }catch (IllegalArgumentException | InputMismatchException e){
+            return false;
+        }
+    }
+
+    private int id;
+    private List<Question> questionList;
+    private List<String> givenList;
+    private int score;
+    private float timeTaken;
+    private boolean passed;
+
+    public int getId() {
+        return id;
+    }
+    public List<Question> getQuestionList() {
+        return questionList;
+    }
+    public List<String> getGivenList() {
+        return givenList;
+    }
+    public int getScore() {
+        return score;
+    }
+    public float getTimeTaken() {
+        return timeTaken;
+    }
+    public boolean getPassed() {
+        return false;
+    }
+
+    public void setId(int NId) {
+        this.id = NId;
+    }
+    public void setQuestionList(List<Question> NQuestionList) {
+        this.questionList = NQuestionList;
+    }
+    public void setGivenList(List<String> NGivenList){
+        this.givenList = NGivenList;
+    }
+    public void setScore(int NScore) {
+        this.score = NScore;
+    }
+    public void setTimeTaken(float NTimeTaken) {
+        this.timeTaken = NTimeTaken;
+    }
+    public void setPassed(boolean NPassed) {
+        this.passed = NPassed;
+    }
+
+    public String toString(){
+        return "";
+    }
+
+    public void incScore(){
+        //increments score
+    }
+    public int getLength(){
+        //returns length of quiz
+        return 0;
+    }
+    public void addGiven(int index, String response){
+        //adds response to givenList in same position as corresponding question in questionList
+
+    }
+    public void takeQuiz(){
+        //iterates through the questions in the quiz, allowing the user to answer them and giving summary at end
+    }
+}
