@@ -17,7 +17,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
              checking n.o. options does not exceed 26 as options listed from a-z and does not subceed 2 as it must be
              multiple choice
              */
-            else if (optionsList.size() < 2 || optionsList.size() > 26){
+            if (optionsList.size() < 2 || optionsList.size() > 26){
                 throw new IllegalArgumentException();
             }
 
