@@ -25,5 +25,6 @@ public interface Quiz {
     int getLength();
     void addGiven(int index, String answer);
     void takeQuiz();
+    void retakeQuiz();
 
 }

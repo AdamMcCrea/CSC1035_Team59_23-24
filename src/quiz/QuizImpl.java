@@ -141,6 +141,13 @@ public class QuizImpl implements Quiz{
         }
         System.out.println(this);
     }
+    public void retakeQuiz(){
+        this.score = 0;
+        this.timeTaken = 0;
+        this.givenList = new ArrayList<>();
+        this.passed = false;
+        takeQuiz();
+    }
     static Quiz getInstance(int NId, List<Question> NQuestionList){
         if(isValidId(NId) && isValidQuestionList(NQuestionList)){
             return new QuizImpl(NId, NQuestionList);
