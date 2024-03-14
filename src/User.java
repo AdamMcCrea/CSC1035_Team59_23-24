@@ -1,4 +1,5 @@
 import java.io.File;
+import java.nio.file.Files;
 import java.util.ArrayList;
 
 public class User {
@@ -32,7 +33,7 @@ public class User {
 
     }
 
-    public File generatePenPaperFiles() {
+    public Files generatePenPaperFiles() {
 
     }
 }
