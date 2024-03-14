@@ -93,11 +93,10 @@ public class QuizManager implements Quiz{
     }
 
     public void incScore(){
-        //increments score
+        this.score += 1;
     }
     public int getLength(){
-        //returns length of quiz
-        return 0;
+        return this.questionList.size();
     }
     public void addGiven(int index, String response){
         //adds response to givenList in same position as corresponding question in questionList
