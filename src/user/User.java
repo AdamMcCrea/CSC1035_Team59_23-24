@@ -1,8 +1,25 @@
+package src.user;
+
 import java.io.File;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 
 public class User {
+    private HashMap<String, Integer> userScores;
+
+    private User() {
+        userScores = new HashMap<>();
+    }
+    public void addUser(String username) {
+        if (!userScores.containsKey(username)) {
+            userScores.put(username, 0);
+            System.out.println("src.user.User" + username + "successfully added");
+        } else {
+            System.out.println("src.user.User already exists. Please change to another username.");
+        }
+    }
     private String Username;
     private ArrayList<quizQuestion> correct;
     private ArrayList<quizQuestion> incorrect;
