@@ -55,7 +55,7 @@ public class QuizManager implements Quiz{
         return timeTaken;
     }
     public boolean getPassed() {
-        return false;
+        return passed;
     }
 
     public void setId(int NId) {
