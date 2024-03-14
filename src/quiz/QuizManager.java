@@ -77,6 +77,19 @@ public class QuizManager implements Quiz{
     }
 
     public String toString(){
+        String summary = "Scored " + this.score + " out of " + this.getLength() + "\n";
+        /*Iterating through each question in list, adding to summary if incorrect, will be incorrect if nothing added
+        to givenList
+         */
+        for (int i = 0; i < this.questionList.size(); i++){
+            if(this.givenList.get(i) != ""){
+                summary = summary + this.questionList.get(i) + "\n";
+                summary = summary + "Response Given > " + this.givenList.get(i) + "\n";
+                summary = summary + "Correct Answer > " + this.questionList.get(i);
+            }
+
+
+        }
         return "";
     }
 
