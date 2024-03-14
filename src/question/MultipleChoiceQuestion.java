@@ -48,9 +48,10 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
     private String options;
     private List<String> answers;
 
-    public List<String> getAnswers() {
+    public List<String> getAnswerList() {
         return this.answers;
     }
+    public String getAnswer(){ return this.answers.toString();}
 
     public String getOptions() {
         return options;
@@ -80,8 +81,8 @@ public class MultipleChoiceQuestion extends AbstractQuestion {
     }
     public boolean checkAnswer(String response){
         boolean correct = false;
-        for(int i = 0; i < this.getAnswers().size(); i++){
-            if (this.getAnswers().get(i).equalsIgnoreCase(response)) {
+        for(int i = 0; i < this.getAnswerList().size(); i++){
+            if (this.getAnswerList().get(i).equalsIgnoreCase(response)) {
                 correct = true;
                 break;
             }
