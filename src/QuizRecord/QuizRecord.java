@@ -1,6 +1,7 @@
 package src.QuizRecord;
 
 import src.question.Question;
+import src.user.User;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,9 +16,9 @@ public interface QuizRecord {
     List<Question> getQuestions();
     List<User> getUsers();
     void addQuestion(Question question);
-    void removeQuestion(String questionID);
+    void removeQuestion(int questionID);
     void addUser(User user);
     void removeUser(User user);
-    void modifyQuestion(String questionID, Question newQuestion);
+    void modifyQuestion(int questionID, Question newQuestion);
     void modifyUser(String username, User newUser);
 }
