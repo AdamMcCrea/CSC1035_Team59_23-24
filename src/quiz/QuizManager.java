@@ -2,11 +2,12 @@ package src.quiz;
 
 import src.question.Question;
 
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Objects;
 
-public class QuizManager implements Quiz{
+public class QuizImpl implements Quiz{
     static boolean isValidId(int NId){
         try{
             if(NId <= 0){
@@ -38,6 +39,15 @@ public class QuizManager implements Quiz{
     private int score;
     private float timeTaken;
     private boolean passed;
+
+    private QuizImpl(int NId, List<Question> NQuestionList){
+        this.id = NId;
+        this.questionList = NQuestionList;
+        this.givenList = new ArrayList<>();
+        this.score = 0;
+        this.timeTaken = 0.0f;
+        this.passed = false;
+    }
 
     public int getId() {
         return id;
@@ -104,5 +114,13 @@ public class QuizManager implements Quiz{
     }
     public void takeQuiz(){
         //iterates through the questions in the quiz, allowing the user to answer them and giving summary at end
+    }
+    static Quiz getInstance(int NId, List<Question> NQuestionList){
+        if(isValidId(NId) && isValidQuestionList(NQuestionList)){
+            return new QuizImpl(NId, NQuestionList);
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
     }
 }
