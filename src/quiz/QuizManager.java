@@ -4,6 +4,7 @@ import src.question.Question;
 
 import java.util.InputMismatchException;
 import java.util.List;
+import java.util.Objects;
 
 public class QuizManager implements Quiz{
     static boolean isValidId(int NId){
@@ -77,20 +78,18 @@ public class QuizManager implements Quiz{
     }
 
     public String toString(){
-        String summary = "Scored " + this.score + " out of " + this.getLength() + "\n";
+        StringBuilder summary = new StringBuilder("Scored " + this.score + " out of " + this.getLength() + "\n");
         /*Iterating through each question in list, adding to summary if incorrect, will be incorrect if nothing added
         to givenList
          */
         for (int i = 0; i < this.questionList.size(); i++){
-            if(this.givenList.get(i) != ""){
-                summary = summary + this.questionList.get(i) + "\n";
-                summary = summary + "Response Given > " + this.givenList.get(i) + "\n";
-                summary = summary + "Correct Answer > " + this.questionList.get(i);
+            if(!Objects.equals(this.givenList.get(i), "")){
+                summary.append(this.questionList.get(i)).append("\n");
+                summary.append("Response Given > ").append(this.givenList.get(i)).append("\n");
+                summary.append("Correct Answer > ").append(this.questionList.get(i).getAnswer());
             }
-
-
         }
-        return "";
+        return summary.toString();
     }
 
     public void incScore(){
