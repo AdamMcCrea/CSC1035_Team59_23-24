@@ -1,5 +1,9 @@
 package src.question;
 
+/**
+ * This is the interface for the Question classes, defining which methods can be accessed by external classes and
+ * defining the type enum
+ */
 public interface Question {
     enum Type{
         MULTIPLECHOICE,
