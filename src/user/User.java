@@ -5,6 +5,7 @@ import question.Question;
 import java.io.File;
 import java.nio.file.Files;
 import java.util.*;
+import java.util.regex.Pattern;
 
 
 public class User {
@@ -73,8 +74,16 @@ public class User {
     }
 
     public void updateCheck() {
-        //check the file of questions and update the lists containing the questions accordingly
-
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        allQuestions.addAll(correct);
+        allQuestions.addAll(incorrect);
+        allQuestions.addAll(notSeen);
+        /*
+        1. needs to check if any questions from the questions file are not in allQuestions
+           - if any are missing add them to notSeen list
+        2. need to check if any questions have been removed from the question file but not allQuestions
+           - if any have been removed, check each list until the question is found and remove it
+         */
     }
 
     public String generateTable() {
