@@ -5,8 +5,22 @@ import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.Objects;
 
+/**
+ * This subclass is used to create FreeResponse Question objects which are directly answered by the user, it inherits
+ * the attributes and methods in the AbstractQuestion class to create a specialised type of question, this class is also
+ * serializable, so it can be stored
+ */
 public class FreeResponseQuestion extends AbstractQuestion implements Serializable {
 
+    /**
+     * This static method checks if the inputted Answer would create a valid FreeResponseQuestion object by making sure
+     * it is not null and only contains letters and numbers. This method will be called before a Question object is
+     * created, to ensure an object can be created, and thus is static
+     * @param NAnswer - the answer attribute of the new Question object
+     * @return - true if the answer parameter is valid, false if not
+     * @throws IllegalArgumentException - if the answer parameter is not valid
+     * @throws InputMismatchException - if the answer attribute is not a string
+     */
     static boolean isValidAnswer(String NAnswer){
         try{
             if(Objects.equals(NAnswer, "")){
@@ -24,17 +38,46 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
         }
     }
     private String answer;
-@Override
+
+    /**
+     * Used to return the value of the answer attribute, overrides
+     * @return - the answer attribute of the object
+     */
+    @Override
     public String getAnswer() {
         return answer;
     }
+
+    /**
+     * Used to set the value of the object's answer attribute to the parameter
+     * @param NAnswer - the new value of the answer attribute
+     */
     public void setAnswer(String NAnswer){
         this.answer = NAnswer;
     }
+
+    /**
+     * The constructor method, used to create an object of this class, this is private as it is called through the
+     * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
+     * set all superclass attributes
+     * @param NDescription - the description attribute of the new object
+     * @param NType - the type attribute of the new object
+     * @param NAnswer - the answer attribute of the new object
+     */
     private FreeResponseQuestion(String NDescription, Type NType, String NAnswer){
         super.setAll(NDescription, NType);
         this.answer = NAnswer;
     }
+
+    /**
+     * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
+     * an object to do this, hence why it is static
+     * @param NDescription - the new description attribute of the Question, if the description attribute is valid
+     * @param NAnswer - the new answer attribute of the Question, if the answer attribute is valid
+     * @param NType - the new type attribute of the Question
+     * @return - the created FreeResponseQuestion object if the parameters are valid
+     * @throws IllegalArgumentException - if one or more of the parameters are not valid
+     */
     static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
         if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
             return new FreeResponseQuestion(NDescription, NType, NAnswer);
@@ -43,6 +86,13 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
             throw new IllegalArgumentException();
         }
     }
+
+    /**
+     * Checks if an inputted answer is correct by comparing it with the answer attribute of the Question, this method
+     * ignores cases as to be more usable
+     * @param response - the inputted response to the Question
+     * @return true if the response is equal to the answer (and is correct), false otherwise
+     */
     public boolean checkAnswer(String response){
         return response.equalsIgnoreCase(this.answer);
     }

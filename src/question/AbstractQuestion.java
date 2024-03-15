@@ -13,7 +13,7 @@ public abstract class AbstractQuestion implements Question, Serializable {
     /**
      * This static method checks if the inputted description would create a valid Question object by making sure that
      * the description is not null and only contains letters, question marks, numbers and backslashes (for \n). This
-     * method will be called before a Question object, to ensure an object can be created, and thus is static
+     * method will be called before a Question object is created, to ensure an object can be created, and thus is static
      * @param NDescription - The description of the new Question object
      * @return - True if the Description is valid, False if not
      * @throws IllegalArgumentException - if the Description parameter is not valid
@@ -133,5 +133,10 @@ public abstract class AbstractQuestion implements Question, Serializable {
         AbstractQuestion that = (AbstractQuestion) question;
         return Objects.equals(description, that.description);
     }
-
+/*
+TODO:
+- Add validation to set methods
+- Write tests
+- Make sure user can access questions stored in DB
+ */
 }
