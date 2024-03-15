@@ -47,7 +47,7 @@ public class User {
             int questionNo = tempRand.nextInt(allQuestions.size());
             selectedQuestions.add(allQuestions.get(questionNo));
         }
-        return new Quiz(selectedQuestions); //This is only a placeholder
+        return new Quiz(selectedQuestions); //This is only a placeholder until given access to Quiz class
 
         //need to combine all questions from each list into one temporary list
         //the selected questions will be used to create an object of type quiz
@@ -58,6 +58,17 @@ public class User {
     public Quiz generateRevisionQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(5) + 5;
+        ArrayList<Question> usableQuestions = new ArrayList<>();
+        ArrayList<Question> selectedQuestions = new ArrayList<>();
+        usableQuestions.addAll(incorrect);
+        usableQuestions.addAll(notSeen);
+        for (int i=0; i < numOfQuestions; i++) {
+            Random tempRand = new Random();
+            int questionNo = tempRand.nextInt(usableQuestions.size());
+            selectedQuestions.add(usableQuestions.get(questionNo));
+        }
+        return new Quiz(selectedQuestions); //This is a placeholder until given access to Quiz class
+
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
