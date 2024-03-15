@@ -6,8 +6,6 @@ import src.user.User;
 import java.io.IOException;
 import java.util.List;
 
-
-
 /**
  * The {@code QuizRecord} interface defines the methods to store and load questions
  * and users, as well as accessing and modifying current question and user records.
@@ -15,8 +13,8 @@ import java.util.List;
  * <p> To use this class you should import the {@code QuizRecord} package. To access the
  * quiz record manager you can run this code:
  * <pre>
- *     import src.QuizRecord.*
- *     QuizRecord records = QuizRecordManager.getInstance()
+ *     import src.QuizRecord.*;
+ *     QuizRecord records = QuizRecordManager.getInstance();
  * </pre>
  *
  * @author Monty Peltenburg

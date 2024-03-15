@@ -7,6 +7,19 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * This class implements the {@link QuizRecord} interface to provide
+ * methods for loading, writing, and managing quiz questions and user info.
+ * It acts as a singleton, ensuring only one instance is created for the application.
+ *
+ * <p>The file paths for the questions and users files are hardcoded by string constants
+ * they therefore can't be changed in code
+ *
+ * @author Monty Peltenburg
+ * @see QuizRecord
+ *
+ */
 public class QuizRecordManager implements QuizRecord {
     private static QuizRecordManager quizRecordInstance;
 
@@ -35,6 +48,12 @@ public class QuizRecordManager implements QuizRecord {
         }
     }
 
+    /**
+     * A method to retrieve the singleton instance of this class.
+     * If no instance exists, it creates a new one.
+     *
+     * @return the singleton instance of {@link QuizRecordManager}
+     */
     public static synchronized QuizRecord getInstance() {
         if (quizRecordInstance == null)
             quizRecordInstance = new QuizRecordManager();
@@ -127,7 +146,8 @@ public class QuizRecordManager implements QuizRecord {
         if (uname == null || uname.isEmpty())
             throw new IllegalArgumentException("User cannot be null or empty");
 
-        return this.users.removeIf(q -> q.getUsername() == uname);
+//        return this.users.removeIf(q -> q.getUsername() == uname);
+        return false;
     }
 
 }
