@@ -4,11 +4,8 @@ import java.io.IOException;
 
 public class QuizRecordManager implements QuizRecord {
 
-    public void readQuestions() throws IOException, ClassNotFoundException {
 
-    }
-
-    public void addQuestion(String questionText, String option1, String option2, String option3, String option4, int correctOption) throws IOException {
+    public void loadQuestions() throws IOException, ClassNotFoundException {
 
     }
 
@@ -16,11 +13,7 @@ public class QuizRecordManager implements QuizRecord {
 
     }
 
-    public void readUsers() throws IOException, ClassNotFoundException {
-
-    }
-
-    public void addUser(String username) throws IOException {
+    public void loadUsers() throws IOException, ClassNotFoundException {
 
     }
 
@@ -28,27 +21,27 @@ public class QuizRecordManager implements QuizRecord {
 
     }
 
-    public void removeQuestion(String questionID) throws IOException {
-
+    public List<Question> getQuestions() {
+        return null;
     }
 
-    public void removeUser(String username) throws IOException {
-
+    public List<User> getUsers() {
+        return null;
     }
 
-    public void modifyQuestion(String questionID, String newQuestionText, String newOption1, String newOption2, String newOption3, String newOption4, int newCorrectOption) throws IOException {
-
+    public boolean addQuestion(Question question) {
+        return false;
     }
 
-    public void modifyUser(String username, String newUsername) throws IOException {
-
+    public boolean removeQuestion(int questionID) {
+        return false;
     }
 
-    public void listQuestions() {
-
+    public boolean addUser(User user) {
+        return false;
     }
 
-    public void listUsers() {
-
+    public boolean removeUser(String username) {
+        return false;
     }
 }
