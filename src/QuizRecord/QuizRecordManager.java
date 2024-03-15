@@ -64,42 +64,59 @@ public class QuizRecordManager implements QuizRecord {
     }
 
     public void loadQuestions() throws IOException, ClassNotFoundException {
-
+        this.questions = loadListFromFile(QUESTIONS_FILE);
     }
 
     public void writeQuestions() throws IOException {
-
+        saveListToFile(QUESTIONS_FILE, this.questions);
     }
 
     public void loadUsers() throws IOException, ClassNotFoundException {
-
+        this.users = loadListFromFile(USERS_FILE);
     }
 
     public void writeUsers() throws IOException {
-
+        saveListToFile(USERS_FILE, this.users);
     }
 
+    // List Access Methods ---------
     public List<Question> getQuestions() {
-        return null;
+        return this.questions;
     }
 
     public List<User> getUsers() {
-        return null;
+        return this.users;
     }
 
-    public boolean addQuestion(Question question) {
-        return false;
+    public boolean addQuestion(Question q) {
+        if (q == null)
+            throw new IllegalArgumentException("Question cannot be null");
+        if (this.questions.contains(q))
+            return false;
+
+        this.questions.add(q);
+        return true;
     }
 
-    public boolean removeQuestion(int questionID) {
-        return false;
+    public boolean removeQuestion(int qID) {
+        return this.questions.removeIf(q -> q.getId() == qID);
     }
 
-    public boolean addUser(User user) {
-        return false;
+    public boolean addUser(User u) {
+        if (u == null)
+            throw new IllegalArgumentException("User cannot be null");
+        if (this.users.contains(u))
+            return false;
+
+        this.users.add(u);
+        return true;
     }
 
-    public boolean removeUser(String username) {
-        return false;
+    public boolean removeUser(String uname) {
+        if (uname == null || uname.isEmpty())
+            throw new IllegalArgumentException("User cannot be null or empty");
+
+        return this.users.removeIf(q -> q.getUsername() == uname);
     }
+
 }
