@@ -1,10 +1,11 @@
 package src.question;
 
+import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Objects;
 
-public class MultipleChoiceQuestion extends AbstractQuestion {
+public class MultipleChoiceQuestion extends AbstractQuestion implements Serializable {
 
     static boolean isValidOptions(String NOptions){
         //iterating through NOptions to find number of options by finding number of lines

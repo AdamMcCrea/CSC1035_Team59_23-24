@@ -1,9 +1,10 @@
 package src.question;
 
+import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.Objects;
 
-public abstract class AbstractQuestion implements Question{
+public abstract class AbstractQuestion implements Question, Serializable {
 
     static boolean isValidDescription(String NDescription){
         try{
