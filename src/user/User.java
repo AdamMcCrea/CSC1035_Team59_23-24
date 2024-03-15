@@ -4,9 +4,7 @@ import question.Question;
 
 import java.io.File;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Random;
+import java.util.*;
 
 
 public class User {
@@ -30,15 +28,27 @@ public class User {
          */
     }
     private String Username;
-    private ArrayList<Question> correct;
-    private ArrayList<Question> incorrect;
-    private ArrayList<Question> notSeen;
-    private ArrayList<Question> quizList;
+    private ArrayList<Question> correct = new ArrayList<>();
+    private ArrayList<Question> incorrect = new ArrayList<>();
+    private ArrayList<Question> notSeen = new ArrayList<>();
+    private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
 
 
     public Quiz generateQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(5) + 5;
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> selectedQuestions = new ArrayList<>();
+        allQuestions.addAll(correct);
+        allQuestions.addAll(incorrect);
+        allQuestions.addAll(notSeen);
+        for (int i=0; i < numOfQuestions; i++) {
+            Random tempRand = new Random();
+            int questionNo = tempRand.nextInt(allQuestions.size());
+            selectedQuestions.add(allQuestions.get(questionNo));
+        }
+        return new Quiz(selectedQuestions); //This is only a placeholder
+
         //need to combine all questions from each list into one temporary list
         //the selected questions will be used to create an object of type quiz
         //select random questions from all lists until the number of questions is reached
