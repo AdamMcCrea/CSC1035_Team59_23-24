@@ -5,12 +5,14 @@ public interface Question {
         MULTIPLECHOICE,
         FREERESPONSE
     }
-    public int getId();
-    public String getDescription();
-    public Type getType();
-    public void setId(int NId);
-    public void setDescription(String NDescription);
-    public void setType(Type NType);
-    public int hashCode();
+    int getId();
+    String getDescription();
+    Type getType();
+    void setId(int NId);
+    void setDescription(String NDescription);
+    void setType(Type NType);
+    int hashCode();
+    String getAnswer();
+    boolean checkAnswer(String response);
 
 }
