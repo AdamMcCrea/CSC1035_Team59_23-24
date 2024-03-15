@@ -15,7 +15,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     /**
      * This static method checks if the inputted options string would create a valid MultipleChoiceQuestion object by
      * making sure it is not null, contains between 2 and 26 options (minimum 2 as that is the minimum for a multiple
-     * choice question and maximum 26 as each option is represented by a letter and there are only 26 letters, also
+     * choice question and maximum 26 as each option is represented by a letter and there are only 26 letters) also
      * ensures that the string only contains letters, numbers, fullstops and backslashes. This method will be called
      * before a Question object is created, to ensure an object can be created, and thus is static
      * @param NOptions - the options attribute of the new Question object
@@ -49,12 +49,34 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
         }
     }
 
+    /**
+     * This static method checks if the inputted answers string list would create a valid MultipleChoiceQuestion object
+     * by making sure that the number of answers is not 0 and not greater than or equal to the number of options for
+     * the question (as at least 1 option must be incorrect), also makes sure that each answer string in the list only
+     * consists of a single character which is a lower-case letter, and ensures that the answers attribute is a list of
+     * strings
+     * @param NAnswers - the Answers attribute of the new Question object
+     * @param NOptions - the options attribute of the new Question object
+     * @return - true if the Answers parameter is valid, false if not
+     * @throws InputMismatchException - if the inputted Answers attribute is not a list of strings
+     * @throws IllegalArgumentException - if the Answers parameter is not valid
+     */
     static boolean isValidAnswers(List<String> NAnswers, String NOptions){
         //iterating through NOptions to find number of questions by finding number of lines-1
         List<String> optionsList = List.of(NOptions.split("\n"));
         try{
-            if(NAnswers.size() < 2 || NAnswers.size() > optionsList.size() - 1){
+            if(NAnswers.isEmpty() || NAnswers.size() > optionsList.size() - 1){
                 throw new IllegalArgumentException();
+            }
+            for (String nAnswer : NAnswers) {
+                for (char c : nAnswer.toCharArray()) {
+                    if (!((c >= 65 && c <= 90))) {
+                        throw new IllegalArgumentException();
+                    }
+                }
+                if (nAnswer.length() != 1) {
+                    throw new IllegalArgumentException();
+                }
             }
             return true;
         }catch (IllegalArgumentException | InputMismatchException e){
@@ -65,29 +87,69 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     private String options;
     private List<String> answers;
 
+    /**
+     * returns the answers attribute of the Question object
+     * @return  - the answers attribute of the Question (list of possible answers)
+     */
     public List<String> getAnswerList() {
         return this.answers;
     }
+
+    /**
+     * returns the list of  answers as a string
+     * @return string representation of answers attribute
+     */
     public String getAnswer(){ return this.answers.toString();}
 
+    /**
+     * returns the options attribute of the Question object (string of the possible answers to the question)
+     * @return - the options attribute of the question
+     */
     public String getOptions() {
         return options;
     }
 
+    /**
+     * Used to set the value of the object's answers attribute to the parameter
+     * @param NAnswers - the new Answers attribute (list of answers to the question)
+     */
     public void setAnswers(List<String> NAnswers) {
         this.answers = NAnswers;
     }
 
+    /**
+     * Used to set the value of the object's options attribute to the parameter
+     * @param NOptions - the new options attribute (list of possible answers to the question)
+     */
     public void setOptions(String NOptions) {
         this.options = NOptions;
     }
 
+    /**
+     * The constructor method, used to create an object of this class, this is private as it is called through the
+     * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
+     * set all superclass attributes
+     * @param NDescription - the description attribute of the new Question object
+     * @param NType - the type attribute of the new Question object
+     * @param NOptions - the options attribute of the new Question object
+     * @param NAnswers - the answers attribute of the new Question object
+     */
     private MultipleChoiceQuestion(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
         super.setAll(NDescription, NType);
         this.options = NOptions;
         this.answers = NAnswers;
     }
 
+    /**
+     * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
+     * an object to do this, hence why it is static
+     * @param NDescription - the description attribute of the new Question object
+     * @param NType - the type attribute of the new Question object
+     * @param NOptions - the options attribute of the new Question object
+     * @param NAnswers - the answers attribute of the new Question object
+     * @return - the new MultipleChoiceQuestion object if the parameters are valid
+     * @throws IllegalArgumentException - if one or more of the parameters are invalid
+     */
     static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
         if(isValidDescription(NDescription) && isValidOptions(NOptions) && isValidAnswers(NAnswers, NOptions)){
             return new MultipleChoiceQuestion(NDescription, NType, NOptions, NAnswers);
@@ -96,6 +158,13 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
             throw new IllegalArgumentException();
         }
     }
+
+    /**
+     * Checks if an inputted answer is correct by comparing it with each answer in the answers attribute of the Question,
+     * this method ignores cases as to be more usable
+     * @param response - the inputted response by the user to be compared to the answers
+     * @return true if the inputted answer is correct, false if not
+     */
     public boolean checkAnswer(String response){
         boolean correct = false;
         for(int i = 0; i < this.getAnswerList().size(); i++){
