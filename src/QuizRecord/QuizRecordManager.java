@@ -22,6 +22,17 @@ public class QuizRecordManager implements QuizRecord {
         this.questions = new ArrayList<>();
         this.users = new ArrayList<>();
 
+        try {
+            loadQuestions();
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Warning: Error loading questions - " + e.getMessage());
+        }
+
+        try {
+            loadUsers();
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Warning: Error loading users - " + e.getMessage());
+        }
     }
 
     public static synchronized QuizRecord getInstance() {
