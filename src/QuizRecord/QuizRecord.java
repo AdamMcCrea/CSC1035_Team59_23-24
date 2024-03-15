@@ -15,10 +15,8 @@ public interface QuizRecord {
     // List Access Methods ---------
     List<Question> getQuestions();
     List<User> getUsers();
-    void addQuestion(Question question);
-    void removeQuestion(int questionID);
-    void addUser(User user);
-    void removeUser(User user);
-    void modifyQuestion(int questionID, Question newQuestion);
-    void modifyUser(String username, User newUser);
+    boolean addQuestion(Question question);
+    boolean removeQuestion(int questionID);
+    boolean addUser(User user);
+    boolean removeUser(User user);
 }
