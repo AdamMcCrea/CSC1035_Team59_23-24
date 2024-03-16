@@ -78,7 +78,7 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * @return - the created FreeResponseQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are not valid
      */
-    static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
+    public static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
         if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
             return new FreeResponseQuestion(NDescription, NType, NAnswer);
         }
