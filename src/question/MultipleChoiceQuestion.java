@@ -126,9 +126,9 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     }
 
     /**
-     * The constructor method, used to create an object of this class, this is private as it is called through the
-     * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
-     * set all superclass attributes
+     * The constructor method, used to create an object of this class ans set attributes, this is private as it is
+     * called through the static getInstance method to enforce validation without creating an object, uses the
+     * superclass' setAll method to set all superclass attributes
      * @param NDescription - the description attribute of the new Question object
      * @param NType - the type attribute of the new Question object
      * @param NOptions - the options attribute of the new Question object
