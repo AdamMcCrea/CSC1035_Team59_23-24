@@ -58,7 +58,7 @@ public class QuizImpl implements Quiz, Serializable {
     private int score;
     private float timeTaken;
     private boolean passed;
-
+  
     /**
      * The constructor method, used to create an object of this class and set attributes, this is private as it is
      * called through the static getInstance method to enforce validation without creating an object
@@ -186,8 +186,8 @@ public class QuizImpl implements Quiz, Serializable {
             summary.append("Failed, ");
         }
         summary.append("Time taken: ").append(this.timeTaken).append("\n");
-        /*
-        Iterating through each question in list, adding to summary if incorrect, will be incorrect if nothing added
+
+        /*Iterating through each question in list, adding to summary if incorrect, will be incorrect if nothing added
         to givenList
          */
         for (int i = 0; i < this.questionList.size(); i++){
@@ -239,6 +239,7 @@ public class QuizImpl implements Quiz, Serializable {
         long startTime = System.currentTimeMillis();
         for(int i = 0; i < this.questionList.size(); i++){
             Question current = this.questionList.get(i);
+
             System.out.println((i + 1) + ". " + current);
             System.out.println("\n> ");
             String response = s.nextLine();
