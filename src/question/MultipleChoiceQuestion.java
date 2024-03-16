@@ -23,7 +23,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * @throws IllegalArgumentException - if the options parameter is not valid
      * @throws InputMismatchException - if the options parameter is not a string
      */
-    static boolean isValidOptions(String NOptions){
+    public static boolean isValidOptions(String NOptions){
         //iterating through NOptions to find number of options by finding number of lines
         List<String> optionsList = List.of(NOptions.split("\n"));
         try {
@@ -61,7 +61,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * @throws InputMismatchException - if the inputted Answers attribute is not a list of strings
      * @throws IllegalArgumentException - if the Answers parameter is not valid
      */
-    static boolean isValidAnswers(List<String> NAnswers, String NOptions){
+    public static boolean isValidAnswers(List<String> NAnswers, String NOptions){
         //iterating through NOptions to find number of questions by finding number of lines-1
         List<String> optionsList = List.of(NOptions.split("\n"));
         try{

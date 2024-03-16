@@ -19,7 +19,7 @@ public abstract class AbstractQuestion implements Question, Serializable {
      * @throws IllegalArgumentException - if the Description parameter is not valid
      * @throws InputMismatchException - if the Description parameter is not a string
      */
-    static boolean isValidDescription(String NDescription){
+    public static boolean isValidDescription(String NDescription){
         try{
             if(Objects.equals(NDescription, "")){
                 throw new IllegalArgumentException();
