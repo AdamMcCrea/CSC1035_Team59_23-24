@@ -21,7 +21,7 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * @throws IllegalArgumentException - if the answer parameter is not valid
      * @throws InputMismatchException - if the answer attribute is not a string
      */
-    static boolean isValidAnswer(String NAnswer){
+    public static boolean isValidAnswer(String NAnswer){
         try{
             if(Objects.equals(NAnswer, "")){
                 throw new IllegalArgumentException();

@@ -150,7 +150,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * @return - the new MultipleChoiceQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are invalid
      */
-    static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
+    public static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
         if(isValidDescription(NDescription) && isValidOptions(NOptions) && isValidAnswers(NAnswers, NOptions)){
             return new MultipleChoiceQuestion(NDescription, NType, NOptions, NAnswers);
         }
