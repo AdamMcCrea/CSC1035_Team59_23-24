@@ -1,11 +1,14 @@
 package src.user;
 
-import question.Question;
+import src.question.Question;
+import src.quiz.Quiz;
+import src.quiz.QuizImpl;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.regex.Pattern;
+
 
 
 public class User {
@@ -35,28 +38,26 @@ public class User {
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
 
 
-    public Quiz generateQuiz() {
+    public void generateQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(5) + 5;
-        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> usableQuestions = new ArrayList<>();
         ArrayList<Question> selectedQuestions = new ArrayList<>();
-        allQuestions.addAll(correct);
-        allQuestions.addAll(incorrect);
-        allQuestions.addAll(notSeen);
+        usableQuestions.addAll(correct);
+        usableQuestions.addAll(incorrect);
+        usableQuestions.addAll(notSeen);
         for (int i=0; i < numOfQuestions; i++) {
             Random tempRand = new Random();
-            int questionNo = tempRand.nextInt(allQuestions.size());
-            selectedQuestions.add(allQuestions.get(questionNo));
+            int questionNo = tempRand.nextInt(usableQuestions.size());
+            selectedQuestions.add(usableQuestions.get(questionNo));
         }
-        return new Quiz(selectedQuestions); //This is only a placeholder until given access to Quiz class
 
-        //need to combine all questions from each list into one temporary list
-        //the selected questions will be used to create an object of type quiz
-        //select random questions from all lists until the number of questions is reached
-
+        int quizID = quizList.size();
+        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions); //This use of getInstance() will need to be discussed later
+        quizList.add(newQuiz);
     }
 
-    public Quiz generateRevisionQuiz() {
+    public void generateRevisionQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(5) + 5;
         ArrayList<Question> usableQuestions = new ArrayList<>();
@@ -68,7 +69,9 @@ public class User {
             int questionNo = tempRand.nextInt(usableQuestions.size());
             selectedQuestions.add(usableQuestions.get(questionNo));
         }
-        return new Quiz(selectedQuestions); //This is a placeholder until given access to Quiz class
+        int quizID = quizList.size();
+        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions); //This use of getInstance() will need to be discussed later
+        quizList.add(newQuiz);
 
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
