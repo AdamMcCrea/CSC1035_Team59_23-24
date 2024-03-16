@@ -1,10 +1,11 @@
 package src.question;
 
 import javax.print.attribute.standard.MediaSize;
+import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.Objects;
 
-public class FreeResponseQuestion extends AbstractQuestion{
+public class FreeResponseQuestion extends AbstractQuestion implements Serializable {
 
     static boolean isValidAnswer(String NAnswer){
         try{
@@ -23,7 +24,7 @@ public class FreeResponseQuestion extends AbstractQuestion{
         }
     }
     private String answer;
-
+@Override
     public String getAnswer() {
         return answer;
     }
