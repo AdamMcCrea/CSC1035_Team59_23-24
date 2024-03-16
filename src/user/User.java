@@ -3,6 +3,8 @@ package src.user;
 import src.question.Question;
 import src.quiz.Quiz;
 import src.quiz.QuizImpl;
+import src.QuizRecord.*;
+
 
 import java.io.File;
 import java.nio.file.Files;
@@ -77,10 +79,28 @@ public class User {
     }
 
     public void updateCheck() {
+        QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> fileQuestions = new ArrayList<>(records.getQuestions());
         allQuestions.addAll(correct);
         allQuestions.addAll(incorrect);
         allQuestions.addAll(notSeen);
+        for (Question f : fileQuestions) {
+            if (!allQuestions.contains(f)) {
+                notSeen.add(f);
+            }
+        }
+        for (Question f : allQuestions) {
+            if (!fileQuestions.contains(f)) {
+                if (correct.contains(f)) {
+                    correct.remove(f);
+                } else if (incorrect.contains(f)) {
+                    incorrect.remove(f);
+                } else {
+                    notSeen.remove(f);
+                }
+            }
+        }
         /*
         1. needs to check if any questions from the questions file are not in allQuestions
            - if any are missing add them to notSeen list
@@ -89,12 +109,20 @@ public class User {
          */
     }
 
-    public String generateTable() {
+    public void generateTable() {
+        String TableAlignmentFormat = "| %6s | %7s | %6s | %7s | %n";
+        System.out.format("+--------+---------+--------+---------+%n");
+        System.out.format("| QuizID | Time /s | Score  | Outcome | %n");
+        System.out.format("+--------+---------+--------+---------+%n");
+        for (Quiz nextQuiz : quizList) {
+            System.out.format(TableAlignmentFormat, nextQuiz.getId(), nextQuiz.getTimeTaken(), nextQuiz.getScore(), nextQuiz.getPassed());
+        }
+        System.out.format("+--------+---------+--------+---------+%n");
         //generate a table with information regarding the users quizzing statistics
     }
 
     public Files generatePenPaperFiles() {
-        //generate two files with one containing just basic questions and the other wit both questions and answers
 
+        //generate two files with one containing just basic questions and the other wit both questions and answers
     }
 }
