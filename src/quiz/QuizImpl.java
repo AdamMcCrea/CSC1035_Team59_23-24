@@ -2,9 +2,10 @@ package src.quiz;
 
 import src.question.Question;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class QuizImpl implements Quiz{
+public class QuizImpl implements Quiz, Serializable {
     static boolean isValidId(int NId){
         try{
             if(NId <= 0){
