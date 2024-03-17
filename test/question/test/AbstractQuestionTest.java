@@ -1,4 +1,4 @@
-package test.questionTest;
+package test.question.test;
 import org.junit.Assert;
 import org.junit.Test;
 import src.question.AbstractQuestion;
