@@ -2,7 +2,6 @@ package test.question.test;
 import org.junit.Assert;
 import org.junit.Test;
 import src.question.FreeResponseQuestion;
-import src.question.Question;
 
 /**
  * This class tests the functionality of methods declared in the FreeResponseQuestion subclass
@@ -27,8 +26,8 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testGetAnswer(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getAnswer(), "answer");
     }
 
@@ -38,8 +37,8 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testSetAnswer(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setAnswer("new answer");
         Assert.assertEquals(question.getAnswer(), "new answer");
     }
@@ -50,8 +49,8 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testGetInstanceNormal(){
-        Assert.assertNotNull(FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE));
+        Assert.assertNotNull(FreeResponseQuestion.getInstance("description", "answer"
+        ));
 
     }
 
@@ -61,7 +60,7 @@ public class FreeResponseQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidDescription(){
-        FreeResponseQuestion.getInstance("***", "Answer", Question.Type.FREERESPONSE);
+        FreeResponseQuestion.getInstance("***", "Answer");
     }
 
     /**
@@ -70,7 +69,7 @@ public class FreeResponseQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidAnswer(){
-        FreeResponseQuestion.getInstance("description", "***", Question.Type.MULTIPLECHOICE);
+        FreeResponseQuestion.getInstance("description", "***");
     }
 
     /**
@@ -80,8 +79,8 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testCheckAnswer(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         //This is the correct answer
         Assert.assertTrue(question.checkAnswer("answer"));
         //This is the wrong answer

@@ -5,6 +5,9 @@ package src.question;
  * defining the type enum
  */
 public interface Question {
+    /**
+     * This enum denotes whether a question is multiple choice or free response
+     */
     enum Type{
         MULTIPLECHOICE,
         FREERESPONSE

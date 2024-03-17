@@ -1,6 +1,5 @@
 package src.question;
 
-import javax.print.attribute.standard.MediaSize;
 import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.Objects;
@@ -61,12 +60,12 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
      * set all superclass attributes
      * @param NDescription - the description attribute of the new object
-     * @param NType - the type attribute of the new object
      * @param NAnswer - the answer attribute of the new object
      */
-    private FreeResponseQuestion(String NDescription, Type NType, String NAnswer){
-        super.setAll(NDescription, NType);
+    private FreeResponseQuestion(String NDescription, String NAnswer){
+        super.setAll(NDescription, Type.FREERESPONSE);
         this.answer = NAnswer;
+
     }
 
     /**
@@ -74,13 +73,12 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * an object to do this, hence why it is static
      * @param NDescription - the new description attribute of the Question, if the description attribute is valid
      * @param NAnswer - the new answer attribute of the Question, if the answer attribute is valid
-     * @param NType - the new type attribute of the Question
      * @return - the created FreeResponseQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are not valid
      */
-    public static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
+    public static FreeResponseQuestion getInstance(String NDescription, String NAnswer){
         if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
-            return new FreeResponseQuestion(NDescription, NType, NAnswer);
+            return new FreeResponseQuestion(NDescription, NAnswer);
         }
         else {
             throw new IllegalArgumentException();

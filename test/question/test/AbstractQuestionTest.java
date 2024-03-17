@@ -38,8 +38,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getId(), Objects.hash("description"));
     }
 
@@ -49,8 +49,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetDescription(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getDescription(), "description");
     }
 
@@ -60,8 +60,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getType(), Question.Type.FREERESPONSE);
     }
 
@@ -71,8 +71,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setId(1);
         Assert.assertEquals(question.getId(), 1);
     }
@@ -83,8 +83,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetDescription(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setDescription("desc");
         Assert.assertEquals(question.getDescription(), "desc");
     }
@@ -95,8 +95,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setType(Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
     }
@@ -108,8 +108,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testToString(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.toString(), "description");
     }
 
@@ -119,8 +119,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetAll(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setAll("new description", Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getDescription(), "new description");
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
@@ -134,14 +134,14 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testEquals(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance("descriptions", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance("descriptions", "ans",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
+        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance("description", "answer"
+        );
+        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance("descriptions", "answer"
+        );
+        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance("descriptions", "ans"
+        );
         //these questions are equal
         Assert.assertTrue(question.equals(questionSame));
         //these questions are not equal, different description

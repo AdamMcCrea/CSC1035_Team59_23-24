@@ -1,9 +1,7 @@
 package test.question.test;
 import org.junit.Assert;
 import org.junit.Test;
-import src.question.AbstractQuestion;
 import src.question.MultipleChoiceQuestion;
-import src.question.Question;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -79,7 +77,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getAnswerList(), answer);
     }
 
@@ -92,7 +90,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getAnswer(), answer.toString());
     }
 
@@ -105,7 +103,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getOptions(), options);
     }
 
@@ -118,7 +116,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         List<String> newAnswer = List.of("b");
         question.setAnswer(newAnswer);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
@@ -133,7 +131,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         String newOptions = "a. I am a kind of example\nb. I am something to do with examples";
         question.setOptions(newOptions);
         Assert.assertEquals(question.getOptions(), newOptions);
@@ -148,7 +146,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         Assert.assertNotNull(MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer));
+                options, answer));
     }
 
     /**
@@ -160,7 +158,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion.getInstance("***",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
     /**
      * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
@@ -171,7 +169,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am invalid due to only having 1 option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
     /**
      * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
@@ -182,7 +180,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("**");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
 
     /**
@@ -195,7 +193,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a", "b");
         String options = "a. I am an example option\nb. I am also an example option\nc. I am too an example";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         //correct
         Assert.assertTrue(question.checkAnswer("a"));
         //also correct
