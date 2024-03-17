@@ -9,17 +9,56 @@ public interface Question {
      * This enum denotes whether a question is multiple choice or free response
      */
     enum Type{
+        /**
+         * This denotes a multiple choice question
+         */
         MULTIPLECHOICE,
+        /**
+         * This denotes a free response question
+         */
         FREERESPONSE
     }
+    /**
+     * Used to return the value of the id attribute
+     * @return - the id of the Question object
+     */
     int getId();
+    /**
+     * Used to return the value of the description attribute
+     * @return - the Description of the Question object
+     */
     String getDescription();
+    /**
+     * Used to return the value of the type attribute
+     * @return - the Type of the question object (whether it is a Multiple Choice question or a Free Response)
+     */
     Type getType();
+    /**
+     * Used to set the value of the id attribute to the parameter
+     * @param NId - the new ID of the Question object
+     */
     void setId(int NId);
+    /**
+     * Used to set the value of the Description attribute to the parameter
+     * @param NDescription - the new Description of the Question object
+     */
     void setDescription(String NDescription);
+    /**
+     * Used to set the value of the Type attribute to the parameter
+     * @param NType - the new Type of the Question object
+     */
     void setType(Type NType);
-    int hashCode();
+    /**
+     * Used to return the value of the answer attribute, overrides the other getAnswer method
+     * @return - the answer attribute of the object
+     */
     String getAnswer();
+    /**
+     * Checks if an inputted answer is correct by comparing it with the answer attribute of the Question (or checking if contained within a list of answers),
+     * this method ignores cases as to be more usable
+     * @param response - the inputted response to the Question
+     * @return true if the response is equal to the answer (and is correct), false otherwise
+     */
     boolean checkAnswer(String response);
 
 }

@@ -39,7 +39,7 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
     private String answer;
 
     /**
-     * Used to return the value of the answer attribute, overrides
+     * Used to return the value of the answer attribute, overrides the other getAnswer method
      * @return - the answer attribute of the object
      */
     @Override
