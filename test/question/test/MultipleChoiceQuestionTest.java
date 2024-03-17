@@ -17,7 +17,7 @@ public class MultipleChoiceQuestionTest {
     /**
      * This test ensures that the isValidOptions method correctly returns true when a valid options string is given and
      * returns false when the string is not valid (no empty strings, special characters (except '), having only 1 option
-     * or having more than 26 options)
+     * or having more than 26 options or having duplicate options)
      */
     @Test
     public void testIsValidOptions(){
@@ -33,14 +33,16 @@ public class MultipleChoiceQuestionTest {
         //too long
         Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. there\nb. are\nc. too\nd. many\ne. options" +
                 "\nf. here\ng. to\nh. be\ni. answered\nj. with\nk. the\nl. letters\nm. in\nn. the\n o. letters\np. in\n" +
-                "q. the\nr. alphabet\ns. option\nt. option\nu. option\nv. option\nw. option\nx. option\ny. option\nz. " +
-                "option\nab.option"));
+                "q. the\nr. alphabet\ns. option1\nt. option2\nu. option3\nv. option4\nw. option5\nx. option6\ny. option7\nz. " +
+                "option8\nab.option9"));
+        //duplicate options
+        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. I am an option\na. I am an option"));
     }
 
     /**
      * This test ensures that the isValidAnswers method correctly returns true when a valid list of answers (strings) is
      * given and correctly returns false when 1 or more answers are invalid (each answer must be a single lower-case
-     * letter)
+     * letter and duplicates are not allowed)
      */
     @Test
     public void testIsValidAnswers(){
@@ -63,6 +65,9 @@ public class MultipleChoiceQuestionTest {
         //answers longer than 1 char
         List<String> longAnswers = List.of("ans");
         Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(longAnswers, exampleOptions));
+        //duplicate answers
+        List<String> dupeAnswers = Arrays.asList("a", "a");
+        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(dupeAnswers, exampleOptions));
     }
 
     /**
