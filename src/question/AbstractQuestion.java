@@ -73,15 +73,17 @@ public abstract class AbstractQuestion implements Question, Serializable {
      * @param NId - the new ID of the Question object
      */
     public void setId(int NId) {
+        //no constraints on id value, it must just be an integer
         this.id = NId;
     }
 
     /**
-     * Used to set the value of the Description attribute to the parameter
+     * Used to set the value of the Description attribute to the parameter if it is valid
      * @param NDescription - the new Description of the Question object
      */
     public void setDescription(String NDescription) {
-        this.description = NDescription;
+        if(isValidDescription(NDescription))
+                this.description = NDescription;
     }
 
     /**

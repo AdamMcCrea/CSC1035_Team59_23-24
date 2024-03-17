@@ -138,20 +138,25 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     }
 
     /**
-     * Used to set the value of the object's answers attribute to the parameter
+     * Used to set the value of the object's answers attribute to the parameter if the list of answers is valid
      * @param NAnswers - the new Answers attribute (list of answers to the question)
      */
-    public void setAnswer(List<String> NAnswers) {
-        this.answers = NAnswers;
+    public void setAnswer(List<String> NAnswers, String NOptions) {
+        if(isValidAnswers(NAnswers, NOptions)){
+            this.answers = NAnswers;
+        }
     }
 
     /**
-     * Used to set the value of the object's options attribute to the parameter
+     * Used to set the value of the object's options attribute to the parameter, if it is valid
      * @param NOptions - the new options attribute (list of possible answers to the question)
      */
     public void setOptions(String NOptions) {
-        this.options = NOptions;
+        if(isValidOptions(NOptions)) {
+            this.options = NOptions;
+        }
     }
+
 
     /**
      * The constructor method, used to create an object of this class ans set attributes, this is private as it is

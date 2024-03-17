@@ -39,12 +39,12 @@ public interface Question {
      */
     void setId(int NId);
     /**
-     * Used to set the value of the Description attribute to the parameter
+     * Used to set the value of the Description attribute to the parameter if it is valid
      * @param NDescription - the new Description of the Question object
      */
     void setDescription(String NDescription);
     /**
-     * Used to set the value of the Type attribute to the parameter
+     * Used to set the value of the Type attribute to the parameter, no validation needed as enums are used
      * @param NType - the new Type of the Question object
      */
     void setType(Type NType);

@@ -48,11 +48,13 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
     }
 
     /**
-     * Used to set the value of the object's answer attribute to the parameter
+     * Used to set the value of the object's answer attribute to the parameter if it is valid
      * @param NAnswer - the new value of the answer attribute
      */
     public void setAnswer(String NAnswer){
-        this.answer = NAnswer;
+        if(isValidAnswer(NAnswer)){
+            this.answer = NAnswer;
+        }
     }
 
     /**

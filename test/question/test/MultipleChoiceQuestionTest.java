@@ -118,7 +118,7 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
                 options, answer);
         List<String> newAnswer = List.of("b");
-        question.setAnswer(newAnswer);
+        question.setAnswer(newAnswer, options);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
     }
 
