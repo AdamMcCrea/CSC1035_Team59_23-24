@@ -79,6 +79,13 @@ public class User {
         quizList.add(newQuiz);
     }
 
+    public ArrayList<Question> combineRevisionLists() {
+        ArrayList<Question> combinedList = new ArrayList<>();
+        combinedList.addAll(notSeen);
+        combinedList.addAll(incorrect);
+        return combinedList;
+    }
+
     public void generateRevisionQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(5) + 5;
