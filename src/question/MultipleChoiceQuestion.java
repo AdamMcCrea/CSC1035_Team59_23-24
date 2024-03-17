@@ -16,7 +16,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * This static method checks if the inputted options string would create a valid MultipleChoiceQuestion object by
      * making sure it is not null, contains between 2 and 26 options (minimum 2 as that is the minimum for a multiple
      * choice question and maximum 26 as each option is represented by a letter and there are only 26 letters) also
-     * ensures that the string only contains letters, numbers, fullstops and backslashes. This method will be called
+     * ensures that the string only contains letters, numbers, fullstops, new lines and grave accents. This method will be called
      * before a Question object is created, to ensure an object can be created, and thus is static
      * @param NOptions - the options attribute of the new Question object
      * @return - true if the options parameter is valid, false if not
@@ -38,9 +38,10 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
                 throw new IllegalArgumentException();
             }
 
-            //making sure options only contains letters, numbers, fullstops and backslashes (for \n)
+            //making sure options only contains letters, numbers, fullstops, new lines and grave accents
             for(char c : NOptions.toCharArray())
-                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 92 || c == 32 || c <= 9|| c == 46)){
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 10 || c == 32 || (c >= 48 && c <= 57)||
+                        c == 46 || c == 96)){
                     throw new IllegalArgumentException();
                 }
             return true;
@@ -70,7 +71,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
             }
             for (String nAnswer : NAnswers) {
                 for (char c : nAnswer.toCharArray()) {
-                    if (!((c >= 65 && c <= 90))) {
+                    if (!((c >= 97 && c <= 122))) {
                         throw new IllegalArgumentException();
                     }
                 }
@@ -113,7 +114,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * Used to set the value of the object's answers attribute to the parameter
      * @param NAnswers - the new Answers attribute (list of answers to the question)
      */
-    public void setAnswers(List<String> NAnswers) {
+    public void setAnswer(List<String> NAnswers) {
         this.answers = NAnswers;
     }
 
