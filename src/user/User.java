@@ -51,6 +51,13 @@ public class User {
         userQuizLogs.get(username).add(logEntry);
         System.out.println("This quiz for user" + username + "has been completed.");
     }
+    public Quiz getQuiz(String username, String quizID) {
+        if (!userScores.containsKey(username)) {
+            System.out.println("User does not exists.");
+            return null;
+        }
+        return userQuiz.get(username).getQuiz(quizID);
+    }
 
 
     public void generateQuiz() {
