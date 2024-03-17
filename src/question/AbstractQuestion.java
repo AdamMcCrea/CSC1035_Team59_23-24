@@ -12,7 +12,7 @@ public abstract class AbstractQuestion implements Question, Serializable {
 
     /**
      * This static method checks if the inputted description would create a valid Question object by making sure that
-     * the description is not null and only contains letters, question marks, numbers and backslashes (for \n). This
+     * the description is not null and only contains letters, question marks, numbers, new lines and grave accents. This
      * method will be called before a Question object is created, to ensure an object can be created, and thus is static
      * @param NDescription - The description of the new Question object
      * @return - True if the Description is valid, False if not
@@ -25,10 +25,10 @@ public abstract class AbstractQuestion implements Question, Serializable {
             if(Objects.equals(NDescription, "")){
                 throw new IllegalArgumentException();
             }
-            //making sure description only contains letters, numbers, question marks and backslashes (for \n)
+            //making sure description only contains letters, numbers, question marks,  new lines and grave accents
             for(char c : NDescription.toCharArray())
                 if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 32 || c == 10 ||
-                        c == 46 || c == 63)){
+                        c == 46 || c == 63 || c == 96)){
                     throw new IllegalArgumentException();
 
 

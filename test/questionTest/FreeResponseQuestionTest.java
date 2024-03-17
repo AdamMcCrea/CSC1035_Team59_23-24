@@ -11,6 +11,7 @@ public class FreeResponseQuestionTest {
         Assert.assertTrue(FreeResponseQuestion.isValidAnswer("I am a valid answer 5"));
         //invalid
         Assert.assertFalse(FreeResponseQuestion.isValidAnswer("I am not a valid answer, :/*&*#/.,/@"));
+        Assert.assertFalse(FreeResponseQuestion.isValidAnswer(""));
     }
 
     @Test
