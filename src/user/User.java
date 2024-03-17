@@ -39,6 +39,19 @@ public class User {
     private ArrayList<Question> notSeen = new ArrayList<>();
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
 
+    public void takeQuiz(String username) {
+        if (!userScores.containsKey(username)) {
+            System.out.println("User does not exists. Please add user first");
+            return;
+        }
+        // Simulate quiz - update score and quiz logs
+        int score = simulateQuiz();
+        userScores.put(username, userScores.get(username) + score);
+        QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
+        userQuizLogs.get(username).add(logEntry);
+        System.out.println("This quiz for user" + username + "has been completed.");
+    }
+
 
     public void generateQuiz() {
         Random rand = new Random();
