@@ -9,12 +9,21 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * This class tests the functionality of the methods declared in the MultipleChoiceQuestion subclass
+ */
 public class MultipleChoiceQuestionTest {
 
+    /**
+     * This test ensures that the isValidOptions method correctly returns true when a valid options string is given and
+     * returns false when the string is not valid (no empty strings, special characters (except '), having only 1 option
+     * or having more than 26 options)
+     */
     @Test
     public void testIsValidOptions(){
         //valid
-
+        Assert.assertTrue(MultipleChoiceQuestion.isValidOptions("a. I am a valid option\nb. I am also a valid " +
+                "option"));
         //invalid
         Assert.assertFalse(MultipleChoiceQuestion.isValidOptions(""));
         Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("**^&@"));
@@ -22,9 +31,17 @@ public class MultipleChoiceQuestionTest {
         Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. I am a valid option but you cannot have a " +
                 "multiple choice question with 1 option"));
         //too long
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. there\nb. are\nc. too\nd. many\ne. options\nf. here\ng. to\nh. be\ni. answered\nj. with\nk. the\nl. letters\nm. in\nn. the\n o. letters\np. in\nq. the\nr. alphabet\ns. option\nt. option\nu. option\nv. option\nw. option\nx. option\ny. option\nz. option\nab.option"));
+        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. there\nb. are\nc. too\nd. many\ne. options" +
+                "\nf. here\ng. to\nh. be\ni. answered\nj. with\nk. the\nl. letters\nm. in\nn. the\n o. letters\np. in\n" +
+                "q. the\nr. alphabet\ns. option\nt. option\nu. option\nv. option\nw. option\nx. option\ny. option\nz. " +
+                "option\nab.option"));
     }
 
+    /**
+     * This test ensures that the isValidAnswers method correctly returns true when a valid list of answers (strings) is
+     * given and correctly returns false when 1 or more answers are invalid (each answer must be a single lower-case
+     * letter)
+     */
     @Test
     public void testIsValidAnswers(){
         List<String> valid = List.of("a");
@@ -47,6 +64,11 @@ public class MultipleChoiceQuestionTest {
         List<String> longAnswers = List.of("ans");
         Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(longAnswers, exampleOptions));
     }
+
+    /**
+     * This test ensures that the getAnswerList method correctly returns the list of Answers by creating a Multiple
+     * ChoiceQuestion object and using the method, then checking if it is equal to the inputted answer
+     */
     @Test
     public void testGetAnswerList(){
         List<String> answer = List.of("a");
@@ -55,6 +77,11 @@ public class MultipleChoiceQuestionTest {
                 Question.Type.MULTIPLECHOICE, options, answer);
         Assert.assertEquals(question.getAnswerList(), answer);
     }
+
+    /**
+     * This test ensures that the getAnswer method correctly returns the list of Answers as a string by creating a Multiple
+     * ChoiceQuestion object and using the method, then checking if it is equal to the inputted answer
+     */
     @Test
     public void testGetAnswer(){
         List<String> answer = List.of("a");
@@ -63,6 +90,11 @@ public class MultipleChoiceQuestionTest {
                 Question.Type.MULTIPLECHOICE, options, answer);
         Assert.assertEquals(question.getAnswer(), answer.toString());
     }
+
+    /**
+     * This test ensures that the getAnswer method correctly returns the list of Answers as a string by creating a Multiple
+     * ChoiceQuestion object and using the method, then checking if it is equal to the inputted answer
+     */
     @Test
     public void testGetOptions(){
         List<String> answer = List.of("a");
@@ -71,6 +103,11 @@ public class MultipleChoiceQuestionTest {
                 Question.Type.MULTIPLECHOICE, options, answer);
         Assert.assertEquals(question.getOptions(), options);
     }
+
+    /**
+     * This test ensures that the setAnswer method correctly sets the answer attribute by creating a MultipleChoiceQuestion
+     * object and using the method to see if the answer list has updated
+     */
     @Test
     public void testSetAnswer(){
         List<String> answer = List.of("a");
@@ -81,6 +118,11 @@ public class MultipleChoiceQuestionTest {
         question.setAnswer(newAnswer);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
     }
+
+    /**
+     * This test ensures that the setAnswer method correctly sets the options attribute by creating a MultipleChoiceQuestion
+     * object and using the method to see if the options string has updated
+     */
     @Test
     public void testSetOptions(){
         List<String> answer = List.of("a");
@@ -91,6 +133,11 @@ public class MultipleChoiceQuestionTest {
         question.setOptions(newOptions);
         Assert.assertEquals(question.getOptions(), newOptions);
     }
+
+    /**
+     * This method ensures that a MultipleChoiceQuestion object is created when the getInstance method is called with
+     * valid parameters
+     */
     @Test
     public void testGetInstanceNormal(){
         List<String> answer = List.of("a");
@@ -98,6 +145,11 @@ public class MultipleChoiceQuestionTest {
         Assert.assertNotNull(MultipleChoiceQuestion.getInstance("description",
                 Question.Type.MULTIPLECHOICE, options, answer));
     }
+
+    /**
+     * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
+     * description parameter
+     */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidDescription(){
         List<String> answer = List.of("a");
@@ -105,6 +157,10 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion.getInstance("***",
                 Question.Type.MULTIPLECHOICE, options, answer);
     }
+    /**
+     * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
+     * options parameter
+     */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidOptions(){
         List<String> answer = List.of("a");
@@ -112,6 +168,10 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
                 Question.Type.MULTIPLECHOICE, options, answer);
     }
+    /**
+     * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
+     * answers parameter
+     */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidAnswers(){
         List<String> answer = List.of("**");
@@ -119,6 +179,12 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion.getInstance("description",
                 Question.Type.MULTIPLECHOICE, options, answer);
     }
+
+    /**
+     * This test ensures that the checkAnswers method returns true if a response parameter is contained within the
+     * answers list and false if not by creating a MultipleChoiceQuestion object with answers "a" and "b" and making
+     * sure the method returns true when "a" and "b" are passed and false if anything else is passed
+     */
     @Test
     public void testCheckAnswer(){
         List<String> answer = List.of("a", "b");
