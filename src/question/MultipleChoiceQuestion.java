@@ -1,4 +1,4 @@
-package src.question;
+package question;
 
 import javax.print.attribute.standard.MediaSize;
 import java.io.Serializable;
@@ -123,12 +123,6 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     public List<String> getAnswerList() {
         return this.answers;
     }
-    public String getAnswer(){ return this.answers.toString();}
-
-    /**
-     * returns the list of  answers as a string
-     * @return string representation of answers attribute
-     */
     public String getAnswer(){ return this.answers.toString();}
 
     /**

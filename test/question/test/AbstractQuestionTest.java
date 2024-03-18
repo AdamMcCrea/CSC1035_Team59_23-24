@@ -1,10 +1,10 @@
-package test.question.test;
+package question.test;
 import org.junit.Assert;
 import org.junit.Test;
-import src.question.AbstractQuestion;
+import question.AbstractQuestion;
 //imported to test get / set methods as abstract class has no constructor
-import src.question.FreeResponseQuestion;
-import src.question.Question;
+import question.FreeResponseQuestion;
+import question.Question;
 
 import java.util.Objects;
 

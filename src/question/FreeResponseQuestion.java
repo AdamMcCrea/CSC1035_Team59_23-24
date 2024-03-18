@@ -1,4 +1,4 @@
-package src.question;
+package question;
 
 import javax.print.attribute.standard.MediaSize;
 import java.io.Serializable;

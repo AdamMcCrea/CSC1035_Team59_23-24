@@ -1,4 +1,4 @@
-package src.question;
+package question;
 
 /**
  * This is the interface for the Question classes, defining which methods can be accessed by external classes and
