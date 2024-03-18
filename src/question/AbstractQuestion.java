@@ -8,7 +8,7 @@ import java.util.Objects;
  * This is the Question superclass which implements the methods defined in the Question interface, FreeResponseQuestion
  * and MultipleChoiceQuestion both inherit the attributes and methods from this class
  */
-public abstract class AbstractQuestion implements Question, Serializable {
+public abstract class AbstractQuestion implements Question {
 
     /**
      * This static method checks if the inputted description would create a valid Question object by making sure that
@@ -139,8 +139,7 @@ public abstract class AbstractQuestion implements Question, Serializable {
     }
 /*
 TODO:
-- Add valid fail tests for set methods
-- Make sure user can access questions stored in DB (make user enter id)
+- Make sure user can access questions stored in DB (make user enter id) (ask team)
 - shorten interfaces
  */
 }
