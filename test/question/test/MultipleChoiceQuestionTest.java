@@ -1,7 +1,7 @@
-package test.question.test;
+package question.test;
 import org.junit.Assert;
 import org.junit.Test;
-import src.question.MultipleChoiceQuestion;
+import question.MultipleChoiceQuestion;
 
 import java.util.ArrayList;
 import java.util.Arrays;

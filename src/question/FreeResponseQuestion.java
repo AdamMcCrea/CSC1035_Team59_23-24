@@ -1,4 +1,4 @@
-package src.question;
+package question;
 
 import java.io.Serializable;
 import java.util.InputMismatchException;

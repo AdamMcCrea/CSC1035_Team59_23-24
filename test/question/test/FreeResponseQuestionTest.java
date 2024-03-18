@@ -1,7 +1,7 @@
-package test.question.test;
+package question.test;
 import org.junit.Assert;
 import org.junit.Test;
-import src.question.FreeResponseQuestion;
+import question.FreeResponseQuestion;
 
 /**
  * This class tests the functionality of methods declared in the FreeResponseQuestion subclass

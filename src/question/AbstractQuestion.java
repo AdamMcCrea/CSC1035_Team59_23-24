@@ -139,6 +139,5 @@ TODO:
 - Write tests
 - Make sure user can access questions stored in DB (make user enter id)
 shorten interface
-mark directories
  */
 }
