@@ -1,6 +1,6 @@
-package src.quiz;
+package quiz;
 
-import src.question.Question;
+import question.Question;
 
 import java.io.Serializable;
 import java.util.*;
