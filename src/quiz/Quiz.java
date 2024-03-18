@@ -22,7 +22,7 @@ public interface Quiz {
      * Used to return the list of strings in the givenList attribute
      * @return - the givenList attribute
      */
-    List<String> getGivenList();
+    String[] getGivenList();
     /**
      * Used to return the value of the score attribute
      * @return - the score attribute
@@ -52,7 +52,7 @@ public interface Quiz {
      * Used to set the list of strings in the givenList attribute to the parameter
      * @param NGivenList - the list of strings to be set to the givenList attribute
      */
-    void setGivenList(List<String> NGivenList);
+    void setGivenList(String[] NGivenList);
     /**
      * Used to set the value of the score attribute to the parameter
      * @param NScore - the value which the score attribute will be set to
@@ -80,6 +80,7 @@ public interface Quiz {
 
     /**
      * Used to increment the score attribute by 1 when the user answers a question correctly
+     *
      */
     void incScore();
     /**
@@ -108,5 +109,6 @@ public interface Quiz {
      * during the quiz
      */
     void retakeQuiz();
+
 
 }

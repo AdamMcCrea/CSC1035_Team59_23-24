@@ -138,6 +138,7 @@ public abstract class AbstractQuestion implements Question, Serializable {
 TODO:
 - Write tests
 - Make sure user can access questions stored in DB (make user enter id)
-shorten interface
+- shorten interfaces
+- add getInstance() to quiz interface
  */
 }

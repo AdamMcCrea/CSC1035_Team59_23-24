@@ -9,7 +9,6 @@ import question.Question;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.ArrayBlockingQueue;
 
 /**
  * This class tests the functionality of methods declared in the FreeResponseQuestion subclass
@@ -60,7 +59,136 @@ public class QuizImplTest {
                 question7, question8, question9, question10, question11, question12, question13, question14, question15,
                 question16, question17, question18, question19, question20, question21);
         Assert.assertFalse(QuizImpl.isValidQuestionList(tooBig));
+    }
+    @Test
+    public void testGetAndSetId(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        quiz.setId(34);
+        Assert.assertEquals(quiz.getId(), 34);
+    }
+    @Test
+    public void testGetAndSetQuestionList(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        List<Question> questionList = List.of(question1);
+        Quiz quiz = QuizImpl.getInstance(71, questionList);
+        quiz.setQuestionList(Arrays.asList(question1, question2, question3));
+        Assert.assertEquals(quiz.getQuestionList(), Arrays.asList(question1, question2, question3));
+    }
+    @Test
+    public void testGetAndSetGivenList(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        String[] exampleGiven = {"a", "b", "c"};
+        quiz.setGivenList(exampleGiven);
+        Assert.assertEquals(quiz.getGivenList(), exampleGiven);
+    }
+    @Test
+    public void testGetAndSetScore(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        quiz.setScore(10);
+        Assert.assertEquals(quiz.getScore(), 10);
+    }
+    @Test
+    public void testGetAndSetTimeTaken(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        quiz.setTimeTaken(34f);
+        Assert.assertEquals(34f, quiz.getTimeTaken(), 0);
+    }
+    @Test
+    public void testGetAndSetPassed(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        quiz.setPassed(true);
+        Assert.assertTrue(quiz.getPassed());
+    }
+    @Test
+    public void testAddGiven(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
 
+        String[] expected = {"given", null, "given also"};
+        quiz.addGiven(0, "given");
+        quiz.addGiven(2, "given also");
+        Assert.assertArrayEquals(quiz.getGivenList(), expected);
 
+    }
+    @Test
+    public void testToString(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+
+        //setting values to how they would be after a quiz is complete
+        quiz.setScore(1);
+        quiz.setTimeTaken(76.2f);
+        quiz.setPassed(false);
+        quiz.addGiven(0, "given 1");
+        quiz.addGiven(1, "given 2");
+        String expected = "Scored 1 out of 3, Failed, Time taken: 76.2secs\n1. description1\nResponse Given > given 1\n" +
+                "Correct Answer > answer1\n\n2. description2\nResponse Given > given 2\nCorrect Answer > answer2\n\n";
+        Assert.assertEquals(quiz.toString(), expected);
+    }
+    @Test
+    public void testIncScore(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        int beforeInc = quiz.getScore();
+        quiz.incScore();
+        int afterInc = quiz.getScore();
+
+        //incrementing score
+        Assert.assertEquals(beforeInc + 1, afterInc);
+        Assert.assertNotEquals(beforeInc, afterInc);
+    }
+    @Test
+    public void testGetLength(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+
+        //length of quiz is 3 as there are 3 questions:
+        Assert.assertEquals(quiz.getLength(), 3);
+        Assert.assertNotEquals(quiz.getLength(), 1);
+    }
+    @Test
+    public void testGetInstanceNormal(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+
+        Assert.assertNotNull(QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3)));
+    }
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetInstanceInvalidId(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+
+        QuizImpl.getInstance(-7, Arrays.asList(question1, question2, question3));
+    }
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetInstanceInvalidQuestionList(){
+        QuizImpl.getInstance(1, new ArrayList<>());
     }
 }

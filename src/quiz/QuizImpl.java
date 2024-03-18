@@ -54,7 +54,7 @@ public class QuizImpl implements Quiz, Serializable {
 
     private int id;
     private List<Question> questionList;
-    private List<String> givenList;
+    private String[] givenList;
     private int score;
     private float timeTaken;
     private boolean passed;
@@ -68,7 +68,7 @@ public class QuizImpl implements Quiz, Serializable {
     private QuizImpl(int NId, List<Question> NQuestionList){
         this.id = NId;
         this.questionList = NQuestionList;
-        this.givenList = new ArrayList<>();
+        this.givenList = new String[NQuestionList.size()];
         this.score = 0;
         this.timeTaken = 0.0f;
         this.passed = false;
@@ -92,9 +92,10 @@ public class QuizImpl implements Quiz, Serializable {
 
     /**
      * Used to return the list of strings in the givenList attribute
+     *
      * @return - the givenList attribute
      */
-    public List<String> getGivenList() {
+    public String[] getGivenList() {
         return givenList;
     }
 
@@ -142,7 +143,7 @@ public class QuizImpl implements Quiz, Serializable {
      * Used to set the list of strings in the givenList attribute to the parameter
      * @param NGivenList - the list of strings to be set to the givenList attribute
      */
-    public void setGivenList(List<String> NGivenList){
+    public void setGivenList(String[] NGivenList){
         this.givenList = NGivenList;
     }
 
@@ -185,16 +186,17 @@ public class QuizImpl implements Quiz, Serializable {
         else {
             summary.append("Failed, ");
         }
-        summary.append("Time taken: ").append(this.timeTaken).append("\n");
+        summary.append("Time taken: ").append(this.timeTaken).append("secs").append("\n");
         /*
         Iterating through each question in list, adding to summary if incorrect, will be incorrect if nothing added
         to givenList
          */
         for (int i = 0; i < this.questionList.size(); i++){
-            if(!Objects.equals(this.givenList.get(i), "")){
-                summary.append((i + 1)).append(" ").append(this.questionList.get(i)).append("\n");
-                summary.append("Response Given > ").append(this.givenList.get(i)).append("\n");
-                summary.append("Correct Answer > ").append(this.questionList.get(i).getAnswer());
+            if(!Objects.equals(this.givenList[i], null)){
+                summary.append((i + 1)).append(". ").append(this.questionList.get(i)).append("\n");
+                summary.append("Response Given > ").append(this.givenList[i]).append("\n");
+                summary.append("Correct Answer > ").append(this.questionList.get(i).getAnswer()).append("\n");
+                summary.append("\n");
             }
         }
         return summary.toString();
@@ -202,6 +204,7 @@ public class QuizImpl implements Quiz, Serializable {
 
     /**
      * Used to increment the score attribute by 1 when the user answers a question correctly
+     *
      */
     public void incScore(){
         this.score += 1;
@@ -222,7 +225,7 @@ public class QuizImpl implements Quiz, Serializable {
      * @param response - the response to the question that the user has given
      */
     public void addGiven(int index, String response){
-        this.givenList.set(index, response);
+        this.givenList[index] = response;
 
     }
 
@@ -232,7 +235,7 @@ public class QuizImpl implements Quiz, Serializable {
      * the givenList at the same position as the question in the questionList, if the question was answered correctly,
      * the score is incremented, the passed attribute is then set if the percentage (score / n.o. questions) is greater
      * than 40, the user is also timed to record how long they take to complete the quiz, then a summary is given upon
-     * the completion of the quiz
+     * the completion of the quiz, cannot be tested due to requiring user input
      */
     public void takeQuiz(){
         Scanner s = new Scanner(System.in);
@@ -261,12 +264,12 @@ public class QuizImpl implements Quiz, Serializable {
 
     /**
      * Allows the user to retake the quiz by running the takeQuiz method after resetting the attributes which are set
-     * during the quiz
+     * during the quiz, cannot be tested due to use of user input
      */
     public void retakeQuiz(){
         this.score = 0;
         this.timeTaken = 0;
-        this.givenList = new ArrayList<>();
+        this.givenList = new String[this.questionList.size()];
         this.passed = false;
         takeQuiz();
     }
