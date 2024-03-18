@@ -140,6 +140,6 @@ public abstract class AbstractQuestion implements Question {
 /*
 TODO:
 - Make sure user can access questions stored in DB (make user enter id) (ask team)
-- shorten interfaces
+- shorten interfaces (do at end)
  */
 }
