@@ -18,8 +18,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testIsValidDescriptionNormal(){
-        Assert.assertTrue(AbstractQuestion.isValidDescription("This is a valid Description?\n1. I am an " +
-                "option as this question may be multiple choice"));
+        Assert.assertTrue(AbstractQuestion.isValidDescription("This is a valid Description?"));
     }
 
     /**

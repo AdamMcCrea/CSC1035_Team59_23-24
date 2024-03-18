@@ -18,7 +18,7 @@ public class QuizImpl implements Quiz, Serializable {
      * @throws IllegalArgumentException - if the id parameter is not valid
      * @throws InputMismatchException - if the id parameter is not an integer
      */
-    static boolean isValidId(int NId){
+    public static boolean isValidId(int NId){
         try{
             if(NId <= 0){
                 throw new IllegalArgumentException();
@@ -38,12 +38,12 @@ public class QuizImpl implements Quiz, Serializable {
      * @throws IllegalArgumentException if the inputted questionList is not valid
      * @throws InputMismatchException if the inputted questionList is not a list of Question objects
      */
-    static boolean isValidQuestionList(List<Question> NQuestionList){
+    public static boolean isValidQuestionList(List<Question> NQuestionList){
         try {
             if(NQuestionList.isEmpty()){
                 throw new IllegalArgumentException();
             }
-            if(NQuestionList.size() < 20){
+            if(NQuestionList.size() > 20){
                 throw new IllegalArgumentException();
             }
             return true;
@@ -279,7 +279,7 @@ public class QuizImpl implements Quiz, Serializable {
      * @return - a new Quiz object with attributes set to the parameters if they are valid
      * @throws IllegalArgumentException - if one or more of the parameters is not valid
      */
-    static Quiz getInstance(int NId, List<Question> NQuestionList){
+    public static Quiz getInstance(int NId, List<Question> NQuestionList){
         if(isValidId(NId) && isValidQuestionList(NQuestionList)){
             return new QuizImpl(NId, NQuestionList);
         }
