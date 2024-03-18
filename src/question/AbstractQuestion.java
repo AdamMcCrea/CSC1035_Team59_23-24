@@ -136,6 +136,6 @@ public abstract class AbstractQuestion implements Question, Serializable {
 TODO:
 - Add validation to set methods
 - Write tests
-- Make sure user can access questions stored in DB
+- Make sure user can access questions stored in DB (make user enter id)
  */
 }

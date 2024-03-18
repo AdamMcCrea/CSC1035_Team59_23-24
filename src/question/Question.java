@@ -49,6 +49,17 @@ public interface Question {
      */
     void setType(Type NType);
     /**
+     * returns a string representation of the Question, in this case, this is just the description of the question
+     * @return - a string representation of the Question object
+     */
+    String toString();
+    /**
+     * Used to check if one question object is equal to another
+     * @param question - the other question object being compared to this one
+     * @return true if the question objects are equal, false if not
+     */
+    boolean equals(Question question);
+    /**
      * Used to return the value of the answer attribute, overrides the other getAnswer method
      * @return - the answer attribute of the object
      */
