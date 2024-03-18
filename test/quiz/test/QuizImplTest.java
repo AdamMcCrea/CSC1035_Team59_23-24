@@ -15,14 +15,23 @@ import java.util.List;
  */
 public class QuizImplTest {
 
+    /**
+     * This test ensures that the isValidId method correctly returns true if a valid id is passed into it, and
+     * false if an invalid id is passed (valid when positive)
+     */
     @Test
-    public void testIsValidId(){
+    public void testIsValidIdValid(){
         //valid
         Assert.assertTrue(QuizImpl.isValidId(1));
         //invalid
         Assert.assertFalse(QuizImpl.isValidId(-1));
         Assert.assertFalse(QuizImpl.isValidId(0));
     }
+
+    /**
+     * This test ensures that the isValidQuestionList method correctly returns true if a valid list of questions is
+     * passed into it, and false if an invalid list of questions is passed (valid when between 1 and 20 items)
+     */
     @Test
     public void testIsValidQuestionList(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -60,6 +69,11 @@ public class QuizImplTest {
                 question16, question17, question18, question19, question20, question21);
         Assert.assertFalse(QuizImpl.isValidQuestionList(tooBig));
     }
+
+    /**
+     * This method ensures that the getId method correctly returns the id attribute's value and that the setId method
+     * correctly sets the attribute's value when it itself is valid
+     */
     @Test
     public void testGetAndSetId(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -69,6 +83,22 @@ public class QuizImplTest {
         quiz.setId(34);
         Assert.assertEquals(quiz.getId(), 34);
     }
+
+    /**
+     * ensures that the setId method throws an IllegalArgumentException when an invalid value is passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetIdInvalid(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+        quiz.setId(-67);
+    }
+    /**
+     * This test ensures that the questionList string is correctly returned when getQuestionList is called and the value
+     * of the questionList attribute is correctly set when the setGivenList method is run with a valid parameter
+     */
     @Test
     public void testGetAndSetQuestionList(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -79,6 +109,25 @@ public class QuizImplTest {
         quiz.setQuestionList(Arrays.asList(question1, question2, question3));
         Assert.assertEquals(quiz.getQuestionList(), Arrays.asList(question1, question2, question3));
     }
+
+    /**
+     * this test ensures that an IllegalArgumentError is thrown when an invalid value is passed into setQuestionList
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetQuestionListInvalid(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+        Quiz quiz = QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3));
+
+        quiz.setQuestionList(new ArrayList<>());
+
+    }
+
+    /**
+     * This test ensures that the given string is correctly returned when getGivenList is called and the value of the given
+     * attribute is correctly set when the setGivenList method is run with a valid parameter
+     */
     @Test
     public void testGetAndSetGivenList(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -89,6 +138,10 @@ public class QuizImplTest {
         quiz.setGivenList(exampleGiven);
         Assert.assertEquals(quiz.getGivenList(), exampleGiven);
     }
+    /**
+     * This test ensures that the score value is correctly returned when getScore is called and the value of the score
+     * attribute is correctly set when the setScore method is run
+     */
     @Test
     public void testGetAndSetScore(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -98,6 +151,10 @@ public class QuizImplTest {
         quiz.setScore(10);
         Assert.assertEquals(quiz.getScore(), 10);
     }
+    /**
+     * This test ensures that the timeTaken value is correctly returned when getTimeTaken is called and the value of the
+     * timeTaken attribute is correctly set when the setTimeTaken method is run
+     */
     @Test
     public void testGetAndSetTimeTaken(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -107,6 +164,10 @@ public class QuizImplTest {
         quiz.setTimeTaken(34f);
         Assert.assertEquals(34f, quiz.getTimeTaken(), 0);
     }
+    /**
+     * This test ensures that the passed value is correctly returned when getPassed is called and the value of the passed
+     * attribute is correctly set when the setPassed method is run
+     */
     @Test
     public void testGetAndSetPassed(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -116,6 +177,11 @@ public class QuizImplTest {
         quiz.setPassed(true);
         Assert.assertTrue(quiz.getPassed());
     }
+
+    /**
+     * This test ensures that the addGiven method adds the response parameter to the given array at the position specified
+     * by the index parameter
+     */
     @Test
     public void testAddGiven(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -129,6 +195,10 @@ public class QuizImplTest {
         Assert.assertArrayEquals(quiz.getGivenList(), expected);
 
     }
+
+    /**
+     * this test ensures that the toString method correctly generates and returns a string summary of the quiz
+     */
     @Test
     public void testToString(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -146,6 +216,10 @@ public class QuizImplTest {
                 "Correct Answer > answer1\n\n2. description2\nResponse Given > given 2\nCorrect Answer > answer2\n\n";
         Assert.assertEquals(quiz.toString(), expected);
     }
+
+    /**
+     * This test ensures that the incScore method increases the score attribute by 1
+     */
     @Test
     public void testIncScore(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -160,6 +234,10 @@ public class QuizImplTest {
         Assert.assertEquals(beforeInc + 1, afterInc);
         Assert.assertNotEquals(beforeInc, afterInc);
     }
+
+    /**
+     * This test ensures that the length of the quiz is correctly returned when the getLength method is called
+     */
     @Test
     public void testGetLength(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -171,6 +249,11 @@ public class QuizImplTest {
         Assert.assertEquals(quiz.getLength(), 3);
         Assert.assertNotEquals(quiz.getLength(), 1);
     }
+
+    /**
+     * This test ensures that a Quiz object is created and returned when the getInstance method is called with valid
+     * parameters
+     */
     @Test
     public void testGetInstanceNormal(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -179,6 +262,11 @@ public class QuizImplTest {
 
         Assert.assertNotNull(QuizImpl.getInstance(71, Arrays.asList(question1, question2, question3)));
     }
+
+    /**
+     * This test ensures that the getInstance method throws an IllegalArgumentException when an invalid id is given as
+     * a parameter
+     */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidId(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
@@ -187,6 +275,11 @@ public class QuizImplTest {
 
         QuizImpl.getInstance(-7, Arrays.asList(question1, question2, question3));
     }
+
+    /**
+     * This test ensures that the getInstance method throws an IllegalArgumentException when an invalid questionList is
+     * given as a parameter
+     */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidQuestionList(){
         QuizImpl.getInstance(1, new ArrayList<>());

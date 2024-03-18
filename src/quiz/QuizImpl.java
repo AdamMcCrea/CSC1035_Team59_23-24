@@ -124,19 +124,33 @@ public class QuizImpl implements Quiz, Serializable {
     }
 
     /**
-     * Used to set the value of the id attribute to the parameter
+     * Used to set the value of the id attribute to the parameter if it is valid
      * @param NId - the value which the id attribute will be set to
+     * @throws IllegalArgumentException - when the id parameter is invalid
      */
     public void setId(int NId) {
-        this.id = NId;
+        if(isValidId(NId)){
+            this.id = NId;
+        }
+        else{
+            throw new IllegalArgumentException();
+        }
+
     }
 
     /**
-     * Used to set the list of questions in the questionList attribute to the parameter
+     * Used to set the list of questions in the questionList attribute to the parameter if it is valid
      * @param NQuestionList - the list of questions to be set to the questionList attribute
+     * @throws IllegalArgumentException when the parameter is invalid
      */
     public void setQuestionList(List<Question> NQuestionList) {
-        this.questionList = NQuestionList;
+        if(isValidQuestionList(NQuestionList)){
+            this.questionList = NQuestionList;
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
+
     }
 
     /**

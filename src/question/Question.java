@@ -41,8 +41,9 @@ public interface Question {
     /**
      * Used to set the value of the Description attribute to the parameter if it is valid
      * @param NDescription - the new Description of the Question object
+     * @throws IllegalArgumentException when the parameter is invalid
      */
-    void setDescription(String NDescription);
+    void setDescription(String NDescription) throws IllegalArgumentException;
     /**
      * Used to set the value of the Type attribute to the parameter, no validation needed as enums are used
      * @param NType - the new Type of the Question object

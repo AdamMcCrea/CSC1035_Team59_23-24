@@ -41,13 +41,15 @@ public interface Quiz {
     /**
      * Used to set the value of the id attribute to the parameter
      * @param NId - the value which the id attribute will be set to
+     * @throws IllegalArgumentException when the parameter is invalid
      */
-    void setId(int NId);
+    void setId(int NId) throws IllegalArgumentException;
     /**
      * Used to set the list of questions in the questionList attribute to the parameter
      * @param NQuestionList - the list of questions to be set to the questionList attribute
+     * @throws IllegalArgumentException when the parameter is invalid
      */
-    void setQuestionList(List<Question> NQuestionList);
+    void setQuestionList(List<Question> NQuestionList) throws IllegalArgumentException;
     /**
      * Used to set the list of strings in the givenList attribute to the parameter
      * @param NGivenList - the list of strings to be set to the givenList attribute

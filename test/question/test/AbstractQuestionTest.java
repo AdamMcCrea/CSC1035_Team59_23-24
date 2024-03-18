@@ -65,8 +65,8 @@ public class AbstractQuestionTest {
     }
 
     /**
-     * This test ensures that the setId method correctly sets the value of the id attribute by creating a question object
-     * and calling the method to change id value, then checking if it has changed
+     * This test ensures that the setId method correctly sets the value of the id attribute by
+     * creating a question object and calling the method to change id value, then checking if it has changed
      */
     @Test
     public void testSetId(){
@@ -75,19 +75,28 @@ public class AbstractQuestionTest {
         question.setId(1);
         Assert.assertEquals(question.getId(), 1);
     }
-
     /**
-     * This test ensures that the setDescription method correctly sets the value of the description attribute by creating a
-     * question object and calling the method to change id value, then checking if it has changed
+     * This test ensures that the setDescription method correctly sets the value of the description attribute when it
+     * is valid by creating a question object and calling the method to change id value, then checking if it has changed
      */
     @Test
-    public void testSetDescription(){
+    public void testSetDescriptionValid(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
         );
         question.setDescription("desc");
         Assert.assertEquals(question.getDescription(), "desc");
     }
 
+    /**
+     * Ensures that an IllegalArgumentException is thrown when an invalid value is passed into setDescription
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetDescriptionInvalid(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
+
+        question.setAnswer("***");
+    }
     /**
      * This test ensures that the setType method correctly sets the value of the type attribute by creating a question object
      * and calling the method to change id value, then checking if it has changed

@@ -36,11 +36,20 @@ public class FreeResponseQuestionTest {
      * object and using the method to see if the answer string has updated
      */
     @Test
-    public void testSetAnswer(){
+    public void testSetAnswerNormal(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
         );
         question.setAnswer("new answer");
         Assert.assertEquals(question.getAnswer(), "new answer");
+    }
+    /**
+     * This test ensures that an IllegalArgumentException is thrown when an invalid answer is passed into the method
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetAnswerInvalid(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
+        question.setAnswer("***");
     }
 
     /**

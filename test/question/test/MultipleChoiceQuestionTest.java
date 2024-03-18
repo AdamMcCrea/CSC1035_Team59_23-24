@@ -112,7 +112,7 @@ public class MultipleChoiceQuestionTest {
      * object and using the method to see if the answer list has updated
      */
     @Test
-    public void testSetAnswer(){
+    public void testSetAnswerValid(){
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
@@ -121,13 +121,23 @@ public class MultipleChoiceQuestionTest {
         question.setAnswer(newAnswer, options);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
     }
-
+    /**
+     * This test ensures that an illegal argument exception is correctly thrown when an invalid answer list is passed
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetAnswerInvalid(){
+        List<String> answer = List.of("a");
+        String options = "a. I am an example option\nb. I am also an example option";
+        MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
+                options, answer);
+        question.setAnswer(List.of("**"), options);
+    }
     /**
      * This test ensures that the setAnswer method correctly sets the options attribute by creating a MultipleChoiceQuestion
      * object and using the method to see if the options string has updated
      */
     @Test
-    public void testSetOptions(){
+    public void testSetOptionsValid(){
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
@@ -135,6 +145,18 @@ public class MultipleChoiceQuestionTest {
         String newOptions = "a. I am a kind of example\nb. I am something to do with examples";
         question.setOptions(newOptions);
         Assert.assertEquals(question.getOptions(), newOptions);
+    }
+    /**
+     * This test ensures that an IllegalArgumentException is thrown when the testSetOptions is called with an invalid
+     * parameter
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetOptionsInvalid(){
+        List<String> answer = List.of("a");
+        String options = "a. I am an example option\nb. I am also an example option";
+        MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
+                options, answer);
+        question.setOptions("");
     }
 
     /**

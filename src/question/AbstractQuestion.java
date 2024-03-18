@@ -84,6 +84,9 @@ public abstract class AbstractQuestion implements Question, Serializable {
     public void setDescription(String NDescription) {
         if(isValidDescription(NDescription))
                 this.description = NDescription;
+        else {
+            throw new IllegalArgumentException();
+        }
     }
 
     /**
@@ -136,9 +139,8 @@ public abstract class AbstractQuestion implements Question, Serializable {
     }
 /*
 TODO:
-- Write tests
+- Add valid fail tests for set methods
 - Make sure user can access questions stored in DB (make user enter id)
 - shorten interfaces
-- add getInstance() to quiz interface
  */
 }
