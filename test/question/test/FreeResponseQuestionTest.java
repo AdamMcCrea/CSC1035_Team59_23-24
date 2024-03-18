@@ -1,0 +1,91 @@
+package test.question.test;
+import org.junit.Assert;
+import org.junit.Test;
+import src.question.FreeResponseQuestion;
+import src.question.Question;
+
+/**
+ * This class tests the functionality of methods declared in the FreeResponseQuestion subclass
+ */
+public class FreeResponseQuestionTest {
+    /**
+     * This test ensures that the isValidAnswer method correctly returns true if a valid answer is passed into it, and
+     * false if an invalid character is used or an empty string is passed
+     */
+    @Test
+    public void testIsValidAnswer(){
+        //normal case
+        Assert.assertTrue(FreeResponseQuestion.isValidAnswer("I am a valid answer 5"));
+        //invalid
+        Assert.assertFalse(FreeResponseQuestion.isValidAnswer("I am not a valid answer, :/*&*#/.,/@"));
+        Assert.assertFalse(FreeResponseQuestion.isValidAnswer(""));
+    }
+
+    /**
+     * This test ensures that the getAnswer method returns the answer attribute of the question by creating a
+     * FreeResponseQuestion object and calling the method, then checking it against an expected value
+     */
+    @Test
+    public void testGetAnswer(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
+                Question.Type.FREERESPONSE);
+        Assert.assertEquals(question.getAnswer(), "answer");
+    }
+
+    /**
+     * This test ensures that the setAnswer method correctly sets the answer attribute by creating a MultipleChoiceQuestion
+     * object and using the method to see if the answer string has updated
+     */
+    @Test
+    public void testSetAnswer(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
+                Question.Type.FREERESPONSE);
+        question.setAnswer("new answer");
+        Assert.assertEquals(question.getAnswer(), "new answer");
+    }
+
+    /**
+     * This method ensures that a FreeResponseQuestion object is created when the getInstance method is called with
+     * valid parameters
+     */
+    @Test
+    public void testGetInstanceNormal(){
+        Assert.assertNotNull(FreeResponseQuestion.getInstance("description", "answer",
+                Question.Type.FREERESPONSE));
+
+    }
+
+    /**
+     * This test ensures that an IllegalArgumentException is thrown when an invalid description parameter is passed
+     * into the getInstance method
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetInstanceInvalidDescription(){
+        FreeResponseQuestion.getInstance("***", "Answer", Question.Type.FREERESPONSE);
+    }
+
+    /**
+     * This test ensures that an IllegalArgumentException is thrown when an invalid answer parameter is passed
+     * into the getInstance method, type does not need to be validated in this way as it uses enums
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetInstanceInvalidAnswer(){
+        FreeResponseQuestion.getInstance("description", "***", Question.Type.MULTIPLECHOICE);
+    }
+
+    /**
+     * This test ensures that the checkAnswer method returns true when the parameter is equal to the answer attribute
+     * and false if not, this is done by creating a FreeResponseQuestion object and calling this method, passing in a
+     * correct and incorrect answer
+     */
+    @Test
+    public void testCheckAnswer(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
+                Question.Type.FREERESPONSE);
+        //This is the correct answer
+        Assert.assertTrue(question.checkAnswer("answer"));
+        //This is the wrong answer
+        Assert.assertFalse(question.checkAnswer("not answer"));
+    }
+
+}

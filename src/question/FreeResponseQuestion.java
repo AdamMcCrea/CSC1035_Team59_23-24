@@ -14,21 +14,21 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
 
     /**
      * This static method checks if the inputted Answer would create a valid FreeResponseQuestion object by making sure
-     * it is not null and only contains letters and numbers. This method will be called before a Question object is
+     * it is not null and only contains letters, numbers and grave accents. This method will be called before a Question object is
      * created, to ensure an object can be created, and thus is static
      * @param NAnswer - the answer attribute of the new Question object
      * @return - true if the answer parameter is valid, false if not
      * @throws IllegalArgumentException - if the answer parameter is not valid
      * @throws InputMismatchException - if the answer attribute is not a string
      */
-    static boolean isValidAnswer(String NAnswer){
+    public static boolean isValidAnswer(String NAnswer){
         try{
             if(Objects.equals(NAnswer, "")){
                 throw new IllegalArgumentException();
             }
-            //making sure answer does not contain special characters, only letters and numbers
+            //making sure answer does not contain special characters, only letters, numbers and grave accents
             for(char c : NAnswer.toCharArray())
-                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 32 || c <= 9)){
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 32 || (c >= 48 && c <= 57) || c == 96)){
                     throw new IllegalArgumentException();
 
             }
@@ -78,7 +78,7 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * @return - the created FreeResponseQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are not valid
      */
-    static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
+    public static FreeResponseQuestion getInstance(String NDescription, String NAnswer, Type NType){
         if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
             return new FreeResponseQuestion(NDescription, NType, NAnswer);
         }

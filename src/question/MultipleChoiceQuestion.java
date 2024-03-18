@@ -1,5 +1,6 @@
 package src.question;
 
+import javax.print.attribute.standard.MediaSize;
 import java.io.Serializable;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -16,14 +17,15 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * This static method checks if the inputted options string would create a valid MultipleChoiceQuestion object by
      * making sure it is not null, contains between 2 and 26 options (minimum 2 as that is the minimum for a multiple
      * choice question and maximum 26 as each option is represented by a letter and there are only 26 letters) also
-     * ensures that the string only contains letters, numbers, fullstops and backslashes. This method will be called
-     * before a Question object is created, to ensure an object can be created, and thus is static
+     * ensures that the string only contains letters, numbers, fullstops, new lines and grave accents, also ensures
+     * that there are no duplicate options. This method will be called before a Question object is created, to ensure an object can be created, and thus is
+     * static
      * @param NOptions - the options attribute of the new Question object
      * @return - true if the options parameter is valid, false if not
      * @throws IllegalArgumentException - if the options parameter is not valid
      * @throws InputMismatchException - if the options parameter is not a string
      */
-    static boolean isValidOptions(String NOptions){
+    public static boolean isValidOptions(String NOptions){
         //iterating through NOptions to find number of options by finding number of lines
         List<String> optionsList = List.of(NOptions.split("\n"));
         try {
@@ -37,10 +39,24 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
             if (optionsList.size() < 2 || optionsList.size() > 26){
                 throw new IllegalArgumentException();
             }
+            //checking if there are duplicate options using boolean flag duplicate and iterating through the list of options
+            boolean duplicate = false;
+            for(int x = 0; x < optionsList.size(); x++){
+                for(int y = x + 1; y < optionsList.size(); y++){
+                    if(Objects.equals(optionsList.get(x), optionsList.get(y))){
+                        duplicate = true;
+                        break;
+                    }
+                }
+            }
+            if (duplicate){
+                throw new IllegalArgumentException();
+            }
 
-            //making sure options only contains letters, numbers, fullstops and backslashes (for \n)
+            //making sure options only contains letters, numbers, fullstops, new lines and grave accents
             for(char c : NOptions.toCharArray())
-                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 92 || c == 32 || c <= 9|| c == 46)){
+                if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 10 || c == 32 || (c >= 48 && c <= 57)||
+                        c == 46 || c == 96)){
                     throw new IllegalArgumentException();
                 }
             return true;
@@ -54,14 +70,14 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * by making sure that the number of answers is not 0 and not greater than or equal to the number of options for
      * the question (as at least 1 option must be incorrect), also makes sure that each answer string in the list only
      * consists of a single character which is a lower-case letter, and ensures that the answers attribute is a list of
-     * strings
+     * strings and that there are no duplicates in this list
      * @param NAnswers - the Answers attribute of the new Question object
      * @param NOptions - the options attribute of the new Question object
      * @return - true if the Answers parameter is valid, false if not
      * @throws InputMismatchException - if the inputted Answers attribute is not a list of strings
      * @throws IllegalArgumentException - if the Answers parameter is not valid
      */
-    static boolean isValidAnswers(List<String> NAnswers, String NOptions){
+    public static boolean isValidAnswers(List<String> NAnswers, String NOptions){
         //iterating through NOptions to find number of questions by finding number of lines-1
         List<String> optionsList = List.of(NOptions.split("\n"));
         try{
@@ -70,13 +86,26 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
             }
             for (String nAnswer : NAnswers) {
                 for (char c : nAnswer.toCharArray()) {
-                    if (!((c >= 65 && c <= 90))) {
+                    if (!((c >= 97 && c <= 122))) {
                         throw new IllegalArgumentException();
                     }
                 }
                 if (nAnswer.length() != 1) {
                     throw new IllegalArgumentException();
                 }
+            }
+            //checking if there are duplicate answers using boolean flag duplicate and iterating through list of answers
+            boolean duplicate = false;
+            for(int x = 0; x < NAnswers.size(); x++){
+                for(int y = x + 1; y < NAnswers.size(); y++){
+                    if(Objects.equals(NAnswers.get(x), NAnswers.get(y))){
+                        duplicate = true;
+                        break;
+                    }
+                }
+            }
+            if (duplicate){
+                throw new IllegalArgumentException();
             }
             return true;
         }catch (IllegalArgumentException | InputMismatchException e){
@@ -114,7 +143,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * Used to set the value of the object's answers attribute to the parameter
      * @param NAnswers - the new Answers attribute (list of answers to the question)
      */
-    public void setAnswers(List<String> NAnswers) {
+    public void setAnswer(List<String> NAnswers) {
         this.answers = NAnswers;
     }
 
@@ -151,7 +180,7 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
      * @return - the new MultipleChoiceQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are invalid
      */
-    static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
+    public static MultipleChoiceQuestion getInstance(String NDescription, Type NType, String NOptions, List<String> NAnswers) {
         if(isValidDescription(NDescription) && isValidOptions(NOptions) && isValidAnswers(NAnswers, NOptions)){
             return new MultipleChoiceQuestion(NDescription, NType, NOptions, NAnswers);
         }
