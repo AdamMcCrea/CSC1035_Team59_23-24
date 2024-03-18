@@ -4,6 +4,9 @@ import src.question.Question;
 
 import java.util.List;
 
+/**
+ * This is the interface for the Quiz class, defining which methods can be accessed by external classes
+ */
 public interface Quiz {
     int getId();
     List<Question> getQuestionList();
