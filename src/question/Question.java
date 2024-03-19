@@ -61,7 +61,7 @@ public interface Question {
      */
     boolean equals(Question question);
     /**
-     * Used to return the value of the answer attribute, overrides the other getAnswer method
+     * Used to return the value of the answer attribute
      * @return - the answer attribute of the object
      */
     String getAnswer();
