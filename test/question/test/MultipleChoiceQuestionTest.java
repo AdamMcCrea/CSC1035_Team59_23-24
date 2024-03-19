@@ -19,23 +19,57 @@ public class MultipleChoiceQuestionTest {
      * or having more than 26 options or having duplicate options)
      */
     @Test
-    public void testIsValidOptions(){
-        //valid
+    public void testIsValidOptionsNormal(){
         Assert.assertTrue(MultipleChoiceQuestion.isValidOptions("a. I am a valid option\nb. I am also a valid " +
                 "option"));
-        //invalid
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions(""));
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("**^&@"));
-        //too short
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. I am a valid option but you cannot have a " +
-                "multiple choice question with 1 option"));
-        //too long
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. there\nb. are\nc. too\nd. many\ne. options" +
+
+    }
+
+    /**
+     * This test ensures that the isValidOptions method throws an IllegalArgumentException when an empty options string
+     * is passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidOptionsEmpty(){
+        MultipleChoiceQuestion.isValidOptions("");
+    }
+    /**
+     * This test ensures that the isValidOptions method throws an IllegalArgumentException when one or more invalid chars
+     * are passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidOptionsInvalidChar(){
+        MultipleChoiceQuestion.isValidOptions("**^&@");
+    }
+    /**
+     * This test ensures that the isValidOptions method throws an IllegalArgumentException when too few options are
+     * passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidOptionsTooShort(){
+        MultipleChoiceQuestion.isValidOptions("a. I am a valid option but you cannot have a " +
+                "multiple choice question with 1 option");
+    }
+
+    /**
+     * this test ensures that the isValidOptions method throws an IllegalArgumentException when too many options are
+     * passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidOptionsTooLong(){
+        MultipleChoiceQuestion.isValidOptions("a. there\nb. are\nc. too\nd. many\ne. options" +
                 "\nf. here\ng. to\nh. be\ni. answered\nj. with\nk. the\nl. letters\nm. in\nn. the\n o. letters\np. in\n" +
                 "q. the\nr. alphabet\ns. option1\nt. option2\nu. option3\nv. option4\nw. option5\nx. option6\ny. option7\nz. " +
-                "option8\nab.option9"));
-        //duplicate options
-        Assert.assertFalse(MultipleChoiceQuestion.isValidOptions("a. I am an option\na. I am an option"));
+                "option8\nab.option9");
+    }
+
+    /**
+     * This test ensures that the isValidOptions method throws an IllegalArgumentException when duplicate options are
+     * passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidOptionsDuplicate(){
+        MultipleChoiceQuestion.isValidOptions("a. I am an option\na. I am an option");
     }
 
     /**
@@ -44,27 +78,74 @@ public class MultipleChoiceQuestionTest {
      * letter and duplicates are not allowed)
      */
     @Test
-    public void testIsValidAnswers(){
+    public void testIsValidAnswersNormal(){
         List<String> valid = List.of("a");
         String exampleOptions = "a. I am an example option\nb. I am also an example option";
-        //valid
         Assert.assertTrue(MultipleChoiceQuestion.isValidAnswers(valid, exampleOptions));
-        //empty list
-        List<String> empty = new ArrayList<>();
-        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(empty, exampleOptions));
-        //greater n.o. answers than options
+    }
+
+    /**
+     * this test ensures that the isValidAnswers method correctly throws an IllegalArgumentException when an empty list
+     * is passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersEmpty(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
+        MultipleChoiceQuestion.isValidAnswers(new ArrayList<>(), exampleOptions);
+    }
+
+    /**
+     * This test ensures that the isValidAnswers method correctly throws an IllegalArgumentException when an answer list
+     * with more answers than options is inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersGreaterThanOptions(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
         List<String> greaterThanOptions = Arrays.asList("a", "b", "c");
-        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(greaterThanOptions, exampleOptions));
-        //same n.o. answers as options
+        MultipleChoiceQuestion.isValidAnswers(greaterThanOptions, exampleOptions);
+    }
+
+    /**
+     * This test ensures that the isValidAnswers method correctly throws an IllegalArgumentException when an answer list
+     * with the same n.o. answers as options is inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersSameAnswersAsOptions(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
         List<String> sameAsOptions = Arrays.asList("a", "b");
-        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(sameAsOptions, exampleOptions));
-        //invalid characters
+        MultipleChoiceQuestion.isValidAnswers(sameAsOptions, exampleOptions);
+    }
+
+    /**
+     * This test ensures that the isValidAnswers method correctly throws an IllegalArgumentException if an answer contains
+     * an invalid char
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersInvalidChar(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
         List<String> invalidChars = List.of("*");
-        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(invalidChars, exampleOptions));
-        //answers longer than 1 char
+        MultipleChoiceQuestion.isValidAnswers(invalidChars, exampleOptions);
+
+    }
+
+    /**
+     * this method ensures that the isValidAnswers method correctly throws an IllegalArgumentException when an answer
+     * is longer than 1 char
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersTooLong(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
         List<String> longAnswers = List.of("ans");
-        Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(longAnswers, exampleOptions));
-        //duplicate answers
+        MultipleChoiceQuestion.isValidAnswers(longAnswers, exampleOptions);
+    }
+
+    /**
+     * This test ensures that the IsValidAnswers method correctly throws an IllegalArgumentException when duplicate
+     * answers are inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswersDuplicates(){
+        String exampleOptions = "a. I am an example option\nb. I am also an example option";
         List<String> dupeAnswers = Arrays.asList("a", "a");
         Assert.assertFalse(MultipleChoiceQuestion.isValidAnswers(dupeAnswers, exampleOptions));
     }

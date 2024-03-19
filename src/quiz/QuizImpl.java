@@ -14,19 +14,18 @@ public class QuizImpl implements Quiz, Serializable {
      * This static method checks if the inputted id would create a valid Quiz object by making sure that the id is
      * positive
      * @param NId - the value of the id attribute to be checked
-     * @return true if the id is valid, false if not
+     * @return true if the id is valid
      * @throws IllegalArgumentException - if the id parameter is not valid
-     * @throws InputMismatchException - if the id parameter is not an integer
      */
     public static boolean isValidId(int NId){
         try{
             if(NId <= 0){
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Cannot have negative id, try again");
 
             }
             return true;
-        }catch (IllegalArgumentException | InputMismatchException e){
-            return false;
+        }catch (IllegalArgumentException e){
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -34,21 +33,20 @@ public class QuizImpl implements Quiz, Serializable {
      * This static method checks if the inputted questionList would create a valid Quiz object by making sure that the
      * questionList is not empty and contains fewer than 20 questions,
      * @param NQuestionList - the questionList that will be checked to see if it is valid
-     * @return - true if the questionList is valid and false if not
+     * @return - true if the questionList is valid
      * @throws IllegalArgumentException if the inputted questionList is not valid
-     * @throws InputMismatchException if the inputted questionList is not a list of Question objects
      */
     public static boolean isValidQuestionList(List<Question> NQuestionList){
         try {
             if(NQuestionList.isEmpty()){
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Cannot have empty Quiz");
             }
             if(NQuestionList.size() > 20){
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Quiz too big");
             }
             return true;
-        }catch (IllegalArgumentException | InputMismatchException e){
-            return false;
+        }catch (IllegalArgumentException e){
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -132,9 +130,6 @@ public class QuizImpl implements Quiz, Serializable {
         if(isValidId(NId)){
             this.id = NId;
         }
-        else{
-            throw new IllegalArgumentException();
-        }
 
     }
 
@@ -146,9 +141,6 @@ public class QuizImpl implements Quiz, Serializable {
     public void setQuestionList(List<Question> NQuestionList) {
         if(isValidQuestionList(NQuestionList)){
             this.questionList = NQuestionList;
-        }
-        else {
-            throw new IllegalArgumentException();
         }
 
     }

@@ -107,7 +107,7 @@ to the subclasses as they handle answers in a different way)
 
 **Methods not declared by interface:**
 - isValidDescription - returns true if the description is valid (only contains letters, numbers, spaces, question marks 
-and grave accents and is not empty), returns false if not, static so it can be used without creating an object
+and grave accents and is not empty), throws exception if not, static so it can be used without creating an object
 - setAll - sets all attributes in superclass with validation for description
 
 ### FreeResponseQuestion class - 
@@ -120,7 +120,7 @@ Response question, it also implements some methods from the interface
 
 **Methods not declared by interface:**
 - IsValidAnswer - returns true if the answer is valid (not empty, only contains letters, numbers, spaces and grave accents)
-returns false if not, static so it can be used without creating an object
+  throws exception if not, static so it can be used without creating an object
 - setAnswer - checks that an answer parameter is valid, if it is, the answer attribute is set to it
 - Constructor - Used to create a new FreeResponseQuestion object, set to private so factory methods must be used which
 enforce validation without creating an object
@@ -139,9 +139,10 @@ Choice question, it also implements some methods from the interface
 **Methods not declared by interface:**
 - isValidOptions - returns true if the options string is valid (not empty, between 2 and 26 options, no duplicate 
 options, only contains letters, numbers, fullstops, new lines and grave accents)
-returns false if not, static so it can be used without creating an object
+  throws exception if not, static so it can be used without creating an object
 - isValidAnswers - returns true if the answers list is valid(not empty, fewer answers than options, only contains lower 
-case letters and each answer must be a single character), static so it can be used without creating an object
+case letters and each answer must be a single character), throws exception if not, static so it can be used without 
+creating an object
 - getAnswerList - returns the list of answers (getAnswer returns a string representation of the list)
 - getOptions - returns the options attribute
 - setAnswer - sets the Answer attribute to the inputted list if it is valid, if not an IllegalArgumentException is thrown 
@@ -193,9 +194,9 @@ This class implements the methods defines in the Quiz interface
 - passed - true if the user achieved greater than 40% on the quiz
 
 **Methods not defined by interface:**
-- IsValidId - returns true if the inputted integer is a valid id (positive integer) and false if not
+- IsValidId - returns true if the inputted integer is a valid id (positive integer) and throws exception if not
 - IsValidQuestionList - returns true if the inputted list is a valid QuestionList (between 1 and 19 Question objects in it)
-returns false if not
+  throws exception if not
 - Constructor - Used to create a new Quiz object, set to private so factory methods must be used which enforce validation 
 without creating an object
 - getInstance - factory method used to validate inputs to constructor and only create object if inputs are valid, an

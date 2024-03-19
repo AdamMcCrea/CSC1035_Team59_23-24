@@ -22,13 +22,20 @@ public class AbstractQuestionTest {
     }
 
     /**
-     * This test ensures that the isValidDescription method returns false when an invalid character is used of the
-     * description is empty
+     * This test ensures that the isValidDescription method throws an IllegalArgumentError when the description is empty
      */
-    @Test
-    public void testIsValidDescriptionInvalid(){
-        Assert.assertFalse(AbstractQuestion.isValidDescription("I am not a valid description, *#@@____&&"));
-        Assert.assertFalse(AbstractQuestion.isValidDescription(""));
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidDescriptionEmpty(){
+        AbstractQuestion.isValidDescription("");
+    }
+
+    /**
+     * This test ensures that the isValidDescription method throws an IllegalArgumentException when the description contains
+     * an invalid char
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidDescriptionInvalidChar(){
+        AbstractQuestion.isValidDescription("I am not a valid description, *#@@____&&");
     }
 
     /**

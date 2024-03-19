@@ -21,11 +21,24 @@ public class QuizImplTest {
      */
     @Test
     public void testIsValidIdValid(){
-        //valid
         Assert.assertTrue(QuizImpl.isValidId(1));
-        //invalid
-        Assert.assertFalse(QuizImpl.isValidId(-1));
-        Assert.assertFalse(QuizImpl.isValidId(0));
+
+    }
+
+    /**
+     * This test ensures that an IllegalArgumentException is correctly thrown when a negative id is inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidIdNegative(){
+        QuizImpl.isValidId(-1);
+    }
+
+    /**
+     * This test ensures that an IllegalArgumentException is correctly thrown when an id of 0 is inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidIdZero(){
+        QuizImpl.isValidId(0);
     }
 
     /**
@@ -33,7 +46,32 @@ public class QuizImplTest {
      * passed into it, and false if an invalid list of questions is passed (valid when between 1 and 20 items)
      */
     @Test
-    public void testIsValidQuestionList(){
+    public void testIsValidQuestionListValid(){
+        Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
+        Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
+        Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
+
+        List<Question> valid = Arrays.asList(question1, question2, question3);
+        Assert.assertTrue(QuizImpl.isValidQuestionList(valid));
+
+
+
+    }
+
+    /**
+     * This test ensures that an IllegalArgumentException is correctly thrown when an empty list is inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidQuestionListEmpty(){
+        QuizImpl.isValidQuestionList(new ArrayList<>());
+    }
+
+    /**
+     * This test ensures that the isValidQuestionList method correctly throws an IllegalArgumentException when too many
+     * questions are inputted
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidQuestionListTooBig(){
         Question question1 = FreeResponseQuestion.getInstance("description1", "answer1");
         Question question2 = FreeResponseQuestion.getInstance("description2", "answer2");
         Question question3 = FreeResponseQuestion.getInstance("description3", "answer3");
@@ -56,18 +94,10 @@ public class QuizImplTest {
         Question question20 = FreeResponseQuestion.getInstance("description20", "answer20");
         Question question21 = FreeResponseQuestion.getInstance("description21", "answer21");
 
-        //valid list
-        List<Question> valid = Arrays.asList(question1, question2, question3);
-        Assert.assertTrue(QuizImpl.isValidQuestionList(valid));
-        //invalid
-
-        //empty list
-        Assert.assertFalse(QuizImpl.isValidQuestionList(new ArrayList<Question>()));
-        //too big
         List<Question> tooBig = Arrays.asList(question1, question2, question3, question4, question5, question6,
                 question7, question8, question9, question10, question11, question12, question13, question14, question15,
                 question16, question17, question18, question19, question20, question21);
-        Assert.assertFalse(QuizImpl.isValidQuestionList(tooBig));
+        QuizImpl.isValidQuestionList(tooBig);
     }
 
     /**

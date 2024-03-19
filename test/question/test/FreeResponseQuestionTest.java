@@ -14,12 +14,26 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testIsValidAnswer(){
-        //normal case
         Assert.assertTrue(FreeResponseQuestion.isValidAnswer("I am a valid answer 5"));
-        //invalid
-        Assert.assertFalse(FreeResponseQuestion.isValidAnswer("I am not a valid answer, :/*&*#/.,/@"));
-        Assert.assertFalse(FreeResponseQuestion.isValidAnswer(""));
     }
+
+    /**This test ensures that the IsValidAnswer method correctly throws an IllegalArgumentException when an empty
+     * answer is passed into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswerEmpty(){
+       FreeResponseQuestion.isValidAnswer("");
+    }
+
+    /**
+     * This test ensures that the isValidAnswer method correctly throws an IllegalArgumentException when one or more
+     * invalid chars are entered
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidAnswerInvalidChar(){
+        FreeResponseQuestion.isValidAnswer("I am not a valid answer, :/*&*#/.,/@");
+    }
+
 
     /**
      * This test ensures that the getAnswer method returns the answer attribute of the question by creating a

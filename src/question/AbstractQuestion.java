@@ -15,27 +15,26 @@ public abstract class AbstractQuestion implements Question {
      * the description is not null and only contains letters, question marks, numbers  and grave accents. This
      * method will be called before a Question object is created, to ensure an object can be created, and thus is static
      * @param NDescription - The description of the new Question object
-     * @return - True if the Description is valid, False if not
+     * @return - True if the Description is valid
      * @throws IllegalArgumentException - if the Description parameter is not valid
-     * @throws InputMismatchException - if the Description parameter is not a string
      */
     public static boolean isValidDescription(String NDescription){
 
         try{
             if(Objects.equals(NDescription, "")){
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Please enter a value");
             }
             //making sure description only contains letters, numbers, question marks and grave accents
             for(char c : NDescription.toCharArray())
                 if(!(( c>= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 32  ||
                         c == 46 || c == 63 || c == 96)){
-                    throw new IllegalArgumentException();
+                    throw new IllegalArgumentException("invalid character entered, try again");
 
 
                 }
             return true;
-        }catch (InputMismatchException | IllegalArgumentException e){
-            return false;
+        }catch (IllegalArgumentException e){
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
@@ -84,9 +83,6 @@ public abstract class AbstractQuestion implements Question {
     public void setDescription(String NDescription) {
         if(isValidDescription(NDescription))
                 this.description = NDescription;
-        else {
-            throw new IllegalArgumentException();
-        }
     }
 
     /**
