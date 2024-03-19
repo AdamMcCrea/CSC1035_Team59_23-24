@@ -105,6 +105,16 @@ public class User {
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
+    public void setCorrect(question.Question) {
+        notSeen.remove(Question);
+        correct.add(Question);
+    }
+
+    public void setIncorrect(question.Question) {
+        notSeen.remove(Question);
+        incorrect.add(Question);
+    }
+
     public void updateCheck() {
         QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
