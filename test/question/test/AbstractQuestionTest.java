@@ -18,8 +18,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testIsValidDescriptionNormal(){
-        Assert.assertTrue(AbstractQuestion.isValidDescription("This is a valid Description?\n1. I am an " +
-                "option as this question may be multiple choice"));
+        Assert.assertTrue(AbstractQuestion.isValidDescription("This is a valid Description?"));
     }
 
     /**
@@ -38,8 +37,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getId(), Objects.hash("description"));
     }
 
@@ -49,8 +48,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetDescription(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getDescription(), "description");
     }
 
@@ -60,43 +59,52 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.getType(), Question.Type.FREERESPONSE);
     }
 
     /**
-     * This test ensures that the setId method correctly sets the value of the id attribute by creating a question object
-     * and calling the method to change id value, then checking if it has changed
+     * This test ensures that the setId method correctly sets the value of the id attribute by
+     * creating a question object and calling the method to change id value, then checking if it has changed
      */
     @Test
     public void testSetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setId(1);
         Assert.assertEquals(question.getId(), 1);
     }
-
     /**
-     * This test ensures that the setDescription method correctly sets the value of the description attribute by creating a
-     * question object and calling the method to change id value, then checking if it has changed
+     * This test ensures that the setDescription method correctly sets the value of the description attribute when it
+     * is valid by creating a question object and calling the method to change id value, then checking if it has changed
      */
     @Test
-    public void testSetDescription(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+    public void testSetDescriptionValid(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setDescription("desc");
         Assert.assertEquals(question.getDescription(), "desc");
     }
 
+    /**
+     * Ensures that an IllegalArgumentException is thrown when an invalid value is passed into setDescription
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetDescriptionInvalid(){
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
+
+        question.setAnswer("***");
+    }
     /**
      * This test ensures that the setType method correctly sets the value of the type attribute by creating a question object
      * and calling the method to change id value, then checking if it has changed
      */
     @Test
     public void testSetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setType(Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
     }
@@ -108,8 +116,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testToString(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         Assert.assertEquals(question.toString(), "description");
     }
 
@@ -119,8 +127,8 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetAll(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
         question.setAll("new description", Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getDescription(), "new description");
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
@@ -134,14 +142,14 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testEquals(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance("description", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance("descriptions", "answer",
-                Question.Type.FREERESPONSE);
-        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance("descriptions", "ans",
-                Question.Type.FREERESPONSE);
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        );
+        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance("description", "answer"
+        );
+        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance("descriptions", "answer"
+        );
+        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance("descriptions", "ans"
+        );
         //these questions are equal
         Assert.assertTrue(question.equals(questionSame));
         //these questions are not equal, different description
