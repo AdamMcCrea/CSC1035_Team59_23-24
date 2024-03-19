@@ -1,7 +1,7 @@
-package src.QuizRecord;
+package QuizRecord;
 
-import src.question.Question;
-import src.user.User;
+import question.Question;
+import user.User;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -146,8 +146,7 @@ public class QuizRecordManager implements QuizRecord {
         if (uname == null || uname.isEmpty())
             throw new IllegalArgumentException("User cannot be null or empty");
 
-//        return this.users.removeIf(q -> q.getUsername() == uname);
-        return false;
+        return this.users.removeIf(q -> q.getUsername() == uname);
     }
 
 }

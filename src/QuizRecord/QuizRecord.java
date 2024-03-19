@@ -1,7 +1,7 @@
-package src.QuizRecord;
+package QuizRecord;
 
-import src.question.Question;
-import src.user.User;
+import question.Question;
+import user.User;
 
 import java.io.IOException;
 import java.util.List;
