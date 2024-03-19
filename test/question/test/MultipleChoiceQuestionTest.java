@@ -1,9 +1,8 @@
 package question.test;
 import org.junit.Assert;
 import org.junit.Test;
-import question.AbstractQuestion;
 import question.MultipleChoiceQuestion;
-import question.Question;
+
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -79,7 +78,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getAnswerList(), answer);
     }
 
@@ -92,7 +91,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getAnswer(), answer.toString());
     }
 
@@ -105,7 +104,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         Assert.assertEquals(question.getOptions(), options);
     }
 
@@ -114,29 +113,51 @@ public class MultipleChoiceQuestionTest {
      * object and using the method to see if the answer list has updated
      */
     @Test
-    public void testSetAnswer(){
+    public void testSetAnswerValid(){
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         List<String> newAnswer = List.of("b");
-        question.setAnswer(newAnswer);
+        question.setAnswer(newAnswer, options);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
     }
-
+    /**
+     * This test ensures that an illegal argument exception is correctly thrown when an invalid answer list is passed
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetAnswerInvalid(){
+        List<String> answer = List.of("a");
+        String options = "a. I am an example option\nb. I am also an example option";
+        MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
+                options, answer);
+        question.setAnswer(List.of("**"), options);
+    }
     /**
      * This test ensures that the setAnswer method correctly sets the options attribute by creating a MultipleChoiceQuestion
      * object and using the method to see if the options string has updated
      */
     @Test
-    public void testSetOptions(){
+    public void testSetOptionsValid(){
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         String newOptions = "a. I am a kind of example\nb. I am something to do with examples";
         question.setOptions(newOptions);
         Assert.assertEquals(question.getOptions(), newOptions);
+    }
+    /**
+     * This test ensures that an IllegalArgumentException is thrown when the testSetOptions is called with an invalid
+     * parameter
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetOptionsInvalid(){
+        List<String> answer = List.of("a");
+        String options = "a. I am an example option\nb. I am also an example option";
+        MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
+                options, answer);
+        question.setOptions("");
     }
 
     /**
@@ -148,7 +169,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         Assert.assertNotNull(MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer));
+                options, answer));
     }
 
     /**
@@ -160,7 +181,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion.getInstance("***",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
     /**
      * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
@@ -171,7 +192,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a");
         String options = "a. I am invalid due to only having 1 option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
     /**
      * This method ensures that an IllegalArgumentException is thrown when getInstance is called with an invalid
@@ -182,7 +203,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("**");
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
     }
 
     /**
@@ -195,7 +216,7 @@ public class MultipleChoiceQuestionTest {
         List<String> answer = List.of("a", "b");
         String options = "a. I am an example option\nb. I am also an example option\nc. I am too an example";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance("description",
-                Question.Type.MULTIPLECHOICE, options, answer);
+                options, answer);
         //correct
         Assert.assertTrue(question.checkAnswer("a"));
         //also correct
