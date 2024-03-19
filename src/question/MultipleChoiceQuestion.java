@@ -123,9 +123,8 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
         return this.answers;
     }
     /**
-     * returns a string representaton of the answers to the Multiple Choice Question, overrides superclass getAnswer
+     * returns a string representaton of the answers to the Multiple Choice Question
      */
-    @Override
     public String getAnswer(){ return this.answers.toString();}
 
     /**
