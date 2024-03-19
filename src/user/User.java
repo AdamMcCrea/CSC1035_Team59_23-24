@@ -38,6 +38,7 @@ public class User {
     private ArrayList<Question> incorrect = new ArrayList<>();
     private ArrayList<Question> notSeen = new ArrayList<>();
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
+    private static final String LOG_File = "quiz_log.txt";
 
     public void takeQuiz(String username) {
         if (!userScores.containsKey(username)) {
@@ -163,9 +164,35 @@ public class User {
         //generate two files with one containing just basic questions and the other wit both questions and answers
     }
 
+    public String toString(String username) {
+        if (!userScores.containsKey(username)) {
+            return "User does not exist.";
+        }
+        ArrayList<QuizLogEntry> logs = userQuizLogs.get(username);
+        int AverageTimeTaken = 0;
+        int numCompletedQuizzes = logs.size();
+        int numPassOutcomes = 0;
+        int AverageMark = userScores.get(username);
+        for (QuizLogEntry entry : logs) {
+            totalTime += entry.getTimeTaken();
+            if (entry.getScore() >= 50) {
+                passOutcomes++;
+            }
+        }
+        double averageTimeTaken = (numCompletedQuizzes > 0) ? totalTime / (double) numCompletedQuizzes : 0;
+        double averageMark = (numCompletedQuizzes > 0) ? totalScore / (double) numCompletedQuizzes : 0;
+        return "Performance summary for" + username + ":\n" +
+                "Average Time Taken:" + averageTimeTaken + "seconds\n" +
+                "Number of Completed Quizzes:" + numCompletedQuizzes + "\n" +
+                "Number of Pass Outcomes:" + numPassOutcomes + "\n" +
+                "Average Mark:" + averageMark;
+
+    }
+
+
     @Override
     public String toString() {
-        String outscome = (score >= 50) ? "Pass:" : "Fail";
-        return quizID + TimeTaken + quizes complete + Pass outcome + scores;
+        String outcomes = (score >= 50) ? "Pass:" : "Fail";
+        return quizID + TimeTaken + CompletedQuizzes + PassOutcome + scores;
     }
 }
