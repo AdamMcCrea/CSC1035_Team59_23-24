@@ -162,4 +162,10 @@ public class User {
 
         //generate two files with one containing just basic questions and the other wit both questions and answers
     }
+
+    @Override
+    public String toString() {
+        String outscome = (score >= 50) ? "Pass:" : "Fail";
+        return quizID + TimeTaken + quizes complete + Pass outcome + scores;
+    }
 }
