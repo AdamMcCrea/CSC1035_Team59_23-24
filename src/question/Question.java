@@ -1,7 +1,7 @@
 package question;
 
 /**
- * This is the interface for the Question classes, defining which methods can be accessed by external classes and
+ * This is the interface for the Question classes, defining question superclass methods and
  * defining the type enum
  */
 public interface Question {

@@ -120,6 +120,9 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     public List<String> getAnswerList() {
         return this.answers;
     }
+    /**
+     * returns a string representaton of the answers to the Multiple Choice Question
+     */
     public String getAnswer(){ return this.answers.toString();}
 
     /**
