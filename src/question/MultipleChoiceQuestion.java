@@ -125,12 +125,6 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     public String getAnswer(){ return this.answers.toString();}
 
     /**
-     * returns the list of  answers as a string
-     * @return string representation of answers attribute
-     */
-    public String getAnswer(){ return this.answers.toString();}
-
-    /**
      * returns the options attribute of the Question object (string of the possible answers to the question)
      * @return - the options attribute of the question
      */
