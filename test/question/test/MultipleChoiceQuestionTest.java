@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * This class tests the functionality of the methods declared in the MultipleChoiceQuestion subclass
+ * This class tests the functionality of the methods declared in the MultipleChoiceQuestion subclass, written for junit4
  */
 public class MultipleChoiceQuestionTest {
 

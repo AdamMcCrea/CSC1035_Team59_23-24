@@ -5,7 +5,7 @@ import question.FreeResponseQuestion;
 
 
 /**
- * This class tests the functionality of methods declared in the FreeResponseQuestion subclass
+ * This class tests the functionality of methods declared in the FreeResponseQuestion subclass, written for junit4
  */
 public class FreeResponseQuestionTest {
     /**

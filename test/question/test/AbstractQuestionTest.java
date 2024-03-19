@@ -9,7 +9,7 @@ import question.Question;
 import java.util.Objects;
 
 /**
- * This class tests the functionality of methods declared in the AbstractQuestion superclass
+ * This class tests the functionality of methods declared in the AbstractQuestion superclass, written for junit4
  */
 public class AbstractQuestionTest {
 
