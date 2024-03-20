@@ -1,15 +1,16 @@
-package src.user;
+package user;
 
-import src.question.Question;
-import src.quiz.Quiz;
-import src.quiz.QuizImpl;
-import src.QuizRecord.*;
+import question.Question;
+import quiz.Quiz;
+import quiz.QuizImpl;
+import QuizRecord.*;
 
 
+import java.io.BufferedWriter;
 import java.io.File;
-import java.nio.file.Files;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
-import java.util.regex.Pattern;
 import java.util.Scanner;
 
 
@@ -167,8 +168,37 @@ public class User {
         //generate a table with information regarding the users quizzing statistics
     }
 
-    public Files generatePenPaperFiles() {
+    public void generatePenPaperFiles(String quizID) throws IOException {
+        try {
+            File PenPaperQuestions = new File("PenPaperQuestions.txt");
+            File PenPaperQuestionsAnswers = new File("PenPaperQuestionsAnswers.txt");
+            if (PenPaperQuestions.createNewFile() && PenPaperQuestionsAnswers.createNewFile()) {
+                System.out.println("Files created: " + PenPaperQuestions.getName() + PenPaperQuestionsAnswers);
+            } else {
+                System.out.println("Files already exist an will be overwritten.");
+            }
+        } catch (IOException e) {
+            throw new IOException("An error occurred when creating the files.", e);
 
+        }
+        try {
+            BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
+            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt"));
+            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+                WriteToPenPaperQuestions.write(q.toString());
+                WriteToPenPaperQuestions.newLine();
+            }
+            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+                WriteToPenPaperQuestionsAnswers.write(q.toString());
+                WriteToPenPaperQuestionsAnswers.newLine();
+                WriteToPenPaperQuestionsAnswers.write("Answer = ");
+                WriteToPenPaperQuestionsAnswers.write(q.getAnswer());
+                WriteToPenPaperQuestionsAnswers.newLine();
+            }
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            throw new IOException("An error occurred writing the files.", e);
+        }
         //generate two files with one containing just basic questions and the other wit both questions and answers
     }
 
