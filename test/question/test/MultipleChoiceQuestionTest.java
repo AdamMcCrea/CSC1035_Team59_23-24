@@ -10,6 +10,7 @@ import java.util.List;
 
 /**
  * This class tests the functionality of the methods declared in the MultipleChoiceQuestion subclass, written for junit4
+ * @author Adam Patchett-McCrea
  */
 public class MultipleChoiceQuestionTest {
 
@@ -160,6 +161,7 @@ public class MultipleChoiceQuestionTest {
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
+        assert question != null;
         Assert.assertEquals(question.getAnswerList(), answer);
     }
 
@@ -173,6 +175,7 @@ public class MultipleChoiceQuestionTest {
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
+        assert question != null;
         Assert.assertEquals(question.getAnswer(), answer.toString());
     }
 
@@ -186,6 +189,7 @@ public class MultipleChoiceQuestionTest {
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
+        assert question != null;
         Assert.assertEquals(question.getOptions(), options);
     }
 
@@ -200,6 +204,7 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
         List<String> newAnswer = List.of("b");
+        assert question != null;
         question.setAnswer(newAnswer, options);
         Assert.assertEquals(question.getAnswerList(), newAnswer);
     }
@@ -212,6 +217,7 @@ public class MultipleChoiceQuestionTest {
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
+        assert question != null;
         question.setAnswer(List.of("**"), options);
     }
     /**
@@ -225,6 +231,7 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
         String newOptions = "a. I am a kind of example\nb. I am something to do with examples";
+        assert question != null;
         question.setOptions(newOptions);
         Assert.assertEquals(question.getOptions(), newOptions);
     }
@@ -238,6 +245,7 @@ public class MultipleChoiceQuestionTest {
         String options = "a. I am an example option\nb. I am also an example option";
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
+        assert question != null;
         question.setOptions("");
     }
 
@@ -272,7 +280,7 @@ public class MultipleChoiceQuestionTest {
     public void testGetInstanceInvalidOptions(){
         List<String> answer = List.of("a");
         String options = "a. I am invalid due to only having 1 option";
-        MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
+        MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
     }
     /**
@@ -299,6 +307,7 @@ public class MultipleChoiceQuestionTest {
         MultipleChoiceQuestion question = MultipleChoiceQuestion.getInstance(34, "description",
                 options, answer);
         //correct
+        assert question != null;
         Assert.assertTrue(question.checkAnswer("a"));
         //also correct
         Assert.assertTrue(question.checkAnswer("b"));

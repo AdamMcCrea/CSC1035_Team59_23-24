@@ -6,10 +6,9 @@ import question.AbstractQuestion;
 import question.FreeResponseQuestion;
 import question.Question;
 
-import java.util.Objects;
-
 /**
  * This class tests the functionality of methods declared in the AbstractQuestion superclass, written for junit4
+ * @author Adam Patchett-McCrea
  */
 public class AbstractQuestionTest {
 
@@ -72,6 +71,7 @@ public class AbstractQuestionTest {
     public void testGetId(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         Assert.assertEquals(question.getId(), 34);
     }
 
@@ -83,6 +83,7 @@ public class AbstractQuestionTest {
     public void testGetDescription(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         Assert.assertEquals(question.getDescription(), "description");
     }
 
@@ -94,6 +95,7 @@ public class AbstractQuestionTest {
     public void testGetType(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         Assert.assertEquals(question.getType(), Question.Type.FREERESPONSE);
     }
 
@@ -105,6 +107,7 @@ public class AbstractQuestionTest {
     public void testSetId(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setId(1);
         Assert.assertEquals(question.getId(), 1);
     }
@@ -116,6 +119,7 @@ public class AbstractQuestionTest {
     public void testSetDescriptionValid(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setDescription("desc");
         Assert.assertEquals(question.getDescription(), "desc");
     }
@@ -128,6 +132,7 @@ public class AbstractQuestionTest {
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
 
+        assert question != null;
         question.setAnswer("***");
     }
     /**
@@ -138,6 +143,7 @@ public class AbstractQuestionTest {
     public void testSetType(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setType(Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
     }
@@ -151,6 +157,7 @@ public class AbstractQuestionTest {
     public void testToString(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         Assert.assertEquals(question.toString(), "description");
     }
 
@@ -162,6 +169,7 @@ public class AbstractQuestionTest {
     public void testSetAll(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setAll(35, "new description", Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getId(), 35);
         Assert.assertEquals(question.getDescription(), "new description");
@@ -185,6 +193,7 @@ public class AbstractQuestionTest {
         FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance(34, "descriptions", "ans"
         );
         //these questions are equal
+        assert question != null;
         Assert.assertTrue(question.equals(questionSame));
         //these questions are not equal, different description
         Assert.assertFalse(question.equals(questionDiffDesc));

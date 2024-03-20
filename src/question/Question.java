@@ -3,6 +3,7 @@ package question;
 /**
  * This is the interface for the Question classes, defining question superclass methods and
  * defining the type enum
+ * @author AdamPatchett-McCrea
  */
 public interface Question {
     /**

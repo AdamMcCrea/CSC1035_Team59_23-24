@@ -12,6 +12,7 @@ import java.util.List;
 
 /**
  * This class tests the functionality of methods declared in the FreeResponseQuestion subclass, written for junit4
+ * @author Adam Patchett-McCrea
  */
 public class QuizImplTest {
 
@@ -134,6 +135,7 @@ public class QuizImplTest {
         Question question1 = FreeResponseQuestion.getInstance(34, "description1", "answer1");
         Question question2 = FreeResponseQuestion.getInstance(34, "description2", "answer2");
         Question question3 = FreeResponseQuestion.getInstance(34, "description3", "answer3");
+        assert question1 != null;
         List<Question> questionList = List.of(question1);
         Quiz quiz = QuizImpl.getInstance(71, questionList);
         quiz.setQuestionList(Arrays.asList(question1, question2, question3));

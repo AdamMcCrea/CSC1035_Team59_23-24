@@ -7,6 +7,7 @@ import java.util.Objects;
 /**
  * This is the Question superclass which implements the methods defined in the Question interface, FreeResponseQuestion
  * and MultipleChoiceQuestion both inherit the attributes and methods from this class
+ * @author Adam Patchett-McCrea
  */
 public abstract class AbstractQuestion implements Question {
 
@@ -157,6 +158,7 @@ public abstract class AbstractQuestion implements Question {
     }
 /*
 TODO:
+- Do we lose marks for using unnecessary interface?
 - shorten interfaces (do at end)
 - generate javadocs (do at end)
  */
