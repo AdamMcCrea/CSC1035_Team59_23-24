@@ -54,7 +54,7 @@ public class User {
             return;
         }
         // Simulate quiz - update score and quiz logs
-        int score = simulateQuiz();
+        int score = QuizImpl();
         userScores.put(Username, userScores.get(Username) + score);
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
         userQuizLogs.get(Username).add(logEntry);
@@ -182,7 +182,7 @@ public class User {
         int numPassOutcomes = 0;
         int AverageMark = userScores.get(Username);
         for (QuizLogEntry entry : logs) {
-            totalTime += entry.getTimeTaken();
+            totalTime += entry.getAverageTimeTaken();
             if (entry.getScore() >= 50) {
                 passOutcomes++;
             }
