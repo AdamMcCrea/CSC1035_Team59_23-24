@@ -14,6 +14,32 @@ import java.util.Objects;
 public class AbstractQuestionTest {
 
     /**
+     * This test ensures that the isValidId method returns true when a valid id is passed into it
+     */
+    @Test
+    public void testIsValidIdNormal(){
+        Assert.assertTrue(AbstractQuestion.isValidId(56));
+    }
+
+    /**
+     * This test ensures that the isValidId method throws an IllegalArgumentException when a negative id value is passed
+     * into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidIdNegative(){
+        AbstractQuestion.isValidId(-9);
+    }
+
+    /**
+     * This test ensures that the isValidId method throws an IllegalArgumentException when an id value of 0 is passed
+     * into it
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidIdZero(){
+        AbstractQuestion.isValidId(0);
+    }
+
+    /**
      * This test ensures that the isValidDescription method returns true when the description is valid
      */
     @Test
@@ -44,9 +70,9 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
-        Assert.assertEquals(question.getId(), Objects.hash("description"));
+        Assert.assertEquals(question.getId(), 34);
     }
 
     /**
@@ -55,7 +81,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetDescription(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         Assert.assertEquals(question.getDescription(), "description");
     }
@@ -66,7 +92,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testGetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         Assert.assertEquals(question.getType(), Question.Type.FREERESPONSE);
     }
@@ -77,7 +103,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetId(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         question.setId(1);
         Assert.assertEquals(question.getId(), 1);
@@ -88,7 +114,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetDescriptionValid(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         question.setDescription("desc");
         Assert.assertEquals(question.getDescription(), "desc");
@@ -99,7 +125,7 @@ public class AbstractQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testSetDescriptionInvalid(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
 
         question.setAnswer("***");
@@ -110,7 +136,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetType(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         question.setType(Question.Type.MULTIPLECHOICE);
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
@@ -123,7 +149,7 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testToString(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         Assert.assertEquals(question.toString(), "description");
     }
@@ -134,9 +160,10 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testSetAll(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
-        question.setAll("new description", Question.Type.MULTIPLECHOICE);
+        question.setAll(35, "new description", Question.Type.MULTIPLECHOICE);
+        Assert.assertEquals(question.getId(), 35);
         Assert.assertEquals(question.getDescription(), "new description");
         Assert.assertEquals(question.getType(), Question.Type.MULTIPLECHOICE);
     }
@@ -149,13 +176,13 @@ public class AbstractQuestionTest {
      */
     @Test
     public void testEquals(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
-        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion questionSame = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
-        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance("descriptions", "answer"
+        FreeResponseQuestion questionDiffDesc = FreeResponseQuestion.getInstance(34, "descriptions", "answer"
         );
-        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance("descriptions", "ans"
+        FreeResponseQuestion questionDiffAns = FreeResponseQuestion.getInstance(34, "descriptions", "ans"
         );
         //these questions are equal
         Assert.assertTrue(question.equals(questionSame));

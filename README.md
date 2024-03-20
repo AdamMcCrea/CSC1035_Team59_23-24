@@ -86,10 +86,10 @@ and the Type enum to represent a Question
 
 **Methods:**
 - Type enum - denotes the type of question which the object represents (Free response or Multiple choice)
-- get / set id, description type - get / set methods for attributes in AbstractQuestion class, only description is 
-validated, there are no constraints on id as it is generated in class and no validation for type as it is an enum and 
+- get / set id, description type - get / set methods for attributes in AbstractQuestion class, description and id are 
+validated, there is no validation for type as it is an enum and 
 does not require any, if an input to a set method is not valid, an IllegalArgumentException is thrown
--toString - returns string representation of question (description attribute)
+- toString - returns string representation of question (description attribute)
 - equals - checks if an object is equal to an inputted object, returns true if so
 - getAnswer - returns the answer to the question, implemented in subclasses
 - checkAnswer - returns true if the inputted response is the same as the answer and thus correct, false if not, 
@@ -106,6 +106,7 @@ to the subclasses as they handle answers in a different way)
 - type - the type of question being asked
 
 **Methods not declared by interface:**
+- isValidId - returns true if the id parameter is valid (positive), throws an IllegalArgumentException if not
 - isValidDescription - returns true if the description is valid (only contains letters, numbers, spaces, question marks 
 and grave accents and is not empty), throws exception if not, static so it can be used without creating an object
 - setAll - sets all attributes in superclass with validation for description
@@ -257,6 +258,7 @@ This class handles user input and allows the user to interact with the program a
 Tests
 -----------------
 ![img.png](img/test.diagram.png)
+
 tests for individual methods are contained within the methods of tests classes stored in the 'test' directory
 
 The packages which the test classes are contained within correspond to the packages which the regular classes are 

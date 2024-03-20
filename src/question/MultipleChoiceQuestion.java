@@ -157,15 +157,16 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
 
 
     /**
-     * The constructor method, used to create an object of this class ans set attributes, this is private as it is
+     * The constructor method, used to create an object of this class and set attributes, this is private as it is
      * called through the static getInstance method to enforce validation without creating an object, uses the
      * superclass' setAll method to set all superclass attributes
+     * @param NId - the id of the new question object
      * @param NDescription - the description attribute of the new Question object
      * @param NOptions - the options attribute of the new Question object
      * @param NAnswers - the answers attribute of the new Question object
      */
-    private MultipleChoiceQuestion(String NDescription, String NOptions, List<String> NAnswers) {
-        super.setAll(NDescription, Type.MULTIPLECHOICE);
+    private MultipleChoiceQuestion(int NId, String NDescription, String NOptions, List<String> NAnswers) {
+        super.setAll(NId, NDescription, Type.MULTIPLECHOICE);
         this.options = NOptions;
         this.answers = NAnswers;
     }
@@ -173,16 +174,17 @@ public class MultipleChoiceQuestion extends AbstractQuestion implements Serializ
     /**
      * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
      * an object to do this, hence why it is static
+     * @param NId - the id of the new question object
      * @param NDescription - the description attribute of the new Question object
      * @param NOptions - the options attribute of the new Question object
      * @param NAnswers - the answers attribute of the new Question object
      * @return - the new MultipleChoiceQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are invalid
      */
-    public static MultipleChoiceQuestion getInstance(String NDescription, String NOptions, List<String> NAnswers) {
+    public static MultipleChoiceQuestion getInstance(int NId, String NDescription, String NOptions, List<String> NAnswers) {
         try{
             if(isValidDescription(NDescription) && isValidOptions(NOptions) && isValidAnswers(NAnswers, NOptions)){
-                return new MultipleChoiceQuestion(NDescription, NOptions, NAnswers);
+                return new MultipleChoiceQuestion(NId, NDescription, NOptions, NAnswers);
             }
         }catch (IllegalArgumentException e){
             throw new IllegalArgumentException(e.getMessage());
