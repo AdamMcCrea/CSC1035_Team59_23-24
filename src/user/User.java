@@ -10,7 +10,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.regex.Pattern;
-
+import java.util.Scanner;
 
 
 public class User {
@@ -40,24 +40,32 @@ public class User {
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
     private static final String LOG_File = "quiz_log.txt";
 
-    public void takeQuiz(String username) {
-        if (!userScores.containsKey(username)) {
+    public static void User(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter your username:");
+        String Username = scanner.nextLine();
+
+        System.out.println("Entered Username" + Username);
+    }
+    public void takeQuiz(String Username) {
+        if (!userScores.containsKey(Username)) {
             System.out.println("User does not exists. Please add user first");
             return;
         }
         // Simulate quiz - update score and quiz logs
         int score = simulateQuiz();
-        userScores.put(username, userScores.get(username) + score);
+        userScores.put(Username, userScores.get(Username) + score);
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
-        userQuizLogs.get(username).add(logEntry);
-        System.out.println("This quiz for user" + username + "has been completed.");
+        userQuizLogs.get(Username).add(logEntry);
+        System.out.println("This quiz for user" + Username + "has been completed.");
     }
-    public Quiz getQuiz(String username, String quizID) {
-        if (!userScores.containsKey(username)) {
+    public Quiz getQuiz(String Username, String quizID) {
+        if (!userScores.containsKey(Username)) {
             System.out.println("User does not exists.");
             return null;
         }
-        return userQuiz.get(username).getQuiz(quizID);
+        return userQuiz.get(Username).getQuiz(quizID);
     }
 
 
@@ -164,15 +172,15 @@ public class User {
         //generate two files with one containing just basic questions and the other wit both questions and answers
     }
 
-    public String toString(String username) {
-        if (!userScores.containsKey(username)) {
+    public String toString(String Username) {
+        if (!userScores.containsKey(Username)) {
             return "User does not exist.";
         }
-        ArrayList<QuizLogEntry> logs = userQuizLogs.get(username);
+        ArrayList<QuizLogEntry> logs = userQuizLogs.get(Username);
         int AverageTimeTaken = 0;
         int numCompletedQuizzes = logs.size();
         int numPassOutcomes = 0;
-        int AverageMark = userScores.get(username);
+        int AverageMark = userScores.get(Username);
         for (QuizLogEntry entry : logs) {
             totalTime += entry.getTimeTaken();
             if (entry.getScore() >= 50) {
@@ -181,7 +189,7 @@ public class User {
         }
         double averageTimeTaken = (numCompletedQuizzes > 0) ? totalTime / (double) numCompletedQuizzes : 0;
         double averageMark = (numCompletedQuizzes > 0) ? totalScore / (double) numCompletedQuizzes : 0;
-        return "Performance summary for" + username + ":\n" +
+        return "Performance summary for" + Username + ":\n" +
                 "Average Time Taken:" + averageTimeTaken + "seconds\n" +
                 "Number of Completed Quizzes:" + numCompletedQuizzes + "\n" +
                 "Number of Pass Outcomes:" + numPassOutcomes + "\n" +
