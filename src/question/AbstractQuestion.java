@@ -144,6 +144,7 @@ public abstract class AbstractQuestion implements Question {
      * @param question - the other question object being compared to this one
      * @return true if the question objects are equal, false if not
      */
+    @Override
     public boolean equals(Question question){
         if(this == question){
             return true;
