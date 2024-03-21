@@ -3,6 +3,7 @@ package UI;
 import QuizRecord.QuizRecord;
 import QuizRecord.QuizRecordManager;
 import user.User;
+import question.*;
 
 import java.util.*;
 
@@ -149,6 +150,71 @@ public class QuizIO {
                     System.out.println("Please enter either yes or no");
                     scanner.nextLine();
                 }
+            }
+        }
+        
+
+        Boolean exitProgram = false;
+        while (!exitProgram) {
+            printMenu();
+            int userChoice = -1;
+            try {
+                userChoice = scanner.nextInt();
+                if (userChoice >= 0 && userChoice <= 9) {
+                    switch (userChoice) {
+                        case 0:
+                            // write everything to file
+                            exitProgram = true;
+                            break;
+                        
+                        case 1:
+                            // add question
+                            break;
+                        
+                        case 2:
+                            // remove question
+                            break;
+                        
+                        case 3:
+                            // modify question
+                            break;
+                        
+                        case 4:
+                            // new quiz
+                            break;
+                        
+                        case 5:
+                            // revision quiz
+                            break;
+                        
+                        case 6:
+                            // summary of quiz performance
+                            break;
+                        
+                        case 7:
+                            // performance table
+                            break;
+                        
+                        case 8:
+                            // detailed summary of quiz
+                            break;
+                        
+                        case 9:
+                            // pen/paper version of quiz
+                            break;
+                        
+                        default:
+                            System.out.println("Please select a valid option");
+                            break;
+                    }
+                }
+                else {
+                    System.out.println("Please select a valid option");
+                }
+            } 
+            catch (InputMismatchException e) {
+                System.err.println("Please enter an integer");
+                scanner.nextLine();
             }
         }
     }
