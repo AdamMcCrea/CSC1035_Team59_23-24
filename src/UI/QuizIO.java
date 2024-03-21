@@ -5,6 +5,7 @@ import QuizRecord.QuizRecordManager;
 import user.User;
 import question.*;
 import question.Question.Type;
+import quiz.Quiz;
 
 import java.io.IOException;
 import java.util.*;
@@ -119,6 +120,7 @@ public class QuizIO {
     }
 
     public static void main(String[] args) {
+        User user = null;
         QuizRecord database = QuizRecordManager.getInstance();
 
         try {
@@ -138,10 +140,8 @@ public class QuizIO {
         Boolean loginCheckBoolean = false;
         Scanner scanner = new Scanner(System.in);
         while (!loginCheckBoolean) {
-            System.out.println("Do you already have an account?");
             String loginCheckString = "";
             String username = "";
-            User user;
 
             while (!loginCheckBoolean) {
                 loginCheckString = stringValidation(loginCheckString, "Do you already have an account?", scanner).toLowerCase();
@@ -151,9 +151,9 @@ public class QuizIO {
                         for (int i=0; i<database.getUsers().size(); i++) {
                             if (database.getUsers().get(i).getUsername().equals(username)) {
                                 user = database.getUsers().get(i);
+                                loginCheckBoolean = true;
                             }
                         }
-                        loginCheckBoolean = true;
                     }
                 }
                 else if (loginCheckString.equals("no")) {
@@ -165,7 +165,6 @@ public class QuizIO {
                 }
                 else {
                     System.out.println("Please enter either yes or no");
-                    scanner.nextLine();
                 }
             }
         }
@@ -180,7 +179,23 @@ public class QuizIO {
                 if (userChoice >= 0 && userChoice <= 9) {
                     switch (userChoice) {
                         case 0:
-                            // write everything to file
+                            database.removeUser(user.getUsername());
+                            database.addUser(user);
+
+                            try {
+                                database.writeQuestions();
+                            }
+                            catch (IOException e) {
+                                System.err.println("Warning: Error writing questions - " + e.getMessage());
+                            }
+                    
+                            try {
+                                database.writeUsers();
+                            } 
+                            catch (IOException e) {
+                                System.err.println("Warning: Error writing users - " + e.getMessage());
+                            }
+
                             exitProgram = true;
                             break;
                         
@@ -469,27 +484,47 @@ public class QuizIO {
                             break;
                         
                         case 4:
-                            // new quiz
+                            user.generateQuiz();
+                            Quiz newQuiz = user.getQuizList().get(-1);
+                            newQuiz.takeQuiz();
                             break;
                         
                         case 5:
-                            // revision quiz
+                            user.generateRevisionQuiz();
+                            Quiz newRevisionQuiz = user.getQuizList().get(-1);
+                            newRevisionQuiz.takeQuiz();
                             break;
                         
                         case 6:
-                            // summary of quiz performance
+                            System.out.println(user.toString(user.getUsername()));
                             break;
                         
                         case 7:
-                            // performance table
+                            user.generateTable();
                             break;
                         
                         case 8:
-                            // detailed summary of quiz
+                            int quizIDSummary = -1;
+                            do {
+                                quizIDSummary = integerValidation(quizIDSummary, "Enter the ID of the quiz you would like a summary of", scanner);
+                            } 
+                            while (quizIDSummary >= 0 && quizIDSummary <= user.getQuizList().get(-1).getId());
+                            Quiz selectedQuiz = user.getQuiz(quizIDSummary);
+                            System.out.println(selectedQuiz.toString());
                             break;
                         
                         case 9:
-                            // pen/paper version of quiz
+                            int quizIDPenPaper = -1;
+                            do {
+                                quizIDPenPaper = integerValidation(quizIDPenPaper, "Enter the ID of the quiz you would like a pen and paper version of", scanner);
+                            }
+                            while (quizIDPenPaper >= 0 && quizIDPenPaper <= user.getQuizList().get(-1).getId());
+                            try {
+                                user.generatePenPaperFiles(String.valueOf(quizIDPenPaper));
+                            }
+                            catch (IOException e) {
+                                System.err.println("Error generating files: " + e.getMessage());
+                            }
                             break;
                         
                         default:
