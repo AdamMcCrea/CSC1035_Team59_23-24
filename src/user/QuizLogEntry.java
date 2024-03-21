@@ -1,25 +1,30 @@
 package src.user;
 
-import java.util.Date;
+
+
 public class QuizLogEntry {
     private String quizID;
-    private  Date AverageTimeTaken;
+    private  int AverageTimeTaken;
     private int numCompletedQuiz;
     private int numPassOutcomes;
     private int AverageMark;
 
-    public QuizLogEntry(String quizID, Date AverageTimeTaken, int numCompletedQuiz, int numPassOutcomes, int AverageMark) {
+    public QuizLogEntry(String quizID, int AverageTimeTaken, int numCompletedQuiz) {
         this.quizID = quizID;
         this.AverageTimeTaken = AverageTimeTaken;
         this.numCompletedQuiz = numCompletedQuiz;
         this.numPassOutcomes = numPassOutcomes;
         this.AverageMark = AverageMark;
     }
+
+    public QuizLogEntry(String string, String AverageTimeTaken, int score) {
+    }
+
     public String getQuizID(){
         return quizID;
     }
 
-    public Date AverageTimeTaken(){
+    public int getAverageTimeTaken(){
         return AverageTimeTaken;
     }
     public int getNumCompletedQuiz(){
@@ -29,12 +34,14 @@ public class QuizLogEntry {
         return numPassOutcomes;
     }
 
-    public int AverageMark(){
+    public int getAverageMark(){
         return AverageMark;
     }
     @Override
     public String toString() {
-        String outcomes = (score >= 50) ? "Pass:" : "Fail";
+        String outcomes = (AverageMark >= 50) ? "Pass:" : "Fail";
         return "Quiz ID:" + quizID + "Date:" + AverageTimeTaken + "Completed Quiz:" + numCompletedQuiz+ "Pass Outcomes:" + numPassOutcomes + "Score:" + AverageMark;
     }
+
+
 }

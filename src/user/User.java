@@ -1,11 +1,11 @@
-package user;
+package src.user;
 
 import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
-import QuizRecord.*;
+import src.QuizRecord.*;
 import src.user.QuizLogEntry;
-
+import QuizRecord.QuizRecordManager;
 
 import java.io.*;
 import java.util.*;
@@ -21,11 +21,18 @@ import java.util.*;
  */
 public class User implements Serializable {
     private HashMap<String, Integer> userScores;
+    private HashMap<String, ArrayList<QuizLogEntry>> userQuizLogs;
+    private HashMap<String, Quiz> userQuiz;
+
+    public User() {
+        userQuizLogs = new HashMap<>();
+        userQuiz = new HashMap<>();
+    }
 
     private User(String username) {
         Username = username;
         userScores = new HashMap<>();
-        QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
         notSeen.addAll(records.getQuestions());
     }
 
@@ -42,7 +49,7 @@ public class User implements Serializable {
     private ArrayList<Question> incorrect = new ArrayList<>();
     private ArrayList<Question> notSeen = new ArrayList<>();
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
-    private static final String LOG_File = "quiz_log.txt";
+
 
     public void takeQuiz(String Username) {
         if (!userScores.containsKey(Username)) {
@@ -50,9 +57,11 @@ public class User implements Serializable {
             return;
         }
         // Simulate quiz - update score and quiz logs
-        int score = QuizImpl();
+        Quiz quiz = userQuiz.get(Username);
+        int score = new QuizImpl();
         userScores.put(Username, userScores.get(Username) + score);
-        QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
+
+        QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), "int", score );
         userQuizLogs.get(Username).add(logEntry);
         System.out.println("This quiz for user" + Username + "has been completed.");
     }
@@ -63,13 +72,16 @@ public class User implements Serializable {
         }
         ArrayList<QuizLogEntry> logs = userQuizLogs.get(username);
         System.out.println("Quiz logs for user" + username);
-        System.out.println("Quiz ID:", "AverageTimeTaken", "AverageMark");
+        System.out.print("Quiz ID\t\tAverageTime\tAverageMark\tPassOutcome:");
         for (QuizLogEntry entry: logs); {
             System.out.println("entry");
         }
     }
     public Quiz getQuiz(int quizID) {
         return quizList.get(quizID);
+    }
+    private quiz.Quiz getQuiz(String username, String quizID) {
+        return null;
     }
 
     public ArrayList<Quiz> getQuizList() {
@@ -166,7 +178,7 @@ public class User implements Serializable {
      * - If a question has been added to the questions database it will be added to the not seen questions
      */
     public void updateCheck() {
-        QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
         ArrayList<Question> fileQuestions = new ArrayList<>(records.getQuestions());
         allQuestions.addAll(correct);
@@ -264,8 +276,8 @@ public class User implements Serializable {
         int AverageMark = userScores.get(Username);
         for (QuizLogEntry entry : logs) {
             AverageTimeTaken += entry.getAverageTimeTaken();
-            if (entry.getScore() >= 50) {
-                PassOuctomes++;
+            if (entry.getAverageMark() >= 50) {
+                numPassOutcomes++;
             }
         }
         double averageTimeTaken = (numCompletedQuizzes > 0) ? AverageTimeTaken / (double) numCompletedQuizzes : 0;
