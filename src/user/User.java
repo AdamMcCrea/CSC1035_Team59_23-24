@@ -252,19 +252,18 @@ public class User implements Serializable {
                 System.out.println("Files already exist an will be overwritten.");
             }
             try {
-                BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter(PenPaperQuestions, true));
-                BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter(PenPaperQuestionsAnswers, true));
+                FileWriter WriteToPenPaperQuestions = new FileWriter(PenPaperQuestions);
+                FileWriter WriteToPenPaperQuestionsAnswers = new FileWriter(PenPaperQuestionsAnswers, true);
                 for (Question q : getQuiz(quizID).getQuestionList()) {
-                    WriteToPenPaperQuestions.write(q.toString());
-                    WriteToPenPaperQuestions.newLine();
+                    WriteToPenPaperQuestions.write(q.toString() + "\n");
                 }
+                WriteToPenPaperQuestions.close();
                 for (Question q : getQuiz(quizID).getQuestionList()) {
-                    WriteToPenPaperQuestionsAnswers.write(q.toString());
-                    WriteToPenPaperQuestionsAnswers.newLine();
+                    WriteToPenPaperQuestionsAnswers.write(q.toString() + "\n");
                     WriteToPenPaperQuestionsAnswers.write("Answer = ");
-                    WriteToPenPaperQuestionsAnswers.write(q.getAnswer());
-                    WriteToPenPaperQuestionsAnswers.newLine();
+                    WriteToPenPaperQuestionsAnswers.write(q.getAnswer() + "\n");
                 }
+                WriteToPenPaperQuestionsAnswers.close();
                 System.out.println("Successfully wrote to the file.");
             } catch (IOException e) {
                 throw new IOException("An error occurred writing the files.", e);
@@ -275,10 +274,7 @@ public class User implements Serializable {
         }
     }
 
-    public String toString(String Username) {
-        if (!userScores.containsKey(Username)) {
-            return "User does not exist.";
-        }
+    public String toString() {
         ArrayList<QuizLogEntry> logs = userQuizLogs.get(Username);
         int AverageTimeTaken = 0;
         int numCompletedQuizzes = logs.size();
