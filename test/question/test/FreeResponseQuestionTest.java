@@ -41,7 +41,7 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testGetAnswer(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         Assert.assertEquals(question.getAnswer(), "answer");
     }
@@ -52,7 +52,7 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testSetAnswerNormal(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         question.setAnswer("new answer");
         Assert.assertEquals(question.getAnswer(), "new answer");
@@ -62,7 +62,7 @@ public class FreeResponseQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testSetAnswerInvalid(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         question.setAnswer("***");
     }
@@ -73,7 +73,7 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testGetInstanceNormal(){
-        Assert.assertNotNull(FreeResponseQuestion.getInstance("description", "answer"
+        Assert.assertNotNull(FreeResponseQuestion.getInstance(34, "description", "answer"
         ));
 
     }
@@ -84,7 +84,7 @@ public class FreeResponseQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidDescription(){
-        FreeResponseQuestion.getInstance("***", "Answer");
+        FreeResponseQuestion.getInstance(34, "***", "Answer");
     }
 
     /**
@@ -93,7 +93,7 @@ public class FreeResponseQuestionTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void testGetInstanceInvalidAnswer(){
-        FreeResponseQuestion.getInstance("description", "***");
+        FreeResponseQuestion.getInstance(34, "description", "***");
     }
 
     /**
@@ -103,7 +103,7 @@ public class FreeResponseQuestionTest {
      */
     @Test
     public void testCheckAnswer(){
-        FreeResponseQuestion question = FreeResponseQuestion.getInstance("description", "answer"
+        FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         //This is the correct answer
         Assert.assertTrue(question.checkAnswer("answer"));

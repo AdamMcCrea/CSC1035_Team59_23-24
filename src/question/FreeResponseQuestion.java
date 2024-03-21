@@ -61,11 +61,12 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * The constructor method, used to create an object of this class, this is private as it is called through the
      * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
      * set all superclass attributes
+     * @param NId - the id of the new Question Object
      * @param NDescription - the description attribute of the new object
      * @param NAnswer - the answer attribute of the new object
      */
-    private FreeResponseQuestion(String NDescription, String NAnswer){
-        super.setAll(NDescription, Type.FREERESPONSE);
+    private FreeResponseQuestion(int NId, String NDescription, String NAnswer){
+        super.setAll(NId, NDescription, Type.FREERESPONSE);
         this.answer = NAnswer;
 
     }
@@ -73,15 +74,16 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
     /**
      * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
      * an object to do this, hence why it is static
+     * @param NId - new id of the Question object, if it is valid
      * @param NDescription - the new description attribute of the Question, if the description attribute is valid
      * @param NAnswer - the new answer attribute of the Question, if the answer attribute is valid
      * @return - the created FreeResponseQuestion object if the parameters are valid
      * @throws IllegalArgumentException - if one or more of the parameters are not valid
      */
-    public static FreeResponseQuestion getInstance(String NDescription, String NAnswer){
+    public static FreeResponseQuestion getInstance(int NId, String NDescription, String NAnswer){
         try{
-            if(isValidDescription(NDescription) && isValidAnswer(NAnswer)){
-                return new FreeResponseQuestion(NDescription, NAnswer);
+            if(isValidDescription(NDescription) && isValidAnswer(NAnswer) && isValidId(NId)){
+                return new FreeResponseQuestion(NId, NDescription, NAnswer);
             }
         }catch (IllegalArgumentException e){
             throw new IllegalArgumentException(e.getMessage());
