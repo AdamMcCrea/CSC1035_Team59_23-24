@@ -54,7 +54,7 @@ public class QuizRecordManager implements QuizRecord {
      *
      * @return the singleton instance of {@link QuizRecordManager}
      */
-    public static synchronized QuizRecord.QuizRecord getInstance() {
+    public static synchronized QuizRecord getInstance() {
         if (quizRecordInstance == null)
             quizRecordInstance = new QuizRecordManager();
         return quizRecordInstance;

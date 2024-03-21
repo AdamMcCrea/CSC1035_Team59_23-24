@@ -1,11 +1,11 @@
-package src.user;
+package user;
 
 import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
-import src.QuizRecord.*;
-import src.user.QuizLogEntry;
-import QuizRecord.QuizRecordManager;
+import QuizRecord.*;
+import user.QuizLogEntry;
+import QuizRecord.*;
 
 import java.io.*;
 import java.util.*;
@@ -32,7 +32,7 @@ public class User implements Serializable {
     private User(String username) {
         Username = username;
         userScores = new HashMap<>();
-        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord records = QuizRecordManager.getInstance();
         notSeen.addAll(records.getQuestions());
     }
 
@@ -58,7 +58,7 @@ public class User implements Serializable {
         }
         // Simulate quiz - update score and quiz logs
         Quiz quiz = userQuiz.get(Username);
-        int score = new QuizImpl();
+        int score = quiz.getScore();
         userScores.put(Username, userScores.get(Username) + score);
 
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), "int", score );
@@ -178,7 +178,7 @@ public class User implements Serializable {
      * - If a question has been added to the questions database it will be added to the not seen questions
      */
     public void updateCheck() {
-        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
         ArrayList<Question> fileQuestions = new ArrayList<>(records.getQuestions());
         allQuestions.addAll(correct);
