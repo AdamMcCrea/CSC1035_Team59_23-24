@@ -270,6 +270,25 @@ This class implements methods to represent a user object, handles generating log
 - generatePenPaperFiles - generates two pen/paper files of questions and answers for the questions
 - toString - generates a detailed summary of the user which is printed out
 
+### QuizLogEntry -
+
+This class implements the users logs from previous access to the system
+
+**Attributes**
+- quizID - The id belonging to the quiz
+- AverageTimeTaken - The average time taken for the quiz's
+- numCompletedQuiz - The number of completed quiz's
+- numPassOutcomes - The number of pass outcomes of the quiz's
+- AverageMark - The average mark of the quiz's
+
+**Methods**
+- getQuizID - returns the quizID
+- getAverageTimeTaken - returns the average time taken
+- getNumCompletedQuiz - returns the number of completed quiz's
+- getNumPassOutcomes - returns the number of pass outcomes
+- getAverageMark - returns the average mark
+- toString - prints the readable string representation of the object
+
 ## ui:
 
 ### QuizIO:
