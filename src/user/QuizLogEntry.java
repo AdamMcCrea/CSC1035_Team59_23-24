@@ -1,6 +1,4 @@
-package src.user;
-
-
+package user;
 
 public class QuizLogEntry {
     private String quizID;

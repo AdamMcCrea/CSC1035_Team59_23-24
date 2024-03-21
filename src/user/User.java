@@ -1,11 +1,11 @@
-package src.user;
+package user;
 
 import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
-import src.QuizRecord.*;
-import src.user.QuizLogEntry;
-import QuizRecord.QuizRecordManager;
+import QuizRecord.*;
+import user.QuizLogEntry;
+import QuizRecord.*;
 
 import java.io.*;
 import java.util.*;
@@ -32,7 +32,7 @@ public class User implements Serializable {
     private User(String username) {
         Username = username;
         userScores = new HashMap<>();
-        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord records = QuizRecordManager.getInstance();
         notSeen.addAll(records.getQuestions());
     }
 
@@ -58,7 +58,7 @@ public class User implements Serializable {
         }
         // Simulate quiz - update score and quiz logs
         Quiz quiz = userQuiz.get(Username);
-        int score = new QuizImpl();
+        int score = quiz.getScore();
         userScores.put(Username, userScores.get(Username) + score);
 
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), "int", score );
@@ -178,7 +178,7 @@ public class User implements Serializable {
      * - If a question has been added to the questions database it will be added to the not seen questions
      */
     public void updateCheck() {
-        QuizRecord.QuizRecord records = QuizRecordManager.getInstance();
+        QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
         ArrayList<Question> fileQuestions = new ArrayList<>(records.getQuestions());
         allQuestions.addAll(correct);
@@ -231,7 +231,7 @@ public class User implements Serializable {
      * @param quizID The Unique ID given to each quiz
      * @throws IOException when it fails to create or write to the files
      */
-    public void generatePenPaperFiles(String quizID) throws IOException {
+    public void generatePenPaperFiles(int quizID) throws IOException {
         try {
             File PenPaperQuestions = new File("src/user/PenPaperQuestions.txt");
             File PenPaperQuestionsAnswers = new File("src/user/PenPaperQuestionsAnswers.txt");
@@ -247,11 +247,11 @@ public class User implements Serializable {
         try {
             BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
             BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt", true));
-            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+            for (Question q : getQuiz(quizID).getQuestionList()) {
                 WriteToPenPaperQuestions.write(q.toString());
                 WriteToPenPaperQuestions.newLine();
             }
-            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+            for (Question q : getQuiz(quizID).getQuestionList()) {
                 WriteToPenPaperQuestionsAnswers.write(q.toString());
                 WriteToPenPaperQuestionsAnswers.newLine();
                 WriteToPenPaperQuestionsAnswers.write("Answer = ");
