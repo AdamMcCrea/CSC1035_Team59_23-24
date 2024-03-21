@@ -5,6 +5,7 @@ import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -124,7 +125,10 @@ public class UserImpl implements User{
                 }
             }while (x < length);
 
-            return QuizImpl.getInstance(NId, chosenQuestions);
+            //adding new quiz to quizList
+            Quiz quiz = QuizImpl.getInstance(NId, chosenQuestions);
+            this.quizList.add(quiz);
+            return quiz;
         }
         else {
             throw new IllegalArgumentException("No questions are stored");
@@ -196,28 +200,51 @@ public class UserImpl implements User{
         //Adding new Questions in DB to user
         this.notSeen.addAll(differenceList);
     }
-    public String generateTable(){
+    public String giveTableRowFormat(){
+        return "| %-5s | %-10s | %5s | %5s |%n";
+    }
+    public void generateTable(){
         int cols = 4;
         int rows = this.quizList.size();
 
-        for(int i = 0; i < cols; i++){
-            //quidId:
-            System.out.println();
+        //printing headings for cols:
 
-            //timeTaken:
-            System.out.println();
-            //score:
-            System.out.println();
+        System.out.printf("----------------------------------------%n");
+        System.out.printf(this.giveTableRowFormat(), "Id", "Time Taken", "Score", "Outcome");
+        System.out.printf("----------------------------------------%n");
 
-            //outcome (pass / fail)
-            System.out.println();
+        for(int i = 0; i < rows; i++){
+            Quiz current = this.quizList.get(i);
+            String outcome;
+            //handling boolean pass value
+            if(current.getPassed()){ outcome = "Pass";}
+            else {outcome = "Fail";}
+            System.out.printf(this.giveTableRowFormat(), Integer.toString(current.getId()), Float.toString(current.getTimeTaken()),
+                    Integer.toString(current.getScore()), outcome);
         }
+        System.out.println("----------------------------------------%n");
     }
     public void generatePenPaperFiles(int quizId){
-        //generates Pen Paper quizzes in files
+
     }
     public String toString(){
-        //returns summary of user's performance in all quizzes
+        float averageTime = 0;
+        int averageScore = 0;
+        int numPasses = 0;
+        for (Quiz quiz : this.quizList){
+            averageTime += quiz.getTimeTaken();
+            averageScore += quiz.getScore();
+            if(quiz.getPassed()){
+                numPasses ++;
+            }
+        }
+        averageTime = averageTime / this.quizList.size();
+        averageScore = averageScore / this.quizList.size();
+
+        return "Average Time Taken per Quiz: " + averageTime + "\n"
+                + "Number of Quizzes Completed: " + this.quizList.size() + "\n"
+                + "Number of Pass Outcomes: " + numPasses + "\n"
+                + "Average Score: " + averageScore + "\n";
     }
 
 

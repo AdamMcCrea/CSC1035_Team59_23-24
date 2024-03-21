@@ -23,7 +23,7 @@ public interface User {
     void setCorrect(Question question);
     void setIncorrect(Question question);
     void updateCheck();
-    String generateTable();
+    void generateTable();
     void generatePenPaperFiles(int quizId);
     String toString();
 }
