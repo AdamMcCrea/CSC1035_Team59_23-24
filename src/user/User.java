@@ -152,7 +152,7 @@ public class User implements Serializable {
                 int questionNo = tempRand.nextInt(usableQuestions.size());
                 selectedQuestions.add(usableQuestions.get(questionNo));
             }
-            int quizID = quizList.size();
+            int quizID = quizList.size() + 1;
             Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
             quizList.add(newQuiz);
             return newQuiz;
