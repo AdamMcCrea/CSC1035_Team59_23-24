@@ -1,5 +1,7 @@
 package UI;
 
+import QuizRecord.QuizRecord;
+
 import java.util.*;
 
 public class QuizIO {
@@ -28,5 +30,72 @@ public class QuizIO {
             scanner.nextLine();
             return -1;
         }
+    }
+
+    public static String login(Scanner scanner, QuizRecord database) {
+        String username = "";
+        while (true) {
+            do {
+                username = stringValidation(username, "Enter your username\nIf you don't have an account then type 'return' to return to the menu", scanner);
+            } 
+            while (username.equals(""));
+
+            if (username.toLowerCase().equals("return")) {
+                return username;
+            }
+
+            for (int i = 0; i<database.getUsers().size(); i++) {
+                if (database.getUsers().get(i).getUsername().equals(username)) {
+                    return username;
+                }
+            }
+
+            System.out.println("This username is not in the system, either enter a registered username or create a new account with the new username");
+        }
+    }
+
+    public static String createAccount(Scanner scanner, QuizRecord database) {
+        Boolean lowercase = false;
+        Boolean uppercase = false;
+        Boolean number = false;
+        String username = "";
+        while (!lowercase && !uppercase && !number) {
+            do {
+                username = stringValidation(username, "Create your username\nUsernames must be between 5 and 15 characters, and must include at least 1 lowercase letter, 1 uppercase letter, and 1 number\n If you already have an account then type 'return to return to the menu", scanner);
+            } 
+            while (username.equals(""));
+
+            if (username.toLowerCase().equals("return")) {
+                return username;
+            }
+
+            Boolean registeredUsername = false;
+            for (int i = 0; i<database.getUsers().size(); i++) {
+                if (database.getUsers().get(i).getUsername().equals(username)) {
+                    System.out.println("This username is already on the system, either create a new username or log in with the current one");
+                    registeredUsername = true;
+                }
+            }
+
+            if (username.length() >=5 && username.length() <= 15 && !registeredUsername) {
+                for (int i = 0; i<username.length(); i++) {
+                    if ((int) username.charAt(i) >= 97 && (int) username.charAt(i) <= 122) {
+                        lowercase = true;
+                    }
+                    else if ((int) username.charAt(i) >= 65 && (int) username.charAt(i) <= 90) {
+                        uppercase = true;
+                    }
+                    else if ((int) username.charAt(i) >= 48 && (int) username.charAt(i) <= 57) {
+                        number = true;
+                    }
+                }
+                if (!lowercase || !uppercase || !number) {
+                    System.out.println("Ensure that your username is between 5 and 15 characters, and that it contains at least 1 lowercase letter, 1 uppercase letter, and 1 number");
+                    scanner.nextLine();
+                }
+            }
+        }
+        
+        return username; 
     }
 }
