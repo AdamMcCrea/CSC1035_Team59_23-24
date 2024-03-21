@@ -13,7 +13,7 @@ import java.util.List;
  * <p> To use this class you should import the {@code QuizRecord} package. To access the
  * quiz record manager you can run this code:
  * <pre>
- *     import src.QuizRecord.*;
+ *     import QuizRecord.*;
  *     QuizRecord records = QuizRecordManager.getInstance();
  * </pre>
  *
@@ -41,7 +41,7 @@ public interface QuizRecord {
      * Loads users from the users file into the application's users record
      *
      * @throws IOException if an error occurs while reading the file
-     * @throws ClassNotFoundException if a class cannot be found
+     * @throws ClassNotFoundException if the file can't be properly de-serialized
      */
     void loadUsers() throws IOException, ClassNotFoundException;
 
