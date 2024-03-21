@@ -10,13 +10,26 @@ import quiz.Quiz;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * This class handles user input and allows the user to interact with the program and run commands.
+ * @author Jake Stephenson
+ */
+
 public class QuizIO {
 
-    private static String stringValidation(String var, String inputMessage, Scanner scanner) {
+    /**
+     * Outputs the prompt for the user input, returns the user's input if the input is a string, 
+     * displays an error message and returns an empty string if the user input is not a string
+     * @param inputMessage - The message that is displayed to the console to prompt user input
+     * @param scanner - The scanner that takes in user input
+     * @return - Returns the input for the user if given as a string, returns an empty string if
+     * given as any other data type
+     * @author - Jake Stephenson
+     */
+    private static String stringValidation(String inputMessage, Scanner scanner) {
         System.out.println(inputMessage);
         try {
-            var = scanner.nextLine();
-            return var;
+            return scanner.nextLine();
         }
         catch (InputMismatchException e) {
             System.err.println("Please enter a string");
@@ -25,11 +38,19 @@ public class QuizIO {
         }
     }
 
-    private static int integerValidation(int var, String inputMessage, Scanner scanner) {
+    /**
+     * Outputs the prompt for the user input, returns the user's input if the input is an integer, 
+     * displays an error message and returns -1 if the user input is not an integer
+     * @param inputMessage - The message that is displayed to the console to prompt user input
+     * @param scanner - The scanner that takes in user input
+     * @return - Returns the input for the user if given as an integer, returns -1 if given as any
+     * other data type
+     * @author - Jake Stephenson
+     */
+    private static int integerValidation(String inputMessage, Scanner scanner) {
         System.out.println(inputMessage);
         try {
-            var = scanner.nextInt();
-            return var;
+            return scanner.nextInt();
         } 
         catch (InputMismatchException e) {
             System.err.println("Please enter an integer");
@@ -38,11 +59,18 @@ public class QuizIO {
         }
     }
 
+    /**
+     * Allows the user to log into an existing account in the database
+     * @param scanner - The scanner that takes in user input
+     * @param database - The current database object in use
+     * @return - Returns a string of the username of the user
+     * @author - Jake Stephenson
+     */
     public static String login(Scanner scanner, QuizRecord database) {
         String username = "";
         while (true) {
             do {
-                username = stringValidation(username, "Enter your username\nIf you don't have an account then type 'return' to return to the menu", scanner);
+                username = stringValidation("Enter your username\nIf you don't have an account then type 'return' to return to the menu", scanner);
             } 
             while (username.equals(""));
 
@@ -60,6 +88,13 @@ public class QuizIO {
         }
     }
 
+    /**
+     * Allows the user to create a new account in the database
+     * @param scanner - The scanner that takes in user input
+     * @param database - The current database object in use
+     * @return - Returns a string of the new username created
+     * @author - Jake Stephenson
+     */
     public static String createAccount(Scanner scanner, QuizRecord database) {
         Boolean lowercase = false;
         Boolean uppercase = false;
@@ -67,7 +102,7 @@ public class QuizIO {
         String username = "";
         while (!lowercase && !uppercase && !number) {
             do {
-                username = stringValidation(username, "Create your username\nUsernames must be between 5 and 15 characters, and must include at least 1 lowercase letter, 1 uppercase letter, and 1 number\n If you already have an account then type 'return to return to the menu", scanner);
+                username = stringValidation("Create your username\nUsernames must be between 5 and 15 characters, and must include at least 1 lowercase letter, 1 uppercase letter, and 1 number\n If you already have an account then type 'return to return to the menu", scanner);
             } 
             while (username.equals(""));
 
@@ -105,6 +140,10 @@ public class QuizIO {
         return username; 
     }
     
+    /**
+     * Prints CLI menu for user to input commands to
+     * @author - Jake Stephenson
+     */
     public static void printMenu() {
         System.out.println("Please select an option from the following:\n");
         System.out.println("1: Add a quesiton to the database");
@@ -119,6 +158,11 @@ public class QuizIO {
         System.out.println("0: Exit\n");
     }
 
+    /**
+     * Allows user to select a command and run the respective method from another class to run command Tests
+     * @param args
+     * @author - Jake Stephenson
+     */
     public static void main(String[] args) {
         User user = null;
         QuizRecord database = QuizRecordManager.getInstance();
@@ -144,7 +188,7 @@ public class QuizIO {
             String username = "";
 
             while (!loginCheckBoolean) {
-                loginCheckString = stringValidation(loginCheckString, "Do you already have an account?", scanner).toLowerCase();
+                loginCheckString = stringValidation("Do you already have an account?", scanner).toLowerCase();
                 if (loginCheckString.equals("yes")) {
                     username = login(scanner, database);
                     if (!username.equals("return")) {
@@ -204,7 +248,7 @@ public class QuizIO {
                             Boolean addedQuestion = false;
                             while (!addedQuestion) {
                                 do {
-                                    questionType = stringValidation(questionType, "Would you like to add a free response or multiple choice question?", scanner).toLowerCase();
+                                    questionType = stringValidation("Would you like to add a free response or multiple choice question?", scanner).toLowerCase();
                                 } 
                                 while (questionType .equals(""));
 
@@ -217,12 +261,12 @@ public class QuizIO {
                                     Boolean existingQuestion = false;
                                     while (true) {
                                         do {
-                                            description = stringValidation(description, "What is the description of the question?", scanner);
+                                            description = stringValidation("What is the description of the question?", scanner);
                                         } 
                                         while (description.equals(""));
 
                                         do {
-                                            answer = stringValidation(answer, "What is the answer to the question?", scanner);
+                                            answer = stringValidation("What is the answer to the question?", scanner);
                                         } 
                                         while (answer.equals(""));
 
@@ -253,12 +297,12 @@ public class QuizIO {
                                     Boolean existingQuestion = false;
                                     while (true) {
                                         do {
-                                            description = stringValidation(description, "What is the description of the question?", scanner);
+                                            description = stringValidation("What is the description of the question?", scanner);
                                         } 
                                         while (description.equals(""));
 
                                         do {
-                                            numberOfOptions = integerValidation(numberOfOptions, "How many options does the question have? (Must be between 2 and 26)", scanner);
+                                            numberOfOptions = integerValidation("How many options does the question have? (Must be between 2 and 26)", scanner);
                                             if (numberOfOptions < 2 || numberOfOptions > 26) {
                                                 System.out.println("Enter a number between 2 and 26");
                                             }
@@ -269,7 +313,7 @@ public class QuizIO {
                                         String correctAnswer = "";
                                         for (int i=0; i<numberOfOptions; i++) {
                                             do {
-                                                nextOption = stringValidation(nextOption, "What is the next option?", scanner);
+                                                nextOption = stringValidation("What is the next option?", scanner);
                                                 if (i == 0) {
                                                     options = "a. " + nextOption;
                                                 }
@@ -283,7 +327,7 @@ public class QuizIO {
                                             while (nextOption.equals(""));
 
                                             do {
-                                                correctAnswer = stringValidation(correctAnswer, "Is this option a correct answer?", scanner).toLowerCase();
+                                                correctAnswer = stringValidation("Is this option a correct answer?", scanner).toLowerCase();
                                                 if (correctAnswer.equals("yes")) {
                                                     int answerInt = 97 + i;
                                                     char answerChar = (char) answerInt;
@@ -334,7 +378,7 @@ public class QuizIO {
                             while (!validID) {
                                 int chosenQuestion = -1;
                                 do {
-                                    chosenQuestion = integerValidation(chosenQuestion, "Enter the ID of the question that you would like to remove:", scanner);
+                                    chosenQuestion = integerValidation("Enter the ID of the question that you would like to remove:", scanner);
                                 } 
                                 while (chosenQuestion == -1);
 
@@ -362,7 +406,7 @@ public class QuizIO {
                             while (!validID) {
                                 int chosenQuestion = -1;
                                 do {
-                                    chosenQuestion = integerValidation(chosenQuestion, "Etner the ID of the question that you would like to modify", scanner);
+                                    chosenQuestion = integerValidation("Enter the ID of the question that you would like to modify", scanner);
                                 } 
                                 while (chosenQuestion == -1);
 
@@ -378,12 +422,12 @@ public class QuizIO {
                                                 Boolean repeatQuestion = false;
                                                 while (true) {
                                                     do {
-                                                        description = stringValidation(description, "Enter the new description", scanner);
+                                                        description = stringValidation("Enter the new description", scanner);
                                                     } 
                                                     while (description.equals(""));
 
                                                     do {
-                                                        answer = stringValidation(answer, "Enter the new answer", scanner);
+                                                        answer = stringValidation("Enter the new answer", scanner);
                                                     } 
                                                     while (answer.equals(""));
 
@@ -413,12 +457,12 @@ public class QuizIO {
                                                 Boolean existingQuestion = false;
                                                 while (true) {
                                                     do {
-                                                        description = stringValidation(description, "What is the description of the new question?", scanner);
+                                                        description = stringValidation("What is the description of the new question?", scanner);
                                                     } 
                                                     while (description.equals(""));
 
                                                     do {
-                                                        numberOfOptions = integerValidation(numberOfOptions, "How many options does the new question have? (Must be between 2 and 26)", scanner);
+                                                        numberOfOptions = integerValidation("How many options does the new question have? (Must be between 2 and 26)", scanner);
                                                         if (numberOfOptions < 2 || numberOfOptions > 26) {
                                                             System.out.println("Enter a number between 2 and 26");
                                                         }
@@ -429,7 +473,7 @@ public class QuizIO {
                                                     String correctAnswer = "";
                                                     for (int j=0; j<numberOfOptions; j++) {
                                                         do {
-                                                            nextOption = stringValidation(nextOption, "What is the next option?", scanner);
+                                                            nextOption = stringValidation("What is the next option?", scanner);
                                                             if (j == 0) {
                                                                 options = "a. " + nextOption;
                                                             }
@@ -443,7 +487,7 @@ public class QuizIO {
                                                         while (nextOption.equals(""));
 
                                                         do {
-                                                            correctAnswer = stringValidation(correctAnswer, "Is this option a correct answer?", scanner).toLowerCase();
+                                                            correctAnswer = stringValidation("Is this option a correct answer?", scanner).toLowerCase();
                                                             if (correctAnswer.equals("yes")) {
                                                                 int answerInt = 97 + i;
                                                                 char answerChar = (char) answerInt;
@@ -506,7 +550,7 @@ public class QuizIO {
                         case 8:
                             int quizIDSummary = -1;
                             do {
-                                quizIDSummary = integerValidation(quizIDSummary, "Enter the ID of the quiz you would like a summary of", scanner);
+                                quizIDSummary = integerValidation("Enter the ID of the quiz you would like a summary of", scanner);
                             } 
                             while (quizIDSummary >= 0 && quizIDSummary <= user.getQuizList().get(-1).getId());
                             Quiz selectedQuiz = user.getQuiz(quizIDSummary);
@@ -516,7 +560,7 @@ public class QuizIO {
                         case 9:
                             int quizIDPenPaper = -1;
                             do {
-                                quizIDPenPaper = integerValidation(quizIDPenPaper, "Enter the ID of the quiz you would like a pen and paper version of", scanner);
+                                quizIDPenPaper = integerValidation("Enter the ID of the quiz you would like a pen and paper version of", scanner);
                             }
                             while (quizIDPenPaper >= 0 && quizIDPenPaper <= user.getQuizList().get(-1).getId());
                             try {
