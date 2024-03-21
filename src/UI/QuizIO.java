@@ -50,7 +50,9 @@ public class QuizIO {
     private static int integerValidation(String inputMessage, Scanner scanner) {
         System.out.println(inputMessage);
         try {
-            return scanner.nextInt();
+            int temp = scanner.nextInt();
+            scanner.nextLine();
+            return temp;
         } 
         catch (InputMismatchException e) {
             System.err.println("Please enter an integer");
@@ -148,13 +150,14 @@ public class QuizIO {
         System.out.println("Please select an option from the following:\n");
         System.out.println("1: Add a quesiton to the database");
         System.out.println("2: Remove a question from the database");
-        System.out.println("3: Modify a question in the database\n");
-        System.out.println("4: Generate and start a new quiz");
-        System.out.println("5: Generate and start a revision quiz\n");
-        System.out.println("6: Give a summary of your performance on a previous quiz");
-        System.out.println("7: View your summary table");
-        System.out.println("8: Give a detailed summary of your performace on a previous quiz");
-        System.out.println("9: Generate a pen and paper version of a previous quiz\n");
+        System.out.println("3: Modify a question in the database");
+        System.out.println("4: List all current questions\n");
+        System.out.println("5: Generate and start a new quiz");
+        System.out.println("6: Generate and start a revision quiz\n");
+        System.out.println("7: Give a summary of your performance on a previous quiz");
+        System.out.println("8: View your summary table");
+        System.out.println("9: Give a detailed summary of your performace on a previous quiz");
+        System.out.println("10: Generate a pen and paper version of a previous quiz\n");
         System.out.println("0: Exit\n");
     }
 
@@ -220,6 +223,7 @@ public class QuizIO {
             int userChoice = -1;
             try {
                 userChoice = scanner.nextInt();
+                scanner.nextLine();
                 if (userChoice >= 0 && userChoice <= 9) {
                     switch (userChoice) {
                         case 0:
@@ -548,28 +552,39 @@ public class QuizIO {
                             }
 
                             break;
-                        
+
                         case 4:
+                            System.out.println("Here is a list of each question and it's ID:");
+                            for (int i=0; i<database.getQuestions().size(); i++) {
+                                System.out.print("ID: ");
+                                System.out.print(database.getQuestions().get(i).getId());
+                                System.out.print(" Question: ");
+                                System.out.println(database.getQuestions().get(i).getDescription());
+                                System.out.println("");
+                            }
+                            break;
+                        
+                        case 5:
                             user.generateQuiz();
                             Quiz newQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newQuiz.takeQuiz();
                             break;
                         
-                        case 5:
+                        case 6:
                             user.generateRevisionQuiz();
                             Quiz newRevisionQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newRevisionQuiz.takeQuiz();
                             break;
                         
-                        case 6:
+                        case 7:
                             System.out.println(user.toString(user.getUsername()));
                             break;
                         
-                        case 7:
+                        case 8:
                             user.generateTable();
                             break;
                         
-                        case 8:
+                        case 9:
                             int quizIDSummary = -1;
                             do {
                                 quizIDSummary = integerValidation("Enter the ID of the quiz you would like a summary of", scanner);
@@ -579,7 +594,7 @@ public class QuizIO {
                             System.out.println(selectedQuiz.toString());
                             break;
                         
-                        case 9:
+                        case 10:
                             int quizIDPenPaper = -1;
                             do {
                                 quizIDPenPaper = integerValidation("Enter the ID of the quiz you would like a pen and paper version of", scanner);
