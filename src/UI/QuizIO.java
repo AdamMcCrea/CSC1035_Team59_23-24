@@ -305,7 +305,31 @@ public class QuizIO {
                             break;
                         
                         case 2:
-                            // remove question
+                            System.out.println("Here is a list of each question and it's ID:");
+                            for (int i=0; i<database.getQuestions().size(); i++) {
+                                System.out.print("ID: ");
+                                System.out.print(database.getQuestions().get(i).getId());
+                                System.out.print(" Question: ");
+                                System.out.println(database.getQuestions().get(i).getDescription());
+                                System.out.println("");
+                            }
+
+                            Boolean validID = false;
+                            while (!validID) {
+                                int chosenQuestion = -1;
+                                do {
+                                    chosenQuestion = integerValidation(chosenQuestion, "Enter the ID of the question that you would like to remove:", scanner);
+                                } 
+                                while (chosenQuestion == -1);
+
+                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(-1).getId()) {
+                                    database.removeQuestion(chosenQuestion);
+                                }
+                                else {
+                                    System.out.println("Please select a valid question ID");
+                                }
+                            }
+
                             break;
                         
                         case 3:
