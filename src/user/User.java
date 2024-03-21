@@ -4,8 +4,6 @@ import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 import QuizRecord.*;
-import user.QuizLogEntry;
-import QuizRecord.*;
 
 import java.io.*;
 import java.util.*;
@@ -78,10 +76,7 @@ public class User implements Serializable {
         }
     }
     public Quiz getQuiz(int quizID) {
-        return quizList.get(quizID);
-    }
-    private quiz.Quiz getQuiz(String username, String quizID) {
-        return null;
+        return quizList.get(quizID - 1);
     }
 
     public ArrayList<Quiz> getQuizList() {
@@ -152,7 +147,7 @@ public class User implements Serializable {
                 int questionNo = tempRand.nextInt(usableQuestions.size());
                 selectedQuestions.add(usableQuestions.get(questionNo));
             }
-            int quizID = quizList.size();
+            int quizID = quizList.size() + 1;
             Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
             quizList.add(newQuiz);
             return newQuiz;
@@ -256,29 +251,28 @@ public class User implements Serializable {
             } else {
                 System.out.println("Files already exist an will be overwritten.");
             }
+            try {
+                BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter(PenPaperQuestions, true));
+                BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter(PenPaperQuestionsAnswers, true));
+                for (Question q : getQuiz(quizID).getQuestionList()) {
+                    WriteToPenPaperQuestions.write(q.toString());
+                    WriteToPenPaperQuestions.newLine();
+                }
+                for (Question q : getQuiz(quizID).getQuestionList()) {
+                    WriteToPenPaperQuestionsAnswers.write(q.toString());
+                    WriteToPenPaperQuestionsAnswers.newLine();
+                    WriteToPenPaperQuestionsAnswers.write("Answer = ");
+                    WriteToPenPaperQuestionsAnswers.write(q.getAnswer());
+                    WriteToPenPaperQuestionsAnswers.newLine();
+                }
+                System.out.println("Successfully wrote to the file.");
+            } catch (IOException e) {
+                throw new IOException("An error occurred writing the files.", e);
+            }
+            //generate two files with one containing just basic questions and the other wit both questions and answers
         } catch (IOException e) {
             throw new IOException("An error occurred when creating the files.", e);
-
         }
-        try {
-            BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
-            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt", true));
-            for (Question q : getQuiz(quizID).getQuestionList()) {
-                WriteToPenPaperQuestions.write(q.toString());
-                WriteToPenPaperQuestions.newLine();
-            }
-            for (Question q : getQuiz(quizID).getQuestionList()) {
-                WriteToPenPaperQuestionsAnswers.write(q.toString());
-                WriteToPenPaperQuestionsAnswers.newLine();
-                WriteToPenPaperQuestionsAnswers.write("Answer = ");
-                WriteToPenPaperQuestionsAnswers.write(q.getAnswer());
-                WriteToPenPaperQuestionsAnswers.newLine();
-            }
-            System.out.println("Successfully wrote to the file.");
-        } catch (IOException e) {
-            throw new IOException("An error occurred writing the files.", e);
-        }
-        //generate two files with one containing just basic questions and the other wit both questions and answers
     }
 
     public String toString(String Username) {
