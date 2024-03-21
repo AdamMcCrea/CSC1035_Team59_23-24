@@ -13,7 +13,15 @@ import java.io.IOException;
 import java.util.*;
 import java.util.Scanner;
 
-
+/**
+ * This class contains the user constructor, methods and attributes which
+ * will be used to instantiate the user corresponding to the username and will
+ * contain all the quiz's the user has ever generated along with the questions
+ * which have not been seen, are correct or incorrect.
+ * <p>
+ * There are some hard coded file names which will be overwritten if they already
+ * exist, or they will be created if they don't.
+ */
 public class User {
     private HashMap<String, Integer> userScores;
 
@@ -69,10 +77,17 @@ public class User {
         return userQuiz.get(Username).getQuiz(quizID);
     }
 
+    public String getUsername() {
+        return Username;
+    }
 
+    /**
+     * This method is used to generate a new quiz containing all questions
+     * The generated quiz is added to the quiz list belonging to the user
+     */
     public void generateQuiz() {
         Random rand = new Random();
-        int numOfQuestions = rand.nextInt(5) + 5;
+        int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
         ArrayList<Question> selectedQuestions = new ArrayList<>();
         usableQuestions.addAll(correct);
@@ -96,9 +111,13 @@ public class User {
         return combinedList;
     }
 
+    /**
+     * This method is used to generate a quiz of not seen and incorrect questions only
+     * The generated quiz is added to the quiz list belonging to the user containing all previous quiz's
+     */
     public void generateRevisionQuiz() {
         Random rand = new Random();
-        int numOfQuestions = rand.nextInt(5) + 5;
+        int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
         ArrayList<Question> selectedQuestions = new ArrayList<>();
         usableQuestions.addAll(incorrect);
@@ -125,6 +144,11 @@ public class User {
         incorrect.add(Question);
     }
 
+    /**
+     * This method is used to update the lists of questions used by the user
+     * - If a question has been removed from the questions database it will be removed from the users accessible questions
+     * - If a question has been added to the questions database it will be added to the not seen questions
+     */
     public void updateCheck() {
         QuizRecord records = QuizRecordManager.getInstance();
         ArrayList<Question> allQuestions = new ArrayList<>();
@@ -156,6 +180,10 @@ public class User {
          */
     }
 
+    /**
+     * This method is used to generate a table containing stats about the user and their completed quiz's
+     * The output is printed to the command line in a table like format
+     */
     public void generateTable() {
         String TableAlignmentFormat = "| %6s | %7s | %6s | %7s | %n";
         System.out.format("+--------+---------+--------+---------+%n");
@@ -168,6 +196,13 @@ public class User {
         //generate a table with information regarding the users quizzing statistics
     }
 
+    /**
+     * This method is used to generate two files for pen and paper use
+     * One of the files contains only questions while the other also has the answers
+     *
+     * @param quizID The Unique ID given to each quiz
+     * @throws IOException when it fails to create or write to the files
+     */
     public void generatePenPaperFiles(String quizID) throws IOException {
         try {
             File PenPaperQuestions = new File("PenPaperQuestions.txt");
