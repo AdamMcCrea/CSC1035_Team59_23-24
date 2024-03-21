@@ -247,6 +247,29 @@ loadUsers methods
 
 This class implements methods to represent a user object, handles generating logs of user performance
 
+**Attributes:**
+- Username - The username of the user
+- correct - A list containing questions the user has got correct
+- incorrect - A list containing questions the user has got wrong
+- notSeen - A list containing questions which have not yet been seen
+- quizList - A list containing all quiz's the user has previously done
+
+**Methods**
+- addUser - accesses the constructor to create a new user object
+- takeQuiz - 
+- viewQuizLogs - 
+- getQuiz - returns a specific quiz using the quizID
+- getUsername - returns the username of the user
+- generateQuiz - generates a quiz using all the questions
+- combineRevisionList - returns the combined lists of incorrect and notSeen
+- generateRevisionQuiz - generates a quiz using the combined revision list
+- setCorrect - sets a question in notSeen as correct
+- setIncorrect - sets a question in notSeen as incorrect
+- updateCheck - updates the question lists with any changes from the full question file from the question database
+- generateTable - generates a table containing information on all the quiz's the user has saved in the quizList
+- generatePenPaperFiles - generates two pen/paper files of questions and answers for the questions
+- toString -
+
 ## ui:
 
 ### QuizIO:
