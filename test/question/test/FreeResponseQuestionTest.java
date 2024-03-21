@@ -6,6 +6,7 @@ import question.FreeResponseQuestion;
 
 /**
  * This class tests the functionality of methods declared in the FreeResponseQuestion subclass, written for junit4
+ * @author Adam Patchett-McCrea
  */
 public class FreeResponseQuestionTest {
     /**
@@ -43,6 +44,7 @@ public class FreeResponseQuestionTest {
     public void testGetAnswer(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         Assert.assertEquals(question.getAnswer(), "answer");
     }
 
@@ -54,6 +56,7 @@ public class FreeResponseQuestionTest {
     public void testSetAnswerNormal(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setAnswer("new answer");
         Assert.assertEquals(question.getAnswer(), "new answer");
     }
@@ -64,6 +67,7 @@ public class FreeResponseQuestionTest {
     public void testSetAnswerInvalid(){
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
+        assert question != null;
         question.setAnswer("***");
     }
 
@@ -106,6 +110,7 @@ public class FreeResponseQuestionTest {
         FreeResponseQuestion question = FreeResponseQuestion.getInstance(34, "description", "answer"
         );
         //This is the correct answer
+        assert question != null;
         Assert.assertTrue(question.checkAnswer("answer"));
         //This is the wrong answer
         Assert.assertFalse(question.checkAnswer("not answer"));

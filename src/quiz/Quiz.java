@@ -6,6 +6,7 @@ import java.util.List;
 
 /**
  * This is the interface for the Quiz class, defining which methods can be accessed by external classes
+ * @author Adam Patchett-McCrea
  */
 public interface Quiz {
     /**

@@ -8,6 +8,7 @@ import java.util.*;
 /**
  * This class implements the classes defined in the Quiz interface with relevant attributes, this class is serializable,
  * so it can be stored
+ * @author Adam Patchett-McCrea
  */
 public class QuizImpl implements Quiz, Serializable {
     /**

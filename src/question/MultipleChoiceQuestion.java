@@ -9,6 +9,7 @@ import java.util.Objects;
  * This subclass is used to create MultipleChoice Question objects which are the user answers from a series of options,
  * it inherits the attributes and methods in the AbstractQuestion class to create a specialised type of question, this
  * class is also serializable, so it can be stored
+ * @author Adam Patchett-McCrea
  */
 public class MultipleChoiceQuestion extends AbstractQuestion implements Serializable {
 
