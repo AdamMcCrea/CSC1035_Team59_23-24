@@ -270,12 +270,16 @@ This class implements methods to represent a user object, handles generating log
 - generatePenPaperFiles - generates two pen/paper files of questions and answers for the questions
 - toString -
 
-## ui:
+## UI:
 
 ### QuizIO:
 This class handles user input and allows the user to interact with the program and run commands
 
 **Methods:**
+- stringValidation - outputs the prompt for the user input, returns the user's input if the input is a string,
+displays an error message and returns an empty string if the user input is not a string
+- integerValidation - outputs the prompt for the user input, returns the user's input if the input is an integer,
+displays an error message and returns -1 if the user input is not an integer
 - printMenu - prints CLI menu for user to input command to
 - main - allows user to select a command and run the respective method from another class to run command
 Tests
