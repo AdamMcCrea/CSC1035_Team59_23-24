@@ -1,6 +1,8 @@
 package UI;
 
 import QuizRecord.QuizRecord;
+import QuizRecord.QuizRecordManager;
+import user.User;
 
 import java.util.*;
 
@@ -111,5 +113,43 @@ public class QuizIO {
         System.out.println("8: Give a detailed summary of your performace on a previous quiz");
         System.out.println("9: Generate a pen and paper version of a previous quiz\n");
         System.out.println("0: Exit\n");
+    }
+
+    public static void main(String[] args) {
+        QuizRecord database = QuizRecordManager.getInstance();
+        Boolean loginCheckBoolean = false;
+        Scanner scanner = new Scanner(System.in);
+        while (!loginCheckBoolean) {
+            System.out.println("Do you already have an account?");
+            String loginCheckString = "";
+            String username = "";
+            User user;
+
+            while (!loginCheckBoolean) {
+                loginCheckString = stringValidation(loginCheckString, "Do you already have an account?", scanner).toLowerCase();
+                if (loginCheckString.equals("yes")) {
+                    username = login(scanner, database);
+                    if (!username.equals("return")) {
+                        for (int i=0; i<database.getUsers().size(); i++) {
+                            if (database.getUsers().get(i).getUsername().equals(username)) {
+                                user = database.getUsers().get(i);
+                            }
+                        }
+                        loginCheckBoolean = true;
+                    }
+                }
+                else if (loginCheckString.equals("no")) {
+                    username = createAccount(scanner, database);
+                    if (!username.equals("return")) {
+                        user = User.addUser(username);
+                        loginCheckBoolean = true;
+                    }
+                }
+                else {
+                    System.out.println("Please enter either yes or no");
+                    scanner.nextLine();
+                }
+            }
+        }
     }
 }
