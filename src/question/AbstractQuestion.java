@@ -9,7 +9,7 @@ import java.util.Objects;
  * and MultipleChoiceQuestion both inherit the attributes and methods from this class
  * @author Adam Patchett-McCrea
  */
-public abstract class AbstractQuestion implements Question {
+public abstract class AbstractQuestion implements Question, Serializable {
 
 
     /**
