@@ -161,11 +161,57 @@ public class UserImpl implements User{
             throw new IllegalArgumentException("Question is already incorrect");
         }
     }
-    public void updateCheck(){
+    public void updateCheck(List<Question> loadedQuestionList){
+        List<Question> currentList = new ArrayList<>(this.combineQuestionLists());
+        List<Question> storedList = new ArrayList<>(loadedQuestionList);
+        boolean allQuestionsContained = true;
+        List<Question> differenceList = new ArrayList<>();
 
+        //checking which questions have been removed from DB
+        for (Question question : currentList) {
+            if (!storedList.contains(question)) {
+                allQuestionsContained = false;
+                differenceList.add(question);
+            }
+        }
+        //Iterating through list of questions that aren't in DB, removing from user
+        for(Question question : differenceList){
+            if(this.correct.contains(question)){
+                this.correct.remove(question);
+            } else if (this.incorrect.contains(question)) {
+                this.incorrect.remove(question);
+            } else if (this.notSeen.contains(question)) {
+                this.notSeen.remove(question);
+            }
+
+        }
+        //checking which questions have been added to DB
+        differenceList = new ArrayList<>();
+        for (Question question : storedList) {
+            if (!currentList.contains(question)) {
+                allQuestionsContained = false;
+                differenceList.add(question);
+            }
+        }
+        //Adding new Questions in DB to user
+        this.notSeen.addAll(differenceList);
     }
     public String generateTable(){
-        //returns string table of user progress
+        int cols = 4;
+        int rows = this.quizList.size();
+
+        for(int i = 0; i < cols; i++){
+            //quidId:
+            System.out.println();
+
+            //timeTaken:
+            System.out.println();
+            //score:
+            System.out.println();
+
+            //outcome (pass / fail)
+            System.out.println();
+        }
     }
     public void generatePenPaperFiles(int quizId){
         //generates Pen Paper quizzes in files
