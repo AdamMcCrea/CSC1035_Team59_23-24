@@ -2,8 +2,12 @@ package user;
 
 import question.Question;
 import quiz.Quiz;
+import quiz.QuizImpl;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 public class UserImpl implements User{
     String Username;
@@ -11,6 +15,19 @@ public class UserImpl implements User{
     List<Question> incorrect;
     List<Question> notSeen;
     List<Quiz> quizList;
+
+    public static boolean isValidQuizList(List<Quiz> quizList){
+        if(!(quizList.isEmpty())){
+            throw new IllegalArgumentException("Quiz list is empty");
+        }
+        return true;
+    }
+    public static boolean isValidCombinedQuestions(List<Question> questionList){
+        if(!(questionList.isEmpty())){
+            throw new IllegalArgumentException("Quiz list is empty");
+        }
+        return true;
+    }
 
     public String getUsername() {
         return Username;
@@ -52,7 +69,7 @@ public class UserImpl implements User{
         this.quizList = quizList;
     }
     public Quiz getQuiz(int quizId){
-        //wrror handling for empty quizList
+        //error handling for empty quizList
         if(this.quizList.isEmpty()){
             throw new IllegalArgumentException("This user has not completed any quizzes");
         }
@@ -70,16 +87,53 @@ public class UserImpl implements User{
         return null;
     }
     public List<Question> combineQuestionLists(){
-        //returns combined list of all lists
+        List<Question> combinedList = new ArrayList<>(this.incorrect);
+        combinedList.addAll(notSeen);
+        combinedList.addAll(correct);
+        return combinedList;
     }
-    public Quiz generateQuiz(){
-        //generates and returns new quiz
+    public Quiz generateQuiz(int NId, List<Question> questionList){
+        if(isValidCombinedQuestions(questionList)){
+            Random r = new Random();
+            int length = 0;
+            if(questionList.size() < 20){
+                /*
+                generating random quiz between 1 and size of qu
+                 */
+                length = r.nextInt(questionList.size()) + 1;
+            }
+            else {
+                /*
+                generating random number between 1 and 20 if quizList has 20 or more questions as sufficient questions
+                to fill list
+                 */
+                length = r.nextInt(20) + 1;
+            }
+            //list to store selected questions to ensure duplicates not present
+            List<Integer> chosenQuestionNums = new ArrayList<>();
+            List<Question> chosenQuestions = new ArrayList<>();
+            //iterates until quiz is full of questions,
+            int x = 0;
+            do{
+                int questionNum = r.nextInt(questionList.size());
+                if(!chosenQuestionNums.contains(questionNum)){
+                    chosenQuestionNums.add(questionNum);
+                    chosenQuestions.add(questionList.get(questionNum));
+                    x++;
+                }
+            }while (x < length);
+
+            return QuizImpl.getInstance(NId, chosenQuestions);
+        }
+        else {
+            throw new IllegalArgumentException("No questions are stored");
+        }
     }
     public List<Question> combineRevisionLists(){
-        //returns list of questions in not seen and incorrect
-    }
-    public Quiz generateRevisionQuiz(){
-        //generates and returns list of questions not seen or incorrect
+        List<Question> revisionList = new ArrayList<>(this.incorrect);
+        revisionList.addAll(notSeen);
+        return revisionList;
+
     }
     public void setCorrect(Question question){
         //adds a question to correct list
