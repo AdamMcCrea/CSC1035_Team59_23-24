@@ -258,7 +258,7 @@ public class QuizIO {
                                         id = 1;
                                     }
                                     else {
-                                        id = database.getQuestions().get(-1).getId() + 1;
+                                        id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
                                     }
                                     String description = "";
                                     String answer = "";
@@ -298,7 +298,7 @@ public class QuizIO {
                                         id = 1;
                                     }
                                     else {
-                                        id = database.getQuestions().get(-1).getId() + 1;
+                                        id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
                                     }
                                     String description = "";
                                     int numberOfOptions = -1;
@@ -377,6 +377,10 @@ public class QuizIO {
                             break;
                         
                         case 2:
+                            if (database.getQuestions().isEmpty()) {
+                                System.out.println("There are no questions to remove");
+                                break;
+                            }
                             System.out.println("Here is a list of each question and it's ID:");
                             for (int i=0; i<database.getQuestions().size(); i++) {
                                 System.out.print("ID: ");
@@ -394,8 +398,9 @@ public class QuizIO {
                                 } 
                                 while (chosenQuestion == -1);
 
-                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(-1).getId()) {
+                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(database.getQuestions().size() - 1).getId()) {
                                     database.removeQuestion(chosenQuestion);
+                                    validID = true;
                                 }
                                 else {
                                     System.out.println("Please select a valid question ID");
@@ -405,6 +410,10 @@ public class QuizIO {
                             break;
                         
                         case 3:
+                            if (database.getQuestions().isEmpty()) {
+                                System.out.println("There are no questions to modify");
+                                break;
+                            }
                             System.out.println("Here is a list of each question and it's ID:");
                             for (int i=0; i<database.getQuestions().size(); i++) {
                                 System.out.print("ID: ");
@@ -422,12 +431,12 @@ public class QuizIO {
                                 } 
                                 while (chosenQuestion == -1);
 
-                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(-1).getId()) {
+                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(database.getQuestions().size() - 1).getId()) {
                                     validID = true;
                                     for (int i = 0; i<database.getQuestions().size(); i++) {
                                         if (database.getQuestions().get(i).getId() == chosenQuestion) {
                                             if (database.getQuestions().get(i).getType().equals(Type.FREERESPONSE)) {
-                                                int id = database.getQuestions().get(-1).getId() + 1;
+                                                int id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
                                                 String description = "";
                                                 String answer = "";
 
@@ -456,10 +465,11 @@ public class QuizIO {
                                                 }
 
                                                 FreeResponseQuestion newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
+                                                database.removeQuestion(chosenQuestion);
                                                 database.addQuestion(newQuestion);
                                             }
                                             else {
-                                                int id = database.getQuestions().get(-1).getId() + 1;
+                                                int id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
                                                 String description = "";
                                                 int numberOfOptions = -1;
                                                 String options = "";
@@ -541,13 +551,13 @@ public class QuizIO {
                         
                         case 4:
                             user.generateQuiz();
-                            Quiz newQuiz = user.getQuizList().get(-1);
+                            Quiz newQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newQuiz.takeQuiz();
                             break;
                         
                         case 5:
                             user.generateRevisionQuiz();
-                            Quiz newRevisionQuiz = user.getQuizList().get(-1);
+                            Quiz newRevisionQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newRevisionQuiz.takeQuiz();
                             break;
                         
@@ -564,7 +574,7 @@ public class QuizIO {
                             do {
                                 quizIDSummary = integerValidation("Enter the ID of the quiz you would like a summary of", scanner);
                             } 
-                            while (quizIDSummary >= 0 && quizIDSummary <= user.getQuizList().get(-1).getId());
+                            while (quizIDSummary >= 0 && quizIDSummary <= user.getQuizList().get(user.getQuizList().size() - 1).getId());
                             Quiz selectedQuiz = user.getQuiz(quizIDSummary);
                             System.out.println(selectedQuiz.toString());
                             break;
@@ -574,7 +584,7 @@ public class QuizIO {
                             do {
                                 quizIDPenPaper = integerValidation("Enter the ID of the quiz you would like a pen and paper version of", scanner);
                             }
-                            while (quizIDPenPaper >= 0 && quizIDPenPaper <= user.getQuizList().get(-1).getId());
+                            while (quizIDPenPaper >= 0 && quizIDPenPaper <= user.getQuizList().get(user.getQuizList().size() - 1).getId());
                             try {
                                 user.generatePenPaperFiles(String.valueOf(quizIDPenPaper));
                             }

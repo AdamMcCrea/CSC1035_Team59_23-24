@@ -8,7 +8,7 @@ import java.util.Objects;
  * This is the Question superclass which implements the methods defined in the Question interface, FreeResponseQuestion
  * and MultipleChoiceQuestion both inherit the attributes and methods from this class
  */
-public abstract class AbstractQuestion implements Question {
+public abstract class AbstractQuestion implements Question, Serializable {
 
 
     /**
