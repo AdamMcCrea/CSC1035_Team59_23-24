@@ -262,13 +262,13 @@ public class User implements Serializable {
         int numPassOutcomes = 0;
         int AverageMark = userScores.get(Username);
         for (QuizLogEntry entry : logs) {
-            totalTime += entry.getAverageTimeTaken();
+            AverageTimeTaken += entry.getAverageTimeTaken();
             if (entry.getScore() >= 50) {
-                passOutcomes++;
+                PassOuctomes++;
             }
         }
-        double averageTimeTaken = (numCompletedQuizzes > 0) ? totalTime / (double) numCompletedQuizzes : 0;
-        double averageMark = (numCompletedQuizzes > 0) ? totalScore / (double) numCompletedQuizzes : 0;
+        double averageTimeTaken = (numCompletedQuizzes > 0) ? AverageTimeTaken / (double) numCompletedQuizzes : 0;
+        double averageMark = (numCompletedQuizzes > 0) ? AverageMark / (double) numCompletedQuizzes : 0;
         return "Performance summary for" + Username + ":\n" +
                 "Average Time Taken:" + averageTimeTaken + "seconds\n" +
                 "Number of Completed Quizzes:" + numCompletedQuizzes + "\n" +
@@ -276,11 +276,5 @@ public class User implements Serializable {
                 "Average Mark:" + averageMark;
 
     }
-
-
-    @Override
-    public String toString() {
-        String outcomes = (score >= 50) ? "Pass:" : "Fail";
-        return quizID + TimeTaken + CompletedQuizzes + PassOutcome + scores;
-    }
+    //The string representation of the object above. It allows the object to be returned as a string object
 }
