@@ -256,8 +256,8 @@ This class implements methods to represent a user object, handles generating log
 
 **Methods**
 - addUser - accesses the constructor to create a new user object
-- takeQuiz - 
-- viewQuizLogs - 
+- takeQuiz - simulates a quiz
+- viewQuizLogs - prints out the previous logs of the user
 - getQuiz - returns a specific quiz using the quizID
 - getUsername - returns the username of the user
 - generateQuiz - generates a quiz using all the questions
@@ -268,7 +268,26 @@ This class implements methods to represent a user object, handles generating log
 - updateCheck - updates the question lists with any changes from the full question file from the question database
 - generateTable - generates a table containing information on all the quiz's the user has saved in the quizList
 - generatePenPaperFiles - generates two pen/paper files of questions and answers for the questions
-- toString -
+- toString - generates a detailed summary of the user which is printed out
+
+### QuizLogEntry -
+
+This class implements the users logs from previous access to the system
+
+**Attributes**
+- quizID - The id belonging to the quiz
+- AverageTimeTaken - The average time taken for the quiz's
+- numCompletedQuiz - The number of completed quiz's
+- numPassOutcomes - The number of pass outcomes of the quiz's
+- AverageMark - The average mark of the quiz's
+
+**Methods**
+- getQuizID - returns the quizID
+- getAverageTimeTaken - returns the average time taken
+- getNumCompletedQuiz - returns the number of completed quiz's
+- getNumPassOutcomes - returns the number of pass outcomes
+- getAverageMark - returns the average mark
+- toString - prints the readable string representation of the object
 
 ## UI:
 
