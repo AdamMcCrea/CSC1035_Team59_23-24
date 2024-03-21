@@ -98,4 +98,18 @@ public class QuizIO {
         
         return username; 
     }
+    
+    public static void printMenu() {
+        System.out.println("Please select an option from the following:\n");
+        System.out.println("1: Add a quesiton to the database");
+        System.out.println("2: Remove a question from the database");
+        System.out.println("3: Modify a question in the database\n");
+        System.out.println("4: Generate and start a new quiz");
+        System.out.println("5: Generate and start a revision quiz\n");
+        System.out.println("6: Give a summary of your performance on a previous quiz");
+        System.out.println("7: View your summary table");
+        System.out.println("8: Give a detailed summary of your performace on a previous quiz");
+        System.out.println("9: Generate a pen and paper version of a previous quiz\n");
+        System.out.println("0: Exit\n");
+    }
 }
