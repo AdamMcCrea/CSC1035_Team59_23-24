@@ -52,7 +52,25 @@ public class UserImpl implements User{
         this.quizList = quizList;
     }
     public Quiz getQuiz(int quizId){
-        //return Quiz corresponding to id
+        //wrror handling for empty quizList
+        if(this.quizList.isEmpty()){
+            throw new IllegalArgumentException("This user has not completed any quizzes");
+        }
+        boolean found = false;
+        for (Quiz quiz : this.quizList) {
+            if (quiz.getId() == quizId) {
+                return quiz;
+            }
+        }
+        //error handling if quiz is not in list
+        if(!found){
+            throw new IllegalArgumentException("Quiz corresponding to id does not exist");
+        }
+        //will never happen but needed for code to run:
+        return null;
+    }
+    public List<Question> combineQuestionLists(){
+        //returns combined list of all lists
     }
     public Quiz generateQuiz(){
         //generates and returns new quiz
