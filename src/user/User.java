@@ -11,7 +11,6 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
-import java.util.Scanner;
 
 /**
  * This class contains the user constructor, methods and attributes which
@@ -25,22 +24,15 @@ import java.util.Scanner;
 public class User {
     private HashMap<String, Integer> userScores;
 
-    private User() {
+    private User(String username) {
         userScores = new HashMap<>();
+        QuizRecord records = QuizRecordManager.getInstance();
+        notSeen.addAll(records.getQuestions());
     }
-    public void addUser(String username) {
+
+    public User addUser(String username) {
         Username = username;
-        if (!userScores.containsKey(username)) {
-            userScores.put(username, 0);
-            System.out.println("src.user.User" + username + "successfully added");
-        } else {
-            System.out.println("src.user.User already exists. Please change to another username.");
-        }
-        /*
-        for (question in questions) {
-            //add question from file to notSeen list
-        }
-         */
+        return new User(Username);
     }
     private String Username;
     private ArrayList<Question> correct = new ArrayList<>();
@@ -49,14 +41,6 @@ public class User {
     private ArrayList<Quiz> quizList = new ArrayList<Quiz>();
     private static final String LOG_File = "quiz_log.txt";
 
-    public static void User(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Enter your username:");
-        String Username = scanner.nextLine();
-
-        System.out.println("Entered Username" + Username);
-    }
     public void takeQuiz(String Username) {
         if (!userScores.containsKey(Username)) {
             System.out.println("User does not exists. Please add user first");
@@ -77,6 +61,10 @@ public class User {
         return userQuiz.get(Username).getQuiz(quizID);
     }
 
+    /**
+     * Used to get the username of the user
+     * @return The users Username
+     */
     public String getUsername() {
         return Username;
     }
@@ -104,6 +92,10 @@ public class User {
         quizList.add(newQuiz);
     }
 
+    /**
+     * Combines the lists notSeen and Incorrect into one list of revision questions
+     * @return The combined list of questions
+     */
     public ArrayList<Question> combineRevisionLists() {
         ArrayList<Question> combinedList = new ArrayList<>();
         combinedList.addAll(notSeen);
