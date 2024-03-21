@@ -253,7 +253,13 @@ public class QuizIO {
                                 while (questionType .equals(""));
 
                                 if (questionType.equals("free response")) {
-                                    int id = database.getQuestions().get(-1).getId() + 1;
+                                    int id;
+                                    if (database.getQuestions().isEmpty()) {
+                                        id = 1;
+                                    }
+                                    else {
+                                        id = database.getQuestions().get(-1).getId() + 1;
+                                    }
                                     String description = "";
                                     String answer = "";
 
@@ -287,7 +293,13 @@ public class QuizIO {
                                     addedQuestion = true;
                                 }
                                 else if (questionType.equals("multiple choice")) {
-                                    int id = database.getQuestions().get(-1).getId() + 1;
+                                    int id;
+                                    if (database.getQuestions().isEmpty()) {
+                                        id = 1;
+                                    }
+                                    else {
+                                        id = database.getQuestions().get(-1).getId() + 1;
+                                    }
                                     String description = "";
                                     int numberOfOptions = -1;
                                     String options = "";
