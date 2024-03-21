@@ -16,4 +16,17 @@ public class QuizIO {
             return "";
         }
     }
+
+    private static int integerValidation(int var, String inputMessage, Scanner scanner) {
+        System.out.println(inputMessage);
+        try {
+            var = scanner.nextInt();
+            return var;
+        } 
+        catch (InputMismatchException e) {
+            System.err.println("Please enter an integer");
+            scanner.nextLine();
+            return -1;
+        }
+    }
 }
