@@ -275,10 +275,7 @@ public class User implements Serializable {
         }
     }
 
-    public String toString(String Username) {
-        if (!userScores.containsKey(Username)) {
-            return "User does not exist.";
-        }
+    public String toString() {
         ArrayList<QuizLogEntry> logs = userQuizLogs.get(Username);
         int AverageTimeTaken = 0;
         int numCompletedQuizzes = logs.size();
