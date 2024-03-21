@@ -197,8 +197,8 @@ public class User {
      */
     public void generatePenPaperFiles(String quizID) throws IOException {
         try {
-            File PenPaperQuestions = new File("PenPaperQuestions.txt");
-            File PenPaperQuestionsAnswers = new File("PenPaperQuestionsAnswers.txt");
+            File PenPaperQuestions = new File("src/user/PenPaperQuestions.txt");
+            File PenPaperQuestionsAnswers = new File("src/user/PenPaperQuestionsAnswers.txt");
             if (PenPaperQuestions.createNewFile() && PenPaperQuestionsAnswers.createNewFile()) {
                 System.out.println("Files created: " + PenPaperQuestions.getName() + PenPaperQuestionsAnswers);
             } else {
@@ -210,7 +210,7 @@ public class User {
         }
         try {
             BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
-            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt"));
+            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt", true));
             for (Question q : getQuiz(Username,quizID).getQuestionList()) {
                 WriteToPenPaperQuestions.write(q.toString());
                 WriteToPenPaperQuestions.newLine();
