@@ -219,7 +219,7 @@ public class User implements Serializable {
      * @param quizID The Unique ID given to each quiz
      * @throws IOException when it fails to create or write to the files
      */
-    public void generatePenPaperFiles(String quizID) throws IOException {
+    public void generatePenPaperFiles(int quizID) throws IOException {
         try {
             File PenPaperQuestions = new File("src/user/PenPaperQuestions.txt");
             File PenPaperQuestionsAnswers = new File("src/user/PenPaperQuestionsAnswers.txt");
@@ -235,11 +235,11 @@ public class User implements Serializable {
         try {
             BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
             BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt", true));
-            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+            for (Question q : getQuiz(quizID).getQuestionList()) {
                 WriteToPenPaperQuestions.write(q.toString());
                 WriteToPenPaperQuestions.newLine();
             }
-            for (Question q : getQuiz(Username,quizID).getQuestionList()) {
+            for (Question q : getQuiz(quizID).getQuestionList()) {
                 WriteToPenPaperQuestionsAnswers.write(q.toString());
                 WriteToPenPaperQuestionsAnswers.newLine();
                 WriteToPenPaperQuestionsAnswers.write("Answer = ");
