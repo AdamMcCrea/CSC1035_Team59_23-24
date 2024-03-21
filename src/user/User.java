@@ -252,19 +252,18 @@ public class User implements Serializable {
                 System.out.println("Files already exist an will be overwritten.");
             }
             try {
-                BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter(PenPaperQuestions, true));
-                BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter(PenPaperQuestionsAnswers, true));
+                FileWriter WriteToPenPaperQuestions = new FileWriter(PenPaperQuestions);
+                FileWriter WriteToPenPaperQuestionsAnswers = new FileWriter(PenPaperQuestionsAnswers, true);
                 for (Question q : getQuiz(quizID).getQuestionList()) {
-                    WriteToPenPaperQuestions.write(q.toString());
-                    WriteToPenPaperQuestions.newLine();
+                    WriteToPenPaperQuestions.write(q.toString() + "\n");
                 }
+                WriteToPenPaperQuestions.close();
                 for (Question q : getQuiz(quizID).getQuestionList()) {
-                    WriteToPenPaperQuestionsAnswers.write(q.toString());
-                    WriteToPenPaperQuestionsAnswers.newLine();
+                    WriteToPenPaperQuestionsAnswers.write(q.toString() + "\n");
                     WriteToPenPaperQuestionsAnswers.write("Answer = ");
-                    WriteToPenPaperQuestionsAnswers.write(q.getAnswer());
-                    WriteToPenPaperQuestionsAnswers.newLine();
+                    WriteToPenPaperQuestionsAnswers.write(q.getAnswer() + "\n");
                 }
+                WriteToPenPaperQuestionsAnswers.close();
                 System.out.println("Successfully wrote to the file.");
             } catch (IOException e) {
                 throw new IOException("An error occurred writing the files.", e);
