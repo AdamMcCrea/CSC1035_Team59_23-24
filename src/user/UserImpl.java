@@ -1,5 +1,6 @@
 package user;
 
+import QuizRecord.QuizRecordManager;
 import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
@@ -133,16 +134,35 @@ public class UserImpl implements User{
         List<Question> revisionList = new ArrayList<>(this.incorrect);
         revisionList.addAll(notSeen);
         return revisionList;
-
     }
     public void setCorrect(Question question){
-        //adds a question to correct list
+        if(this.incorrect.contains(question)){
+            this.incorrect.remove(question);
+            this.correct.add(question);
+
+        } else if (this.notSeen.contains(question)) {
+            this.notSeen.remove(question);
+            this.correct.add(question);
+
+        }
+        else {
+            throw new IllegalArgumentException("Question is already correct");
+        }
     }
     public void setIncorrect(Question question){
-        //adds a question to the incorrect list
+        if(this.correct.contains(question)){
+            this.correct.remove(question);
+            this.incorrect.add(question);
+        } else if (this.notSeen.contains(question)) {
+            this.notSeen.remove(question);
+            this.incorrect.add(question);
+        }
+        else {
+            throw new IllegalArgumentException("Question is already incorrect");
+        }
     }
     public void updateCheck(){
-        //updates questions in list to reflect DB change
+
     }
     public String generateTable(){
         //returns string table of user progress
