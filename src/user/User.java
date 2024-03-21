@@ -25,14 +25,14 @@ public class User {
     private HashMap<String, Integer> userScores;
 
     private User(String username) {
+        Username = username;
         userScores = new HashMap<>();
         QuizRecord records = QuizRecordManager.getInstance();
         notSeen.addAll(records.getQuestions());
     }
 
-    public User addUser(String username) {
-        Username = username;
-        return new User(Username);
+    public static User addUser(String username) {
+        return new User(username);
     }
     private String Username;
     private ArrayList<Question> correct = new ArrayList<>();
