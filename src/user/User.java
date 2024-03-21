@@ -126,12 +126,12 @@ public class User {
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
-    public void setCorrect(question.Question) {
+    public void setCorrect(Question Question) {
         notSeen.remove(Question);
         correct.add(Question);
     }
 
-    public void setIncorrect(question.Question) {
+    public void setIncorrect(Question Question) {
         notSeen.remove(Question);
         incorrect.add(Question);
     }
