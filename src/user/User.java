@@ -4,6 +4,7 @@ import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 import QuizRecord.*;
+import src.user.QuizLogEntry;
 
 
 import java.io.BufferedWriter;
@@ -52,6 +53,18 @@ public class User {
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
         userQuizLogs.get(Username).add(logEntry);
         System.out.println("This quiz for user" + Username + "has been completed.");
+    }
+    public void viewQuizLogs(String username) {
+        if (!userScores.containsKey(Username)) {
+            System.out.println("User does not exists.");
+            return;
+        }
+        ArrayList<QuizLogEntry> logs = userQuizLogs.get(username);
+        System.out.println("Quiz logs for user" + username);
+        System.out.println("Quiz ID:", "AverageTimeTaken", "AverageMark");
+        for (QuizLogEntry entry: logs); {
+            System.out.println("entry");
+        }
     }
     public Quiz getQuiz(String Username, String quizID) {
         if (!userScores.containsKey(Username)) {
