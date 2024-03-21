@@ -7,10 +7,7 @@ import QuizRecord.*;
 import src.user.QuizLogEntry;
 
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.*;
 
 /**
@@ -22,7 +19,7 @@ import java.util.*;
  * There are some hard coded file names which will be overwritten if they already
  * exist, or they will be created if they don't.
  */
-public class User {
+public class User implements Serializable {
     private HashMap<String, Integer> userScores;
 
     private User(String username) {
@@ -32,6 +29,11 @@ public class User {
         notSeen.addAll(records.getQuestions());
     }
 
+    /**
+     * The method used to access the constructor
+     * @param username This is the username of the user
+     * @return The new User object
+     */
     public static User addUser(String username) {
         return new User(username);
     }
@@ -139,11 +141,19 @@ public class User {
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
+    /**
+     * This method is used to set a question in notSeen as correct
+     * @param Question The question being set a correct
+     */
     public void setCorrect(Question Question) {
         notSeen.remove(Question);
         correct.add(Question);
     }
 
+    /**
+     * This method is used to set a question in notSeen as incorrect
+     * @param Question The question being set as incorrect
+     */
     public void setIncorrect(Question Question) {
         notSeen.remove(Question);
         incorrect.add(Question);
