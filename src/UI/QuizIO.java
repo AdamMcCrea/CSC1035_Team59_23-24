@@ -4,6 +4,7 @@ import QuizRecord.QuizRecord;
 import QuizRecord.QuizRecordManager;
 import user.User;
 import question.*;
+import question.Question.Type;
 
 import java.io.IOException;
 import java.util.*;
@@ -333,7 +334,138 @@ public class QuizIO {
                             break;
                         
                         case 3:
-                            // modify question
+                            System.out.println("Here is a list of each question and it's ID:");
+                            for (int i=0; i<database.getQuestions().size(); i++) {
+                                System.out.print("ID: ");
+                                System.out.print(database.getQuestions().get(i).getId());
+                                System.out.print(" Question: ");
+                                System.out.println(database.getQuestions().get(i).getDescription());
+                                System.out.println("");
+                            }
+
+                            validID = false;
+                            while (!validID) {
+                                int chosenQuestion = -1;
+                                do {
+                                    chosenQuestion = integerValidation(chosenQuestion, "Etner the ID of the question that you would like to modify", scanner);
+                                } 
+                                while (chosenQuestion == -1);
+
+                                if (chosenQuestion >= 0 && chosenQuestion <= database.getQuestions().get(-1).getId()) {
+                                    validID = true;
+                                    for (int i = 0; i<database.getQuestions().size(); i++) {
+                                        if (database.getQuestions().get(i).getId() == chosenQuestion) {
+                                            if (database.getQuestions().get(i).getType().equals(Type.FREERESPONSE)) {
+                                                int id = database.getQuestions().get(-1).getId() + 1;
+                                                String description = "";
+                                                String answer = "";
+
+                                                Boolean repeatQuestion = false;
+                                                while (true) {
+                                                    do {
+                                                        description = stringValidation(description, "Enter the new description", scanner);
+                                                    } 
+                                                    while (description.equals(""));
+
+                                                    do {
+                                                        answer = stringValidation(answer, "Enter the new answer", scanner);
+                                                    } 
+                                                    while (answer.equals(""));
+
+                                                    for (int j = 0; j<database.getQuestions().size(); j++) {
+                                                        if (database.getQuestions().get(j).getDescription().equals(description)) {
+                                                            System.out.println("This question already exists, please enter a new question");
+                                                            repeatQuestion = true;
+                                                        }
+                                                    }
+
+                                                    if (!repeatQuestion) {
+                                                        break;
+                                                    }
+                                                }
+
+                                                FreeResponseQuestion newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
+                                                database.addQuestion(newQuestion);
+                                            }
+                                            else {
+                                                int id = database.getQuestions().get(-1).getId() + 1;
+                                                String description = "";
+                                                int numberOfOptions = -1;
+                                                String options = "";
+                                                List<String> answers = new ArrayList<String>();
+
+                                                MultipleChoiceQuestion newQuestion = null;
+                                                Boolean existingQuestion = false;
+                                                while (true) {
+                                                    do {
+                                                        description = stringValidation(description, "What is the description of the new question?", scanner);
+                                                    } 
+                                                    while (description.equals(""));
+
+                                                    do {
+                                                        numberOfOptions = integerValidation(numberOfOptions, "How many options does the new question have? (Must be between 2 and 26)", scanner);
+                                                        if (numberOfOptions < 2 || numberOfOptions > 26) {
+                                                            System.out.println("Enter a number between 2 and 26");
+                                                        }
+                                                    } 
+                                                    while (numberOfOptions < 2 || numberOfOptions > 26);
+
+                                                    String nextOption = "";
+                                                    String correctAnswer = "";
+                                                    for (int j=0; j<numberOfOptions; j++) {
+                                                        do {
+                                                            nextOption = stringValidation(nextOption, "What is the next option?", scanner);
+                                                            if (j == 0) {
+                                                                options = "a. " + nextOption;
+                                                            }
+                                                            else {
+                                                                int optionInt = 97 + j;
+                                                                char optionChar = (char) optionInt;
+                                                                String optionString = "" + optionChar + ". ";
+                                                                options = options + "\n" + optionString + nextOption;
+                                                            }
+                                                        } 
+                                                        while (nextOption.equals(""));
+
+                                                        do {
+                                                            correctAnswer = stringValidation(correctAnswer, "Is this option a correct answer?", scanner).toLowerCase();
+                                                            if (correctAnswer.equals("yes")) {
+                                                                int answerInt = 97 + i;
+                                                                char answerChar = (char) answerInt;
+                                                                String answerString = "" + answerChar;
+                                                                answers.add(answerString);
+                                                            }
+                                                            else if (!correctAnswer.equals("no")) {
+                                                                System.out.println("Please enter either yes or no");
+                                                                correctAnswer = "";
+                                                            }
+                                                        } 
+                                                        while (correctAnswer.equals(""));
+                                                    }
+
+                                                    for (int j = 0; j<database.getQuestions().size(); j++) {
+                                                        if (database.getQuestions().get(j).getDescription().equals(description)) {
+                                                            System.out.println("This question already exists, please enter a new question");
+                                                            existingQuestion = true;
+                                                        }
+                                                    }
+
+                                                    if (!existingQuestion) {
+                                                        break;
+                                                    }
+                                                }
+
+                                                newQuestion = MultipleChoiceQuestion.getInstance(id, description, options, answers);
+                                                database.addQuestion(newQuestion);
+                                            }
+                                        }
+                                    }
+                                }
+                                else {
+                                    System.out.println("Please select a valid question ID");
+                                }
+                            }
+
                             break;
                         
                         case 4:
