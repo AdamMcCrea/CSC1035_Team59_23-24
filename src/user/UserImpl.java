@@ -17,15 +17,15 @@ public class UserImpl implements User{
     }
 
     public List<Question> getCorrectList() {
-        return null;
+        return correct;
     }
 
     public List<Question> getIncorrectList() {
-        return null;
+        return incorrect;
     }
 
     public List<Question> getNotSeenList() {
-        return null;
+        return notSeen;
     }
 
     public List<Quiz> getQuizList() {
@@ -36,15 +36,15 @@ public class UserImpl implements User{
         Username = username;
     }
 
-    public void setCorrect(List<Question> correct) {
+    public void setCorrectList(List<Question> correct) {
         this.correct = correct;
     }
 
-    public void setIncorrect(List<Question> incorrect) {
+    public void setIncorrectList(List<Question> incorrect) {
         this.incorrect = incorrect;
     }
 
-    public void setNotSeen(List<Question> notSeen) {
+    public void setNotSeenList(List<Question> notSeen) {
         this.notSeen = notSeen;
     }
 

@@ -12,10 +12,10 @@ public interface User {
     List<Question> getNotSeenList();
     List<Quiz> getQuizList();
     void setUsername(String username);
-    void setcorrectList(List<Question> correctList);
+    void setCorrectList(List<Question> correctList);
     void setIncorrectList(List<Question> incorrectList);
     void setNotSeenList(List<Question> notSeenList);
-    void setquizList();
+    void setQuizList(List<Quiz> quizList);
     Quiz getQuiz(int quizId);
     Quiz generateQuiz();
     List<Question> combineRevisionLists();
