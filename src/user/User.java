@@ -172,6 +172,14 @@ public class User implements Serializable {
         incorrect.add(Question);
     }
 
+    public void setNotSeen(ArrayList<Question> Questions) {
+        notSeen.addAll(Questions);
+    }
+
+    public ArrayList<Question> getNotSeen() {
+        return notSeen;
+    }
+
     /**
      * This method is used to update the lists of questions used by the user
      * - If a question has been removed from the questions database it will be removed from the users accessible questions
