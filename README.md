@@ -280,6 +280,8 @@ This class handles user input and allows the user to interact with the program a
 displays an error message and returns an empty string if the user input is not a string
 - integerValidation - outputs the prompt for the user input, returns the user's input if the input is an integer,
 displays an error message and returns -1 if the user input is not an integer
+- login - allows the user to log into an existing account in the database
+- createAccount - allows the user to create a new account in the database
 - printMenu - prints CLI menu for user to input command to
 - main - allows user to select a command and run the respective method from another class to run command
 Tests
