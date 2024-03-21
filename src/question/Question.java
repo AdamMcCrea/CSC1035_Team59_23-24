@@ -34,7 +34,7 @@ public interface Question {
      */
     Type getType();
     /**
-     * Used to set the value of the id attribute to the parameter
+     * Used to set the value of the id attribute to the parameter if it is valid
      * @param NId - the new ID of the Question object
      */
     void setId(int NId);
