@@ -68,12 +68,12 @@ public class User implements Serializable {
             System.out.println("entry");
         }
     }
-    public Quiz getQuiz(String Username, String quizID) {
-        if (!userScores.containsKey(Username)) {
-            System.out.println("User does not exists.");
-            return null;
-        }
-        return userQuiz.get(Username).getQuiz(quizID);
+    public Quiz getQuiz(int quizID) {
+        return quizList.get(quizID);
+    }
+
+    public ArrayList<Quiz> getQuizList() {
+        return quizList;
     }
 
     /**
@@ -88,7 +88,7 @@ public class User implements Serializable {
      * This method is used to generate a new quiz containing all questions
      * The generated quiz is added to the quiz list belonging to the user
      */
-    public void generateQuiz() {
+    public Quiz generateQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
@@ -103,8 +103,9 @@ public class User implements Serializable {
         }
 
         int quizID = quizList.size();
-        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions); //This use of getInstance() will need to be discussed later
+        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
         quizList.add(newQuiz);
+        return newQuiz;
     }
 
     /**
@@ -122,7 +123,7 @@ public class User implements Serializable {
      * This method is used to generate a quiz of not seen and incorrect questions only
      * The generated quiz is added to the quiz list belonging to the user containing all previous quiz's
      */
-    public void generateRevisionQuiz() {
+    public Quiz generateRevisionQuiz() {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
@@ -135,9 +136,9 @@ public class User implements Serializable {
             selectedQuestions.add(usableQuestions.get(questionNo));
         }
         int quizID = quizList.size();
-        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions); //This use of getInstance() will need to be discussed later
+        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
         quizList.add(newQuiz);
-
+        return newQuiz;
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
