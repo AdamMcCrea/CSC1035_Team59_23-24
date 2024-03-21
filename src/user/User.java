@@ -4,12 +4,10 @@ import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 import QuizRecord.*;
+import src.user.QuizLogEntry;
 
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.*;
 
 /**
@@ -21,7 +19,7 @@ import java.util.*;
  * There are some hard coded file names which will be overwritten if they already
  * exist, or they will be created if they don't.
  */
-public class User {
+public class User implements Serializable {
     private HashMap<String, Integer> userScores;
 
     private User(String username) {
@@ -31,6 +29,11 @@ public class User {
         notSeen.addAll(records.getQuestions());
     }
 
+    /**
+     * The method used to access the constructor
+     * @param username This is the username of the user
+     * @return The new User object
+     */
     public static User addUser(String username) {
         return new User(username);
     }
@@ -52,6 +55,18 @@ public class User {
         QuizLogEntry logEntry = new QuizLogEntry(UUID.randomUUID().toString(), new Date(), score);
         userQuizLogs.get(Username).add(logEntry);
         System.out.println("This quiz for user" + Username + "has been completed.");
+    }
+    public void viewQuizLogs(String username) {
+        if (!userScores.containsKey(Username)) {
+            System.out.println("User does not exists.");
+            return;
+        }
+        ArrayList<QuizLogEntry> logs = userQuizLogs.get(username);
+        System.out.println("Quiz logs for user" + username);
+        System.out.println("Quiz ID:", "AverageTimeTaken", "AverageMark");
+        for (QuizLogEntry entry: logs); {
+            System.out.println("entry");
+        }
     }
     public Quiz getQuiz(String Username, String quizID) {
         if (!userScores.containsKey(Username)) {
@@ -126,12 +141,20 @@ public class User {
         //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
-    public void setCorrect(question.Question) {
+    /**
+     * This method is used to set a question in notSeen as correct
+     * @param Question The question being set a correct
+     */
+    public void setCorrect(Question Question) {
         notSeen.remove(Question);
         correct.add(Question);
     }
 
-    public void setIncorrect(question.Question) {
+    /**
+     * This method is used to set a question in notSeen as incorrect
+     * @param Question The question being set as incorrect
+     */
+    public void setIncorrect(Question Question) {
         notSeen.remove(Question);
         incorrect.add(Question);
     }
@@ -197,8 +220,8 @@ public class User {
      */
     public void generatePenPaperFiles(String quizID) throws IOException {
         try {
-            File PenPaperQuestions = new File("PenPaperQuestions.txt");
-            File PenPaperQuestionsAnswers = new File("PenPaperQuestionsAnswers.txt");
+            File PenPaperQuestions = new File("src/user/PenPaperQuestions.txt");
+            File PenPaperQuestionsAnswers = new File("src/user/PenPaperQuestionsAnswers.txt");
             if (PenPaperQuestions.createNewFile() && PenPaperQuestionsAnswers.createNewFile()) {
                 System.out.println("Files created: " + PenPaperQuestions.getName() + PenPaperQuestionsAnswers);
             } else {
@@ -210,7 +233,7 @@ public class User {
         }
         try {
             BufferedWriter WriteToPenPaperQuestions = new BufferedWriter(new FileWriter("PenPaperQuestions.txt", true));
-            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt"));
+            BufferedWriter WriteToPenPaperQuestionsAnswers = new BufferedWriter(new FileWriter("PenPaperQuestionsAnswers.txt", true));
             for (Question q : getQuiz(Username,quizID).getQuestionList()) {
                 WriteToPenPaperQuestions.write(q.toString());
                 WriteToPenPaperQuestions.newLine();
