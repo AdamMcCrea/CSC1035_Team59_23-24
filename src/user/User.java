@@ -100,7 +100,7 @@ public class User implements Serializable {
      * This method is used to generate a new quiz containing all questions
      * The generated quiz is added to the quiz list belonging to the user
      */
-    public Quiz generateQuiz() {
+    public Quiz generateQuiz() throws IllegalArgumentException {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
@@ -108,16 +108,20 @@ public class User implements Serializable {
         usableQuestions.addAll(correct);
         usableQuestions.addAll(incorrect);
         usableQuestions.addAll(notSeen);
-        for (int i=0; i < numOfQuestions; i++) {
-            Random tempRand = new Random();
-            int questionNo = tempRand.nextInt(usableQuestions.size());
-            selectedQuestions.add(usableQuestions.get(questionNo));
-        }
+        try {
+            for (int i = 0; i < numOfQuestions; i++) {
+                Random tempRand = new Random();
+                int questionNo = tempRand.nextInt(usableQuestions.size());
+                selectedQuestions.add(usableQuestions.get(questionNo));
+            }
 
-        int quizID = quizList.size();
-        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
-        quizList.add(newQuiz);
-        return newQuiz;
+            int quizID = quizList.size() + 1;
+            Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
+            quizList.add(newQuiz);
+            return newQuiz;
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("A bound error has occurred due to no questions loaded", e);
+        }
     }
 
     /**
@@ -135,23 +139,27 @@ public class User implements Serializable {
      * This method is used to generate a quiz of not seen and incorrect questions only
      * The generated quiz is added to the quiz list belonging to the user containing all previous quiz's
      */
-    public Quiz generateRevisionQuiz() {
+    public Quiz generateRevisionQuiz() throws IllegalArgumentException {
         Random rand = new Random();
         int numOfQuestions = rand.nextInt(18) + 1;
         ArrayList<Question> usableQuestions = new ArrayList<>();
         ArrayList<Question> selectedQuestions = new ArrayList<>();
         usableQuestions.addAll(incorrect);
         usableQuestions.addAll(notSeen);
-        for (int i=0; i < numOfQuestions; i++) {
-            Random tempRand = new Random();
-            int questionNo = tempRand.nextInt(usableQuestions.size());
-            selectedQuestions.add(usableQuestions.get(questionNo));
+        try {
+            for (int i = 0; i < numOfQuestions; i++) {
+                Random tempRand = new Random();
+                int questionNo = tempRand.nextInt(usableQuestions.size());
+                selectedQuestions.add(usableQuestions.get(questionNo));
+            }
+            int quizID = quizList.size();
+            Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
+            quizList.add(newQuiz);
+            return newQuiz;
+            //select random questions from incorrect and notSeen lists until the number of questions is reached
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("A bound error has occurred due to no questions loaded", e);
         }
-        int quizID = quizList.size();
-        Quiz newQuiz = QuizImpl.getInstance(quizID, selectedQuestions);
-        quizList.add(newQuiz);
-        return newQuiz;
-        //select random questions from incorrect and notSeen lists until the number of questions is reached
     }
 
     /**
