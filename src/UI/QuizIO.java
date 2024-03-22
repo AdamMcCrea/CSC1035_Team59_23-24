@@ -1,3 +1,11 @@
+/*
+ * need to test from 5-10 once user class is fixed
+ * fix any code that needs fixing (if any)
+ * write reports
+ * submit
+ */
+
+
 package UI;
 
 import QuizRecord.QuizRecord;
@@ -104,7 +112,7 @@ public class QuizIO {
         String username = "";
         while (!lowercase && !uppercase && !number) {
             do {
-                username = stringValidation("Create your username\nUsernames must be between 5 and 15 characters, and must include at least 1 lowercase letter, 1 uppercase letter, and 1 number\n If you already have an account then type 'return to return to the menu", scanner);
+                username = stringValidation("Create your username\nUsernames must be between 5 and 15 characters, and must include at least 1 lowercase letter, 1 uppercase letter, and 1 number\nIf you already have an account then type 'return to return to the menu", scanner);
             } 
             while (username.equals(""));
 
@@ -224,7 +232,7 @@ public class QuizIO {
             try {
                 userChoice = scanner.nextInt();
                 scanner.nextLine();
-                if (userChoice >= 0 && userChoice <= 9) {
+                if (userChoice >= 0 && userChoice <= 10) {
                     switch (userChoice) {
                         case 0:
                             database.removeUser(user.getUsername());
@@ -294,6 +302,9 @@ public class QuizIO {
                                     
                                     newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
                                     database.addQuestion(newQuestion);
+                                    ArrayList<Question> notSeen = user.getNotSeen();
+                                    notSeen.add(newQuestion);
+                                    user.setNotSeen(notSeen);
                                     addedQuestion = true;
                                 }
                                 else if (questionType.equals("multiple choice")) {
@@ -372,6 +383,9 @@ public class QuizIO {
 
                                     newQuestion = MultipleChoiceQuestion.getInstance(id, description, options, answers);
                                     database.addQuestion(newQuestion);
+                                    ArrayList<Question> notSeen = user.getNotSeen();
+                                    notSeen.add(newQuestion);
+                                    user.setNotSeen(notSeen);
                                     addedQuestion = true;
                                 }
                                 else {
@@ -471,6 +485,10 @@ public class QuizIO {
                                                 FreeResponseQuestion newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
                                                 database.removeQuestion(chosenQuestion);
                                                 database.addQuestion(newQuestion);
+                                                ArrayList<Question> notSeen = user.getNotSeen();
+                                                notSeen.remove(chosenQuestion);
+                                                notSeen.add(newQuestion);
+                                                user.setNotSeen(notSeen);
                                             }
                                             else {
                                                 int id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
@@ -577,31 +595,47 @@ public class QuizIO {
                             break;
                         
                         case 7:
-                            System.out.println(user.toString(user.getUsername()));
+                            if (user.getQuizList().isEmpty()) {
+                                System.out.println("You have not taken any quizzes yet so there is nothing to give a summary of");
+                                break;
+                            }
+                            System.out.println(user.toString());
                             break;
                         
                         case 8:
+                            if (user.getQuizList().isEmpty()) {
+                                System.out.println("You have not taken any quizzes yet so there is nothing to give a summary of");
+                                break;
+                            }
                             user.generateTable();
                             break;
                         
                         case 9:
+                            if (user.getQuizList().isEmpty()) {
+                                System.out.println("You have not taken any quizzes yet so there is nothing to give a summary of");
+                                break;
+                            }
                             int quizIDSummary = -1;
                             do {
                                 quizIDSummary = integerValidation("Enter the ID of the quiz you would like a summary of", scanner);
                             } 
-                            while (quizIDSummary >= 0 && quizIDSummary <= user.getQuizList().get(user.getQuizList().size() - 1).getId());
+                            while (quizIDSummary < 0 || quizIDSummary > user.getQuizList().get(user.getQuizList().size() - 1).getId());
                             Quiz selectedQuiz = user.getQuiz(quizIDSummary);
                             System.out.println(selectedQuiz.toString());
                             break;
                         
                         case 10:
+                            if (user.getQuizList().isEmpty()) {
+                                System.out.println("You have not taken any quizzes yet so there is nothing to give a summary of");
+                                break;
+                            }
                             int quizIDPenPaper = -1;
                             do {
                                 quizIDPenPaper = integerValidation("Enter the ID of the quiz you would like a pen and paper version of", scanner);
                             }
-                            while (quizIDPenPaper >= 0 && quizIDPenPaper <= user.getQuizList().get(user.getQuizList().size() - 1).getId());
+                            while (quizIDPenPaper < 0 || quizIDPenPaper > user.getQuizList().get(user.getQuizList().size() - 1).getId());
                             try {
-                                user.generatePenPaperFiles(String.valueOf(quizIDPenPaper));
+                                user.generatePenPaperFiles(quizIDPenPaper);
                             }
                             catch (IOException e) {
                                 System.err.println("Error generating files: " + e.getMessage());

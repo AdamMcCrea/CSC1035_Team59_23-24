@@ -1,0 +1,286 @@
+package user;
+
+import question.Question;
+import quiz.Quiz;
+import quiz.QuizImpl;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class UserImpl implements User{
+    String Username;
+    List<Question> correct;
+    List<Question> incorrect;
+    List<Question> notSeen;
+    List<Quiz> quizList;
+
+    public static void isValidQuizList(List<Quiz> quizList){
+        if(!(quizList.isEmpty())){
+            throw new IllegalArgumentException("Quiz list is empty");
+        }
+    }
+    public static boolean isValidCombinedQuestions(List<Question> questionList){
+        if(!(questionList.isEmpty())){
+            throw new IllegalArgumentException("Quiz list is empty");
+        }
+        return true;
+    }
+
+    public String getUsername() {
+        return Username;
+    }
+
+    public List<Question> getCorrectList() {
+        return correct;
+    }
+
+    public List<Question> getIncorrectList() {
+        return incorrect;
+    }
+
+    public List<Question> getNotSeenList() {
+        return notSeen;
+    }
+
+    public List<Quiz> getQuizList() {
+        return quizList;
+    }
+
+    public void setUsername(String username) {
+        Username = username;
+    }
+
+    public void setCorrectList(List<Question> correct) {
+        this.correct = correct;
+    }
+
+    public void setIncorrectList(List<Question> incorrect) {
+        this.incorrect = incorrect;
+    }
+
+    public void setNotSeenList(List<Question> notSeen) {
+        this.notSeen = notSeen;
+    }
+
+    public void setQuizList(List<Quiz> quizList) {
+        this.quizList = quizList;
+    }
+    public Quiz getQuiz(int quizId){
+        //error handling for empty quizList
+        if(this.quizList.isEmpty()){
+            throw new IllegalArgumentException("This user has not completed any quizzes");
+        }
+        boolean found = false;
+        for (Quiz quiz : this.quizList) {
+            if (quiz.getId() == quizId) {
+                return quiz;
+            }
+        }
+        //error handling if quiz is not in list
+        if(!found){
+            throw new IllegalArgumentException("Quiz corresponding to id does not exist");
+        }
+        //will never happen but needed for code to run:
+        return null;
+    }
+    public List<Question> combineQuestionLists(){
+        List<Question> combinedList = new ArrayList<>(this.incorrect);
+        combinedList.addAll(notSeen);
+        combinedList.addAll(correct);
+        return combinedList;
+    }
+    public Quiz generateQuiz(int NId, List<Question> questionList){
+        if(isValidCombinedQuestions(questionList)){
+            Random r = new Random();
+            int length = 0;
+            if(questionList.size() < 20){
+                /*
+                generating random quiz between 1 and size of qu
+                 */
+                length = r.nextInt(questionList.size()) + 1;
+            }
+            else {
+                /*
+                generating random number between 1 and 20 if quizList has 20 or more questions as sufficient questions
+                to fill list
+                 */
+                length = r.nextInt(20) + 1;
+            }
+            //list to store selected questions to ensure duplicates not present
+            List<Integer> chosenQuestionNums = new ArrayList<>();
+            List<Question> chosenQuestions = new ArrayList<>();
+            //iterates until quiz is full of questions,
+            int x = 0;
+            do{
+                int questionNum = r.nextInt(questionList.size());
+                if(!chosenQuestionNums.contains(questionNum)){
+                    chosenQuestionNums.add(questionNum);
+                    chosenQuestions.add(questionList.get(questionNum));
+                    x++;
+                }
+            }while (x < length);
+
+            //adding new quiz to quizList
+            Quiz quiz = QuizImpl.getInstance(NId, chosenQuestions);
+            this.quizList.add(quiz);
+            return quiz;
+        }
+        else {
+            throw new IllegalArgumentException("No questions are stored");
+        }
+    }
+    public List<Question> combineRevisionLists(){
+        List<Question> revisionList = new ArrayList<>(this.incorrect);
+        revisionList.addAll(notSeen);
+        return revisionList;
+    }
+    public void setCorrect(Question question){
+        if(this.incorrect.contains(question)){
+            this.incorrect.remove(question);
+            this.correct.add(question);
+
+        } else if (this.notSeen.contains(question)) {
+            this.notSeen.remove(question);
+            this.correct.add(question);
+
+        }
+        else {
+            throw new IllegalArgumentException("Question is already correct");
+        }
+    }
+    public void setIncorrect(Question question){
+        if(this.correct.contains(question)){
+            this.correct.remove(question);
+            this.incorrect.add(question);
+        } else if (this.notSeen.contains(question)) {
+            this.notSeen.remove(question);
+            this.incorrect.add(question);
+        }
+        else {
+            throw new IllegalArgumentException("Question is already incorrect");
+        }
+    }
+    public void updateCheck(List<Question> loadedQuestionList){
+        List<Question> currentList = new ArrayList<>(this.combineQuestionLists());
+        List<Question> storedList = new ArrayList<>(loadedQuestionList);
+        boolean allQuestionsContained = true;
+        List<Question> differenceList = new ArrayList<>();
+
+        //checking which questions have been removed from DB
+        for (Question question : currentList) {
+            if (!storedList.contains(question)) {
+                allQuestionsContained = false;
+                differenceList.add(question);
+            }
+        }
+        //Iterating through list of questions that aren't in DB, removing from user
+        for(Question question : differenceList){
+            if(this.correct.contains(question)){
+                this.correct.remove(question);
+            } else if (this.incorrect.contains(question)) {
+                this.incorrect.remove(question);
+            } else if (this.notSeen.contains(question)) {
+                this.notSeen.remove(question);
+            }
+
+        }
+        //checking which questions have been added to DB
+        differenceList = new ArrayList<>();
+        for (Question question : storedList) {
+            if (!currentList.contains(question)) {
+                allQuestionsContained = false;
+                differenceList.add(question);
+            }
+        }
+        //Adding new Questions in DB to user
+        this.notSeen.addAll(differenceList);
+    }
+    public String giveTableRowFormat(){
+        return "| %-5s | %-10s | %5s | %5s |%n";
+    }
+    public void generateTable(){
+        int cols = 4;
+        int rows = this.quizList.size();
+
+        //printing headings for cols:
+
+        System.out.printf("----------------------------------------%n");
+        System.out.printf(this.giveTableRowFormat(), "Id", "Time Taken", "Score", "Outcome");
+        System.out.printf("----------------------------------------%n");
+
+        for(int i = 0; i < rows; i++){
+            Quiz current = this.quizList.get(i);
+            String outcome;
+            //handling boolean pass value
+            if(current.getPassed()){ outcome = "Pass";}
+            else {outcome = "Fail";}
+            System.out.printf(this.giveTableRowFormat(), Integer.toString(current.getId()), Float.toString(current.getTimeTaken()),
+                    Integer.toString(current.getScore()), outcome);
+        }
+        System.out.println("----------------------------------------%n");
+    }
+    public void generatePenPaperFiles(int quizId) throws IOException {
+        //finding quiz corresponding to id:
+        Quiz quiz = getQuiz(quizId);
+
+        File penPaperQuestions = new File("pen paper files/questions.txt");
+        File penPaperAnswers = new File("pen paper files/answers.txt");
+        try{
+
+            FileWriter fileWriter = new FileWriter(penPaperQuestions);
+            BufferedWriter f = new BufferedWriter(fileWriter);
+
+            //writing questions:
+            for(int i = 1; i <= quiz.getQuestionList().size(); i++){
+                Question current = quiz.getQuestionList().get(i);
+                f.write(i + ". " + current + "\n");
+                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                    f.write(current.getOptions());
+                }
+                f.write("\n");
+            }
+
+            //writing answers:
+            for (int i = 1; i <= quiz.getQuestionList().size(); i++){
+                Question current = quiz.getQuestionList().get(i);
+                f.write(i + ". " + current + "\n");
+                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                    f.write(current.getOptions());
+                }
+                f.write("\nAnswer(s) > " + current.getAnswer());
+            }
+
+
+        }catch (IOException e){
+            throw new IOException("An error occurred while writing to the file: " + e.getMessage());
+        }
+    }
+    public String toString(){
+        isValidQuizList(this.quizList);
+
+        float averageTime = 0;
+        int averageScore = 0;
+        int numPasses = 0;
+        for (Quiz quiz : this.quizList){
+            averageTime += quiz.getTimeTaken();
+            averageScore += quiz.getScore();
+            if(quiz.getPassed()){
+                numPasses ++;
+            }
+        }
+        averageTime = averageTime / this.quizList.size();
+        averageScore = averageScore / this.quizList.size();
+
+        return "Average Time Taken per Quiz: " + averageTime + "\n"
+                + "Number of Quizzes Completed: " + this.quizList.size() + "\n"
+                + "Number of Pass Outcomes: " + numPasses + "\n"
+                + "Average Score: " + averageScore + "\n";
+    }
+
+
+}

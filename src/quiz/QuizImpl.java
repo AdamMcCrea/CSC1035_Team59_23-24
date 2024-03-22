@@ -252,6 +252,9 @@ public class QuizImpl implements Quiz, Serializable {
             Question current = this.questionList.get(i);
 
             System.out.println((i + 1) + ". " + current);
+            if(current.getType() == Question.Type.MULTIPLECHOICE){
+                System.out.println(current.getOptions() + "\n");
+            }
             System.out.println("\n> ");
             String response = s.nextLine();
             s.nextLine();
