@@ -253,7 +253,7 @@ public class User implements Serializable {
             }
             try {
                 FileWriter WriteToPenPaperQuestions = new FileWriter(PenPaperQuestions);
-                FileWriter WriteToPenPaperQuestionsAnswers = new FileWriter(PenPaperQuestionsAnswers, true);
+                FileWriter WriteToPenPaperQuestionsAnswers = new FileWriter(PenPaperQuestionsAnswers);
                 for (Question q : getQuiz(quizID).getQuestionList()) {
                     WriteToPenPaperQuestions.write(q.toString() + "\n");
                 }
