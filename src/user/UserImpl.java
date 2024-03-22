@@ -43,12 +43,12 @@ public class UserImpl implements User{
         return true;
     }
     public static boolean isValidQuizList(List<Quiz> quizList){
-        if(!(quizList.isEmpty())){
+        if(quizList.isEmpty()){
             throw new IllegalArgumentException("Quiz list is empty");
         }
         return true;
     }
-    public static boolean isValidCombinedQuestions(List<Question> questionList){
+    public static boolean isValidQuestions(List<Question> questionList){
         if(!(questionList.isEmpty())){
             throw new IllegalArgumentException("Quiz list is empty");
         }
@@ -119,7 +119,7 @@ public class UserImpl implements User{
         return combinedList;
     }
     public Quiz generateQuiz(List<Question> questionList){
-        if(isValidCombinedQuestions(questionList)){
+        if(isValidQuestions(questionList)){
             Random r = new Random();
             int length = 0;
             if(questionList.size() < 20){
