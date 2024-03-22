@@ -13,31 +13,37 @@ import java.util.*;
 
 public class UserImplTest {
     @Test
-    public void testIsValidUsernameNormal(){
+    public void testIsValidUsernameNormal() {
         Assert.assertTrue(UserImpl.isValidUsername("ValidUser123"));
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidUsernameTooShort(){
+    public void testIsValidUsernameTooShort() {
         UserImpl.isValidUsername("Abc3");
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidUsernameTooLong(){
+    public void testIsValidUsernameTooLong() {
         UserImpl.isValidUsername("IAmTooLong577777");
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidUsernameNoUpperCase(){
+    public void testIsValidUsernameNoUpperCase() {
         UserImpl.isValidUsername("iaminvalid3");
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidUsernameNoLowerCase(){
+    public void testIsValidUsernameNoLowerCase() {
         UserImpl.isValidUsername("IAMINVALID4");
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidUsernameNoNum(){
+    public void testIsValidUsernameNoNum() {
         UserImpl.isValidUsername("IAmInvalid");
     }
+
     @Test
-    public void testIsValidQuizListNormal(){
+    public void testIsValidQuizListNormal() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -47,38 +53,43 @@ public class UserImplTest {
 
         Assert.assertTrue(UserImpl.isValidQuizList(Arrays.asList(quiz1, quiz2)));
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidQuizListEmpty(){
+    public void testIsValidQuizListEmpty() {
         UserImpl.isValidQuizList(new ArrayList<>());
     }
+
     @Test
-    public void testIsValidQuestionsNormal(){
+    public void testIsValidQuestionsNormal() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
 
         Assert.assertTrue(UserImpl.isValidQuestions(Arrays.asList(question1, question2, question3)));
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testIsValidQuestionEmpty(){
+    public void testIsValidQuestionEmpty() {
         UserImpl.isValidQuestions(new ArrayList<>());
     }
-  
+
     @Test
-    public void testGetUsername(){
+    public void testGetUsername() {
         User user = UserImpl.getInstance("Username1");
         assert user != null;
         Assert.assertEquals("Username1", user.getUsername());
     }
+
     @Test
-    public void testSetUsername(){
+    public void testSetUsername() {
         User user = UserImpl.getInstance("Username1");
         assert user != null;
         user.setUsername("Username2");
         Assert.assertEquals(user.getUsername(), "Username2");
     }
+
     @Test
-    public void tesGetAndSetIncorrectList(){
+    public void tesGetAndSetIncorrectList() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -92,7 +103,7 @@ public class UserImplTest {
     }
 
     @Test
-    public void testGetAndSetQuizList(){
+    public void testGetAndSetQuizList() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -107,8 +118,9 @@ public class UserImplTest {
         user.setQuizList(quizList);
         Assert.assertEquals(user.getQuizList(), quizList);
     }
+
     @Test
-    public void testGetQuizNormal(){
+    public void testGetQuizNormal() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -120,8 +132,9 @@ public class UserImplTest {
         user.setQuizList(Arrays.asList(quiz1, quiz2));
         Assert.assertEquals(user.getQuiz(1), quiz1);
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testGetQuizNoQuizzes(){
+    public void testGetQuizNoQuizzes() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
 
@@ -131,8 +144,9 @@ public class UserImplTest {
         assert user != null;
         user.getQuiz(1);
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testGetQuizNoQuizCorrespondingToId(){
+    public void testGetQuizNoQuizCorrespondingToId() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
 
@@ -142,8 +156,9 @@ public class UserImplTest {
         assert user != null;
         user.getQuiz(3);
     }
+
     @Test
-    public void testGenerateQuizNormal(){
+    public void testGenerateQuizNormal() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -156,8 +171,9 @@ public class UserImplTest {
         Quiz newQuiz = user.generateQuiz(user.combineQuestionLists());
         Assert.assertNotNull(newQuiz);
     }
+
     @Test
-    public void testGenerateQuizRevision(){
+    public void testGenerateQuizRevision() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -170,15 +186,17 @@ public class UserImplTest {
         Quiz newQuiz = user.generateQuiz(user.combineRevisionLists());
         Assert.assertNotNull(newQuiz);
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testGenerateQuizNoQuestions(){
+    public void testGenerateQuizNoQuestions() {
         User user = UserImpl.getInstance("Username1");
 
         assert user != null;
         Quiz newQuiz = user.generateQuiz(user.combineQuestionLists());
     }
+
     @Test
-    public void testCombineRevisionLists(){
+    public void testCombineRevisionLists() {
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
         Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
@@ -196,13 +214,16 @@ public class UserImplTest {
         System.out.println(combinedList);
         System.out.println(user.combineQuestionLists());
     }
+
     @Test
-    public void testGetInstanceNormal(){
+    public void testGetInstanceNormal() {
         User user = UserImpl.getInstance("Username1");
         Assert.assertNotNull(user);
     }
+
     @Test(expected = IllegalArgumentException.class)
-    public void testGetInstanceInvalidUsername(){
+    public void testGetInstanceInvalidUsername() {
         User user = UserImpl.getInstance("invalidUsername");
     }
+}
 

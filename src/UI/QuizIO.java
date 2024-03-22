@@ -163,7 +163,7 @@ public class QuizIO {
         System.out.println("4: List all current questions\n");
         System.out.println("5: Generate and start a new quiz");
         System.out.println("6: Generate and start a revision quiz\n");
-        System.out.println("7: Give a summary of your performance on a previous quiz");
+        System.out.println("7: Give a summary of your performance on all previous quizzes");
         System.out.println("8: View your summary table");
         System.out.println("9: Give a detailed summary of your performace on a previous quiz");
         System.out.println("10: Generate a pen and paper version of a previous quiz\n");
