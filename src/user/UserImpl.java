@@ -49,8 +49,8 @@ public class UserImpl implements User{
         return true;
     }
     public static boolean isValidQuestions(List<Question> questionList){
-        if(!(questionList.isEmpty())){
-            throw new IllegalArgumentException("Quiz list is empty");
+        if(questionList.isEmpty()){
+            throw new IllegalArgumentException("Question list is empty");
         }
         return true;
     }
