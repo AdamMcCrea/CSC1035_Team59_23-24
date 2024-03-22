@@ -21,19 +21,19 @@ public class UserImplTest {
     public void testIsValidUsernameTooShort(){
         UserImpl.isValidUsername("Abc3");
     }
-    @Test(expected = IllegalAccessError.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testIsValidUsernameTooLong(){
         UserImpl.isValidUsername("IAmTooLong577777");
     }
-    @Test(expected = IllegalAccessError.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testIsValidUsernameNoUpperCase(){
         UserImpl.isValidUsername("iaminvalid3");
     }
-    @Test(expected = IllegalAccessError.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testIsValidUsernameNoLowerCase(){
         UserImpl.isValidUsername("IAMINVALID4");
     }
-    @Test(expected = IllegalAccessError.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testIsValidUsernameNoNum(){
         UserImpl.isValidUsername("IAmInvalid");
     }
@@ -53,7 +53,15 @@ public class UserImplTest {
         UserImpl.isValidQuizList(new ArrayList<>());
     }
     @Test
-    public void testIsValidQuestions(){
+    public void testIsValidQuestionsNormal(){
+        Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
+        Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
+        Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
 
+        Assert.assertTrue(UserImpl.isValidQuestions(Arrays.asList(question1, question2, question3)));
+    }
+    @Test(expected = IllegalArgumentException.class)
+    public void testIsValidQuestionEmpty(){
+        UserImpl.isValidQuestions(new ArrayList<>());
     }
 }
