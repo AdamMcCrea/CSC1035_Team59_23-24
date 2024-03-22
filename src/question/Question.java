@@ -80,4 +80,11 @@ public interface Question {
      */
     boolean checkAnswer(String response);
 
+    /**
+     * Used to return the value of the options attribute of a MultipleChoiceQuestion, if used on a FreeResponseQuestion
+     * (which shouldn't happen), null is returned
+     * @return - the options attribute of the object if the object is MultipleChoice, null if FreeResponse
+     */
+    String getOptions();
+
 }

@@ -19,7 +19,14 @@ public class UserImpl implements User{
     List<Question> incorrect = new ArrayList<>();
     List<Question> notSeen = new ArrayList<>();
     List<Quiz> quizList = new ArrayList<>();
-
+  
+    /**
+     * Applies validation to entered usernames to ensure that they are between 5 and 15 characters,
+     * and contain at least 1 lowercase letter, 1 uppercase letter, and 1 number
+     * @param username - The username to be validated
+     * @return - Returns true if the username is valid, otherwise throws an IllegalArgumentException error
+     * @author Adam Patchett-McCrea
+     */
     public static boolean isValidUsername(String username){
         if(username.length() < 5 || username.length() > 15){
             throw new IllegalArgumentException("username is too big");
@@ -42,12 +49,26 @@ public class UserImpl implements User{
         }
         return true;
     }
+
+    /**
+     * Checks if the quiz list is empty or not
+     * @param quizList - The list to be checked
+     * @return - Returns true if the list is not empty, otherwise throws an IllegalArgumentException error
+     * @author Adam Patchett-McCrea
+     */
     public static boolean isValidQuizList(List<Quiz> quizList){
         if(quizList.isEmpty()){
             throw new IllegalArgumentException("Quiz list is empty");
         }
         return true;
     }
+
+    /**
+     * Checks if the question list is empty or not
+     * @param questionList - The list to be checked
+     * @return - Returns true if the list is not empty, otherwise throws an IllegalArgumentException error
+     * @author Adam Patchett-McCrea
+     */
     public static boolean isValidQuestions(List<Question> questionList){
         if(questionList.isEmpty()){
             throw new IllegalArgumentException("Question list is empty");
@@ -55,45 +76,109 @@ public class UserImpl implements User{
         return true;
     }
 
+    /**
+     * Getter method for the username attribute
+     * @return - Returns the User's username attribute
+     * @author Adam Patchett-McCrea
+     */
     public String getUsername() {
         return username;
     }
 
+    /**
+     * Getter method for the correct attribute
+     * @return - Returns the User's correct attribute
+     * @author Adam Patchett-McCrea
+     */
     public List<Question> getCorrectList() {
         return correct;
     }
 
+    /**
+     * Getter method for incorrect attribute
+     * @return - Returns the User's incorrect attribute
+     * @author Adam Patchett-McCrea
+     */
     public List<Question> getIncorrectList() {
         return incorrect;
     }
 
+    /**
+     * Getter method for notSeen attribute
+     * @return - Returns the User's notSeen attribute
+     * @author Adam Patchett-McCrea
+     */
     public List<Question> getNotSeenList() {
         return notSeen;
     }
 
+    /**
+     * Getter method for quizList attribute
+     * @return - Returns the User's quizList attribute
+     * @author Adam Patchett-McCrea
+     */
     public List<Quiz> getQuizList() {
         return quizList;
     }
 
+
+    /**
+     * Setter method for username attribute
+     * @param username - Given value to set the username attribute to
+     * @author Adam Patchett-McCrea
+     */
     public void setUsername(String username) {
-        username = username;
+        if(isValidUsername(username)){
+            this.username = username;
+        }
     }
 
-    public void setCorrectList(List<Question> correct) {
-        this.correct = correct;
+    /**
+     * Setter method for correct attribute
+     * @param correctList - Given value to set the correct attribute to
+     * @author Adam Patchett-McCrea
+     */
+    public void setCorrectList(List<Question> correctList) {
+        if(isValidQuestions(correct))
+            this.correct = correctList;
     }
 
+    /**
+     * Setter method for incorrect attribute
+     * @param incorrect - Given value to set the incorrect attribute to
+     * @author Adam Patchett-McCrea
+     */
     public void setIncorrectList(List<Question> incorrect) {
-        this.incorrect = incorrect;
+        if(isValidQuestions(incorrect))
+            this.incorrect = incorrect;
     }
 
+    /**
+     * Setter method for notSeen attribute
+     * @param notSeen - Given value to set the notSeen attribute to
+     * @author Adam Patchett-McCrea
+     */
     public void setNotSeenList(List<Question> notSeen) {
-        this.notSeen = notSeen;
+        if(isValidQuestions(notSeen))
+            this.notSeen = notSeen;
     }
 
+    /**
+     * Setter method for quizList attribute
+     * @param quizList - Given value to set the quizList attribute to
+     * @author Adam Patchett-McCrea
+     */
     public void setQuizList(List<Quiz> quizList) {
-        this.quizList = quizList;
+        if(isValidQuizList(quizList))
+            this.quizList = quizList;
     }
+
+    /**
+     * Method to retrieve a quiz from the quiz list by its ID
+     * @param quizId - The ID of the quiz you are trying to retrieve
+     * @return - If the quiz exists, it returns the quiz, otherwise it throws an IllegalArgumentException error
+     * @author Adam Patchett-McCrea
+     */
     public Quiz getQuiz(int quizId){
         //error handling for empty quizList
         if(this.quizList.isEmpty()){
@@ -112,6 +197,12 @@ public class UserImpl implements User{
         //will never happen but needed for code to run:
         return null;
     }
+
+    /**
+     * Combines the correct, incorrect, and notSeen lists into 1 big list to be used to generate a normal quiz
+     * @return - If all 3 attributes are empty, it returns an empty list, else it returns a list of all questions
+     * @author Adam Patchett-McCrea
+     */
     public List<Question> combineQuestionLists(){
         //returns empty list if no questions
         if(notSeen.isEmpty() && incorrect.isEmpty() && correct.isEmpty()){
@@ -129,6 +220,13 @@ public class UserImpl implements User{
         }
 
     }
+
+    /**
+     * Generates a normal quiz randomly from a list of questions
+     * @param questionList - List of questions to select from for the quiz
+     * @return - Returns the generated quiz if the list is not empty, if it is then it throws an IllegalArgumentException error
+     * @author Adam Patchett-McCrea
+     */
     public Quiz generateQuiz(List<Question> questionList){
         if(isValidQuestions(questionList)){
             Random r = new Random();
@@ -169,6 +267,12 @@ public class UserImpl implements User{
             throw new IllegalArgumentException("No questions are stored");
         }
     }
+
+    /**
+     * Combines the incorrect, and notSeen lists into 1 big list to be used to generate a normal quiz
+     * @return - If both attributes are empty, it returns an empty list, else it returns a list of all questions
+     * @author Adam Patchett-McCrea
+     */
     public List<Question> combineRevisionLists(){
         if(notSeen.isEmpty() && incorrect.isEmpty() && correct.isEmpty()){
             return new ArrayList<>();
@@ -181,6 +285,12 @@ public class UserImpl implements User{
             return revisionList;
         }
     }
+
+    /**
+     * Moves a question from notSeen to correct
+     * @param question - The question that has been answered
+     * @author Adam Patchett-McCrea
+     */
     public void setCorrect(Question question){
         if(this.incorrect.contains(question)){
             this.incorrect.remove(question);
@@ -195,6 +305,12 @@ public class UserImpl implements User{
             throw new IllegalArgumentException("Question is already correct");
         }
     }
+
+    /**
+     * Moves a question from notSeen to incorrect
+     * @param question - The question that has been answered
+     * @author Adam Patchett-McCrea
+     */
     public void setIncorrect(Question question){
         if(this.correct.contains(question)){
             this.correct.remove(question);
@@ -207,6 +323,13 @@ public class UserImpl implements User{
             throw new IllegalArgumentException("Question is already incorrect");
         }
     }
+
+    /**
+     * This method checks if any changes have occurred between the Question lists in the DB and user object, this method
+     * then ensures that changes to the DB are enforced on the lists of questions in the user object
+     * @param loadedQuestionList - List of questions from DB
+     * @author Adam Patchett-McCrea
+     */
     public void updateCheck(List<Question> loadedQuestionList){
         List<Question> currentList = new ArrayList<>(this.combineQuestionLists());
         List<Question> storedList = new ArrayList<>(loadedQuestionList);
@@ -242,9 +365,19 @@ public class UserImpl implements User{
         //Adding new Questions in DB to user
         this.notSeen.addAll(differenceList);
     }
+
+    /**
+     * This method simply returns the format of one of the table rows
+     * @return - the format of a row of the table
+     */
     public String giveTableRowFormat(){
         return "| %-5s | %-10s | %5s | %5s |%n";
     }
+
+    /**
+     * This method prints a table to the console, displaying information about each of the quizzes the user has completed
+     * @author Adam Patchett-McCrea
+     */
     public void generateTable(){
         int cols = 4;
         int rows = this.quizList.size();
@@ -266,6 +399,14 @@ public class UserImpl implements User{
         }
         System.out.println("----------------------------------------%n");
     }
+
+    /**
+     * This method is used to generate 2 text files, one of which contains the string representations of all of the
+     * questions in the quiz, the other contains string representations of quizzes with the answers
+     * @param quizId - the id of the quiz that the files will be created for
+     * @throws IOException - if the files could not be generated
+     * @author Adam Patchett-McCrea
+     */
     public void generatePenPaperFiles(int quizId) throws IOException {
         //finding quiz corresponding to id:
         Quiz quiz = getQuiz(quizId);
@@ -307,6 +448,14 @@ public class UserImpl implements User{
             throw new IOException("An error occurred while writing to the file: " + e.getMessage());
         }
     }
+
+    /**
+     * This method is called automatically when the object is printed, it returns a summary of the user's performance
+     * throughout all quizzes with average statistics over these quizzes, if user has not completed any quizzes, an
+     * IllegalArgumentException is thrown by isValidQuizList
+     * @return - a string summary of the user's performance during every quiz they have completed
+     * @author Adam Patchett-McCrea
+     */
     public String toString(){
         isValidQuizList(this.quizList);
 
@@ -329,16 +478,23 @@ public class UserImpl implements User{
                 + "Average Score: " + averageScore + "\n";
     }
 
+    /**
+     * The constructor method, used to create an object of this class, this is private as it is called through the
+     * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
+     * set all superclass attributes
+     * @param username the new username attribute of the user
+     * @author Adam Patchett-McCrea
+     */
     private UserImpl (String username){
         this.username = username;
     }
 
     public static User getInstance(String username){
-        if(isValidUsername(username)){
-            return new UserImpl(username);
-        }
-        //needed or error thrown, code will never reach this
-        return null;
+        try{
+            if(isValidUsername(username)){
+                return new UserImpl(username);
+            }
+        } catch (IllegalArgumentException e){
+        throw new IllegalArgumentException(e.getMessage());
     }
-
 }
