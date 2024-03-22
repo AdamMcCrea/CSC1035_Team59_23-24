@@ -76,23 +76,29 @@ public class UserImpl implements User{
     }
 
     public void setUsername(String username) {
-        username = username;
+        if(isValidUsername(username)){
+            this.username = username;
+        }
     }
 
     public void setCorrectList(List<Question> correct) {
-        this.correct = correct;
+        if(isValidQuestions(correct))
+            this.correct = correct;
     }
 
     public void setIncorrectList(List<Question> incorrect) {
-        this.incorrect = incorrect;
+        if(isValidQuestions(incorrect))
+            this.incorrect = incorrect;
     }
 
     public void setNotSeenList(List<Question> notSeen) {
-        this.notSeen = notSeen;
+        if(isValidQuestions(notSeen))
+            this.notSeen = notSeen;
     }
 
     public void setQuizList(List<Quiz> quizList) {
-        this.quizList = quizList;
+        if(isValidQuizList(quizList))
+            this.quizList = quizList;
     }
     public Quiz getQuiz(int quizId){
         //error handling for empty quizList
