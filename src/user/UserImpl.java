@@ -113,7 +113,7 @@ public class UserImpl implements User{
         return null;
     }
     public List<Question> combineQuestionLists(){
-        List<Question> combinedList = new ArrayList<>(this.incorrect);
+        List<Question> combinedList = this.incorrect;
         combinedList.addAll(notSeen);
         combinedList.addAll(correct);
         return combinedList;
@@ -159,7 +159,7 @@ public class UserImpl implements User{
         }
     }
     public List<Question> combineRevisionLists(){
-        List<Question> revisionList = new ArrayList<>(this.incorrect);
+        List<Question> revisionList = this.incorrect;
         revisionList.addAll(notSeen);
         return revisionList;
     }
