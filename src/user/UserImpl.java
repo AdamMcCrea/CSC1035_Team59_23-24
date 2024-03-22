@@ -113,10 +113,21 @@ public class UserImpl implements User{
         return null;
     }
     public List<Question> combineQuestionLists(){
-        List<Question> combinedList = this.incorrect;
-        combinedList.addAll(notSeen);
-        combinedList.addAll(correct);
-        return combinedList;
+        //returns empty list if no questions
+        if(notSeen.isEmpty() && incorrect.isEmpty() && correct.isEmpty()){
+            return new ArrayList<>();
+        }
+        else {
+            List<Question> combinedList = this.notSeen;
+            if(this.incorrect != null){
+                combinedList.addAll(incorrect);
+            }
+            if(this.correct != null){
+                combinedList.addAll(correct);
+            }
+            return combinedList;
+        }
+
     }
     public Quiz generateQuiz(List<Question> questionList){
         if(isValidQuestions(questionList)){
@@ -159,9 +170,16 @@ public class UserImpl implements User{
         }
     }
     public List<Question> combineRevisionLists(){
-        List<Question> revisionList = this.incorrect;
-        revisionList.addAll(notSeen);
-        return revisionList;
+        if(notSeen.isEmpty() && incorrect.isEmpty() && correct.isEmpty()){
+            return new ArrayList<>();
+        }
+        else {
+            List<Question> revisionList = this.notSeen;
+            if (this.incorrect != null) {
+                revisionList.addAll(incorrect);
+            }
+            return revisionList;
+        }
     }
     public void setCorrect(Question question){
         if(this.incorrect.contains(question)){
