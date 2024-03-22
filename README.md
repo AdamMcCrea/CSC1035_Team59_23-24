@@ -1,7 +1,6 @@
 # CSC1035_Team59_23-24 
 
-****Update diagram****
-****Add text to Illegal Argument Exceptions****
+
 
 Overview
 ===============
@@ -303,8 +302,10 @@ displays an error message and returns -1 if the user input is not an integer
 - createAccount - allows the user to create a new account in the database
 - printMenu - prints CLI menu for user to input command to
 - main - allows user to select a command and run the respective method from another class to run command
+
 Tests
 -----------------
+
 ![img.png](img/test.diagram.png)
 
 tests for individual methods are contained within the methods of tests classes stored in the 'test' directory
