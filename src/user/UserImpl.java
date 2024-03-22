@@ -37,7 +37,7 @@ public class UserImpl implements User{
     }
 
     public String getUsername() {
-        return Username;
+        return username;
     }
 
     public List<Question> getCorrectList() {
@@ -57,7 +57,7 @@ public class UserImpl implements User{
     }
 
     public void setUsername(String username) {
-        Username = username;
+        username = username;
     }
 
     public void setCorrectList(List<Question> correct) {
