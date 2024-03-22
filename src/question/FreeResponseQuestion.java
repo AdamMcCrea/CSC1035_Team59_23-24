@@ -109,4 +109,13 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
         return response.equalsIgnoreCase(this.answer);
     }
 
+    /**
+     * This method simply returns null, it must be implemented here as it is declared in the Question interface and not
+     * defined in the abstract class, it should not be called
+     * @return null
+     */
+    public String getOptions() {
+        return null;
+    }
+
 }
