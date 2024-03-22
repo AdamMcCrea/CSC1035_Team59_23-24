@@ -280,7 +280,22 @@ public class User implements Serializable {
 
     @Override
     public String toString() {
-        String outcomes = (score >= 50) ? "Pass:" : "Fail";
-        return quizID + TimeTaken + CompletedQuizzes + PassOutcome + scores;
+         float averageTime = 0;
+        int averageScore = 0;
+        int numPasses = 0;
+        for (Quiz quiz : this.quizList){
+            averageTime += quiz.getTimeTaken();
+            averageScore += quiz.getScore();
+            if(quiz.getPassed()){
+                numPasses ++;
+            }
+        }
+        averageTime = averageTime / this.quizList.size();
+        averageScore = averageScore / this.quizList.size();
+
+        return "Average Time Taken per Quiz: " + averageTime + "\n"
+                + "Number of Quizzes Completed: " + this.quizList.size() + "\n"
+                + "Number of Pass Outcomes: " + numPasses + "\n"
+                + "Average Score: " + averageScore + "\n";
     }
 }
