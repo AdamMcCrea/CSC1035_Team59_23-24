@@ -64,7 +64,7 @@ public class QuizImpl implements Quiz, Serializable {
      * @param NId - the id of the new Quiz object
      * @param NQuestionList - the questionList of the new Quiz object
      */
-    private QuizImpl(int NId, List<Question> NQuestionList){
+    public QuizImpl(int NId, List<Question> NQuestionList){
         this.id = NId;
         this.questionList = NQuestionList;
         this.givenList = new String[NQuestionList.size()];
@@ -289,12 +289,13 @@ public class QuizImpl implements Quiz, Serializable {
     /**
      * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
      * an object to do this, hence why it is static
-     * @param NId - the id of the new Quiz object
+     *
+     * @param NId           - the id of the new Quiz object
      * @param NQuestionList - the questionList of the new Quiz object
      * @return - a new Quiz object with attributes set to the parameters if they are valid
      * @throws IllegalArgumentException - if one or more of the parameters is not valid
      */
-    public static Quiz getInstance(int NId, List<Question> NQuestionList){
+    public static quiz.Quiz getInstance(int NId, List<Question> NQuestionList){
         if(isValidId(NId) && isValidQuestionList(NQuestionList)){
             return new QuizImpl(NId, NQuestionList);
         }

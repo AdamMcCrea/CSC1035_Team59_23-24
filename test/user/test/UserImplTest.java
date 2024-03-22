@@ -63,7 +63,7 @@ public class UserImplTest {
     public void testIsValidQuestionEmpty(){
         UserImpl.isValidQuestions(new ArrayList<>());
     }
-
+  
     @Test
     public void testGetUsername(){
         User user = UserImpl.getInstance("Username1");
@@ -206,4 +206,3 @@ public class UserImplTest {
         User user = UserImpl.getInstance("invalidUsername");
     }
 
-}

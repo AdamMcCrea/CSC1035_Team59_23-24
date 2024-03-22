@@ -19,7 +19,7 @@ public class UserImpl implements User{
     List<Question> incorrect = new ArrayList<>();
     List<Question> notSeen = new ArrayList<>();
     List<Quiz> quizList = new ArrayList<>();
-
+  
     /**
      * Applies validation to entered usernames to ensure that they are between 5 and 15 characters,
      * and contain at least 1 lowercase letter, 1 uppercase letter, and 1 number
@@ -120,6 +120,7 @@ public class UserImpl implements User{
     public List<Quiz> getQuizList() {
         return quizList;
     }
+
 
     /**
      * Setter method for username attribute
@@ -488,12 +489,6 @@ public class UserImpl implements User{
         this.username = username;
     }
 
-    /**
-     * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
-     * an object to do this, hence why it is static
-     * @param username - the new username of the user object
-     * @return the created FreeResponseQuestion object if the parameter is valid
-     */
     public static User getInstance(String username){
         try{
             if(isValidUsername(username)){
@@ -502,9 +497,4 @@ public class UserImpl implements User{
         } catch (IllegalArgumentException e){
         throw new IllegalArgumentException(e.getMessage());
     }
-
-        //needed or error thrown, code will never reach this
-        return null;
-    }
-
 }
