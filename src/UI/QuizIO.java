@@ -11,6 +11,7 @@ package UI;
 import QuizRecord.QuizRecord;
 import QuizRecord.QuizRecordManager;
 import user.User;
+import user.UserImpl;
 import question.*;
 import question.Question.Type;
 import quiz.Quiz;
@@ -214,7 +215,7 @@ public class QuizIO {
                 else if (loginCheckString.equals("no")) {
                     username = createAccount(scanner, database);
                     if (!username.equals("return")) {
-                        user = User.addUser(username);
+                        user = UserImpl.getInstance(username);
                         loginCheckBoolean = true;
                     }
                 }
@@ -302,9 +303,17 @@ public class QuizIO {
                                     
                                     newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
                                     database.addQuestion(newQuestion);
-                                    ArrayList<Question> notSeen = user.getNotSeen();
-                                    notSeen.add(newQuestion);
-                                    user.setNotSeen(notSeen);
+                                    List<Question> notSeen;
+                                    if (user.getNotSeenList() != null) {
+                                        notSeen = user.getNotSeenList();
+                                        notSeen.add(newQuestion);
+                                        user.setNotSeenList(notSeen);
+                                    }
+                                    else {
+                                        notSeen = new ArrayList<Question>();
+                                        notSeen.add(newQuestion);
+                                        user.setNotSeenList(notSeen);
+                                    }
                                     addedQuestion = true;
                                 }
                                 else if (questionType.equals("multiple choice")) {
@@ -355,11 +364,14 @@ public class QuizIO {
 
                                             do {
                                                 correctAnswer = stringValidation("Is this option a correct answer?", scanner).toLowerCase();
-                                                if (correctAnswer.equals("yes")) {
+                                                if (correctAnswer.equals("yes") && i < numberOfOptions - 1) {
                                                     int answerInt = 97 + i;
                                                     char answerChar = (char) answerInt;
                                                     String answerString = "" + answerChar;
                                                     answers.add(answerString);
+                                                }
+                                                else if (i == numberOfOptions - 1 && answers.size() == numberOfOptions - 1 && correctAnswer.equals("yes")) {
+                                                    System.out.println("You cannot have all the answers as correct, so this answer will be set to wrong");
                                                 }
                                                 else if (!correctAnswer.equals("no")) {
                                                     System.out.println("Please enter either yes or no");
@@ -383,9 +395,9 @@ public class QuizIO {
 
                                     newQuestion = MultipleChoiceQuestion.getInstance(id, description, options, answers);
                                     database.addQuestion(newQuestion);
-                                    ArrayList<Question> notSeen = user.getNotSeen();
+                                    List<Question> notSeen = user.getNotSeenList();
                                     notSeen.add(newQuestion);
-                                    user.setNotSeen(notSeen);
+                                    user.setNotSeenList(notSeen);
                                     addedQuestion = true;
                                 }
                                 else {
@@ -485,10 +497,14 @@ public class QuizIO {
                                                 FreeResponseQuestion newQuestion = FreeResponseQuestion.getInstance(id, description, answer);
                                                 database.removeQuestion(chosenQuestion);
                                                 database.addQuestion(newQuestion);
-                                                ArrayList<Question> notSeen = user.getNotSeen();
-                                                notSeen.remove(chosenQuestion);
+                                                List<Question> notSeen = user.getNotSeenList();
                                                 notSeen.add(newQuestion);
-                                                user.setNotSeen(notSeen);
+                                                for (int j = 0; j<notSeen.size(); j++) {
+                                                    if (notSeen.get(j).getId() == chosenQuestion) {
+                                                        notSeen.remove(notSeen.get(j));
+                                                    }
+                                                }
+                                                user.setNotSeenList(notSeen);
                                             }
                                             else {
                                                 int id = database.getQuestions().get(database.getQuestions().size() - 1).getId() + 1;
@@ -560,6 +576,15 @@ public class QuizIO {
 
                                                 newQuestion = MultipleChoiceQuestion.getInstance(id, description, options, answers);
                                                 database.addQuestion(newQuestion);
+                                                database.removeQuestion(chosenQuestion);
+                                                List<Question> notSeen = user.getNotSeenList();
+                                                notSeen.add(newQuestion);
+                                                for (int j = 0; j<notSeen.size(); j++) {
+                                                    if (notSeen.get(j).getId() == chosenQuestion) {
+                                                        notSeen.remove(notSeen.get(j));
+                                                    }
+                                                }
+                                                user.setNotSeenList(notSeen);
                                             }
                                         }
                                     }
@@ -583,13 +608,21 @@ public class QuizIO {
                             break;
                         
                         case 5:
-                            user.generateQuiz();
+                            if (user.combineQuestionLists().isEmpty()) {
+                                System.out.println("You currently have no questions set on the system, please add at least 1 question before you start a quiz");
+                                break;
+                            }
+                            user.generateQuiz(user.combineQuestionLists());
                             Quiz newQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newQuiz.takeQuiz();
                             break;
                         
                         case 6:
-                            user.generateRevisionQuiz();
+                            if (user.combineRevisionLists().isEmpty()) {
+                                System.out.println("You currently have no questions that you haven't seen or have answered incorrectly set on the system, please add at least 1 question before you start a quiz");
+                                break;
+                            }
+                            user.generateQuiz(user.combineRevisionLists());
                             Quiz newRevisionQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
                             newRevisionQuiz.takeQuiz();
                             break;
