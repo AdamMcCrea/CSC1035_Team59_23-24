@@ -15,10 +15,10 @@ import java.util.Random;
 
 public class UserImpl implements User{
     String username;
-    List<Question> correct;
-    List<Question> incorrect;
-    List<Question> notSeen;
-    List<Quiz> quizList;
+    List<Question> correct = new ArrayList<>();
+    List<Question> incorrect = new ArrayList<>();
+    List<Question> notSeen = new ArrayList<>();
+    List<Quiz> quizList = new ArrayList<>();
 
     public static boolean isValidUsername(String username){
         if(username.length() < 5 || username.length() > 15){
