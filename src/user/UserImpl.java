@@ -300,6 +300,7 @@ public class UserImpl implements User{
                 }
                 f.write("\nAnswer(s) > " + current.getAnswer());
             }
+            f.close();
 
 
         }catch (IOException e){
