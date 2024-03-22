@@ -134,12 +134,12 @@ public class UserImpl implements User{
 
     /**
      * Setter method for correct attribute
-     * @param correct - Given value to set the correct attribute to
+     * @param correctList - Given value to set the correct attribute to
      * @author Adam Patchett-McCrea
      */
-    public void setCorrectList(List<Question> correct) {
+    public void setCorrectList(List<Question> correctList) {
         if(isValidQuestions(correct))
-            this.correct = correct;
+            this.correct = correctList;
     }
 
     /**
@@ -174,7 +174,7 @@ public class UserImpl implements User{
 
     /**
      * Method to retrieve a quiz from the quiz list by its ID
-     * @param quizID - The ID of the quiz you are trying to retrieve
+     * @param quizId - The ID of the quiz you are trying to retrieve
      * @return - If the quiz exists, it returns the quiz, otherwise it throws an IllegalArgumentException error
      * @author Adam Patchett-McCrea
      */
@@ -322,6 +322,13 @@ public class UserImpl implements User{
             throw new IllegalArgumentException("Question is already incorrect");
         }
     }
+
+    /**
+     * This method checks if any changes have occurred between the Question lists in the DB and user object, this method
+     * then ensures that changes to the DB are enforced on the lists of questions in the user object
+     * @param loadedQuestionList - List of questions from DB
+     * @author Adam Patchett-McCrea
+     */
     public void updateCheck(List<Question> loadedQuestionList){
         List<Question> currentList = new ArrayList<>(this.combineQuestionLists());
         List<Question> storedList = new ArrayList<>(loadedQuestionList);
@@ -357,9 +364,19 @@ public class UserImpl implements User{
         //Adding new Questions in DB to user
         this.notSeen.addAll(differenceList);
     }
+
+    /**
+     * This method simply returns the format of one of the table rows
+     * @return - the format of a row of the table
+     */
     public String giveTableRowFormat(){
         return "| %-5s | %-10s | %5s | %5s |%n";
     }
+
+    /**
+     * This method prints a table to the console, displaying information about each of the quizzes the user has completed
+     * @author Adam Patchett-McCrea
+     */
     public void generateTable(){
         int cols = 4;
         int rows = this.quizList.size();
@@ -381,6 +398,14 @@ public class UserImpl implements User{
         }
         System.out.println("----------------------------------------%n");
     }
+
+    /**
+     * This method is used to generate 2 text files, one of which contains the string representations of all of the
+     * questions in the quiz, the other contains string representations of quizzes with the answers
+     * @param quizId - the id of the quiz that the files will be created for
+     * @throws IOException - if the files could not be generated
+     * @author Adam Patchett-McCrea
+     */
     public void generatePenPaperFiles(int quizId) throws IOException {
         //finding quiz corresponding to id:
         Quiz quiz = getQuiz(quizId);
@@ -422,6 +447,14 @@ public class UserImpl implements User{
             throw new IOException("An error occurred while writing to the file: " + e.getMessage());
         }
     }
+
+    /**
+     * This method is called automatically when the object is printed, it returns a summary of the user's performance
+     * throughout all quizzes with average statistics over these quizzes, if user has not completed any quizzes, an
+     * IllegalArgumentException is thrown by isValidQuizList
+     * @return - a string summary of the user's performance during every quiz they have completed
+     * @author Adam Patchett-McCrea
+     */
     public String toString(){
         isValidQuizList(this.quizList);
 
@@ -444,14 +477,32 @@ public class UserImpl implements User{
                 + "Average Score: " + averageScore + "\n";
     }
 
+    /**
+     * The constructor method, used to create an object of this class, this is private as it is called through the
+     * static getInstance method to enforce validation without creating an object, uses the superclass' setAll method to
+     * set all superclass attributes
+     * @param username the new username attribute of the user
+     * @author Adam Patchett-McCrea
+     */
     private UserImpl (String username){
         this.username = username;
     }
 
+    /**
+     * static method used to validate the inputs to it and create an object if these inputs are valid, without creating
+     * an object to do this, hence why it is static
+     * @param username - the new username of the user object
+     * @return the created FreeResponseQuestion object if the parameter is valid
+     */
     public static User getInstance(String username){
-        if(isValidUsername(username)){
-            return new UserImpl(username);
-        }
+        try{
+            if(isValidUsername(username)){
+                return new UserImpl(username);
+            }
+        } catch (IllegalArgumentException e){
+        throw new IllegalArgumentException(e.getMessage());
+    }
+
         //needed or error thrown, code will never reach this
         return null;
     }

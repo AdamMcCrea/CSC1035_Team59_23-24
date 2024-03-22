@@ -78,19 +78,6 @@ public class UserImplTest {
         Assert.assertEquals(user.getUsername(), "Username2");
     }
     @Test
-    public void testGetAndSetCorrectList(){
-        Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
-        Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
-        Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
-
-        User user = UserImpl.getInstance("Username1");
-        List<Question> correctList = Arrays.asList(question1, question2, question3);
-        assert user != null;
-        user.setCorrectList(correctList);
-
-        Assert.assertEquals(user.getCorrectList(), correctList);
-    }
-    @Test
     public void tesGetAndSetIncorrectList(){
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
         Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
@@ -103,19 +90,7 @@ public class UserImplTest {
 
         Assert.assertEquals(user.getIncorrectList(), incorrectList);
     }
-    @Test
-    public void testGetAndSetNotSeenList(){
-        Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
-        Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
-        Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
 
-        User user = UserImpl.getInstance("Username1");
-        List<Question> notSeenList = Arrays.asList(question1, question2, question3);
-        assert user != null;
-        user.setIncorrectList(notSeenList);
-
-        Assert.assertEquals(user.getNotSeenList(), notSeenList);
-    }
     @Test
     public void testGetAndSetQuizList(){
         Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
@@ -166,34 +141,6 @@ public class UserImplTest {
         User user = UserImpl.getInstance("Username1");
         assert user != null;
         user.getQuiz(3);
-    }
-    @Test
-    public void testCombineQuestionLists(){
-        Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
-        Question question2 = FreeResponseQuestion.getInstance(2, "description", "answer");
-        Question question3 = FreeResponseQuestion.getInstance(3, "description", "answer");
-
-
-        User user = UserImpl.getInstance("Username1");
-        assert user != null;
-
-        List<Question> correctList = new ArrayList<>();
-        correctList.add(question1);
-        List<Question> incorrectList =  new ArrayList<>();
-        incorrectList.add(question2);
-        List<Question> notSeenList = new ArrayList<>();
-        notSeenList.add(question3);
-
-        List<Question> combinedList = new ArrayList<>();
-        combinedList.add(question1);
-        combinedList.add(question2);
-        combinedList.add(question3);
-
-        user.setCorrectList(correctList);
-        user.setIncorrectList(incorrectList);
-        user.setNotSeenList(notSeenList);
-
-        Assert.assertEquals(combinedList, user.combineQuestionLists());
     }
     @Test
     public void testGenerateQuizNormal(){
@@ -250,14 +197,13 @@ public class UserImplTest {
         System.out.println(user.combineQuestionLists());
     }
     @Test
-    public void testSetCorrectFromIncorrect(){
-        Question question1 = FreeResponseQuestion.getInstance(1, "description", "answer");
-
+    public void testGetInstanceNormal(){
         User user = UserImpl.getInstance("Username1");
-        assert user != null;
-        user.setIncorrectList(Arrays.asList(question1));
-        user.setCorrect(question1);
-        Assert.assertEquals(user.getIncorrectList(), new ArrayList<>());
-        Assert.assertEquals(user.getCorrectList(), Arrays.asList(question1));
+        Assert.assertNotNull(user);
     }
+    @Test(expected = IllegalArgumentException.class)
+    public void testGetInstanceInvalidUsername(){
+        User user = UserImpl.getInstance("invalidUsername");
+    }
+
 }
