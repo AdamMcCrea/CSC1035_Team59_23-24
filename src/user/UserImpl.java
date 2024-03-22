@@ -13,16 +13,21 @@ import java.util.List;
 import java.util.Random;
 
 public class UserImpl implements User{
-    String Username;
+    String username;
     List<Question> correct;
     List<Question> incorrect;
     List<Question> notSeen;
     List<Quiz> quizList;
 
-    public static void isValidQuizList(List<Quiz> quizList){
+    public static boolean isValidUsername(){
+        //validates username
+        return true;
+    }
+    public static boolean isValidQuizList(List<Quiz> quizList){
         if(!(quizList.isEmpty())){
             throw new IllegalArgumentException("Quiz list is empty");
         }
+        return true;
     }
     public static boolean isValidCombinedQuestions(List<Question> questionList){
         if(!(questionList.isEmpty())){
@@ -32,7 +37,7 @@ public class UserImpl implements User{
     }
 
     public String getUsername() {
-        return Username;
+        return username;
     }
 
     public List<Question> getCorrectList() {
@@ -52,7 +57,7 @@ public class UserImpl implements User{
     }
 
     public void setUsername(String username) {
-        Username = username;
+        username = username;
     }
 
     public void setCorrectList(List<Question> correct) {
@@ -282,5 +287,16 @@ public class UserImpl implements User{
                 + "Average Score: " + averageScore + "\n";
     }
 
+    private UserImpl (String username){
+        this.username = username;
+    }
+
+    public static User getInstance(String username){
+        if(isValidUsername()){
+            return new UserImpl(username);
+        }
+        //needed or error thrown, code will never reach this
+        return null;
+    }
 
 }
