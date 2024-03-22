@@ -8,7 +8,7 @@ import java.util.Objects;
  * This subclass is used to create FreeResponse Question objects which are directly answered by the user, it inherits
  * the attributes and methods in the AbstractQuestion class to create a specialised type of question, this class is also
  * serializable, so it can be stored
- * @author Adam Patchett-McCRea
+ * @author Adam Patchett-McCrea
  */
 public class FreeResponseQuestion extends AbstractQuestion implements Serializable {
 
@@ -42,9 +42,14 @@ public class FreeResponseQuestion extends AbstractQuestion implements Serializab
      * Used to return the value of the answer attribute, overrides the other getAnswer method
      * @return - the answer attribute of the object
      */
-    @Override
     public String getAnswer() {
         return answer;
+    }
+
+
+    public String getOptions() {
+        //no options to return, this method will never be called for FreeResponseQuestion
+        return null;
     }
 
     /**

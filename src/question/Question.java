@@ -66,6 +66,12 @@ public interface Question {
      * @return - the answer attribute of the object
      */
     String getAnswer();
+
+    /**
+     * Used to return the value of the options attribute if the question is multiple choice
+     * @return - the options attribute of the Multiple Choice Question
+     */
+    String getOptions();
     /**
      * Checks if an inputted answer is correct by comparing it with the answer attribute of the Question (or checking if contained within a list of answers),
      * this method ignores cases as to be more usable

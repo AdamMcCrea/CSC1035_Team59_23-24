@@ -3,6 +3,7 @@ package user;
 import question.Question;
 import quiz.Quiz;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface User {
@@ -22,8 +23,8 @@ public interface User {
     List<Question> combineQuestionLists();
     void setCorrect(Question question);
     void setIncorrect(Question question);
-    void updateCheck();
+    void updateCheck(List<Question> loadedQuestionList);
     void generateTable();
-    void generatePenPaperFiles(int quizId);
+    void generatePenPaperFiles(int quizId) throws IOException;
     String toString();
 }

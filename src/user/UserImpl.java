@@ -1,13 +1,14 @@
 package user;
 
-import QuizRecord.QuizRecordManager;
 import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -18,11 +19,10 @@ public class UserImpl implements User{
     List<Question> notSeen;
     List<Quiz> quizList;
 
-    public static boolean isValidQuizList(List<Quiz> quizList){
+    public static void isValidQuizList(List<Quiz> quizList){
         if(!(quizList.isEmpty())){
             throw new IllegalArgumentException("Quiz list is empty");
         }
-        return true;
     }
     public static boolean isValidCombinedQuestions(List<Question> questionList){
         if(!(questionList.isEmpty())){
@@ -224,10 +224,45 @@ public class UserImpl implements User{
         }
         System.out.println("----------------------------------------%n");
     }
-    public void generatePenPaperFiles(int quizId){
+    public void generatePenPaperFiles(int quizId) throws IOException {
+        //finding quiz corresponding to id:
+        Quiz quiz = getQuiz(quizId);
 
+        File penPaperQuestions = new File("pen paper files/questions.txt");
+        File penPaperAnswers = new File("pen paper files/answers.txt");
+        try{
+
+            FileWriter fileWriter = new FileWriter(penPaperQuestions);
+            BufferedWriter f = new BufferedWriter(fileWriter);
+
+            //writing questions:
+            for(int i = 1; i <= quiz.getQuestionList().size(); i++){
+                Question current = quiz.getQuestionList().get(i);
+                f.write(i + ". " + current + "\n");
+                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                    f.write(current.getOptions());
+                }
+                f.write("\n");
+            }
+
+            //writing answers:
+            for (int i = 1; i <= quiz.getQuestionList().size(); i++){
+                Question current = quiz.getQuestionList().get(i);
+                f.write(i + ". " + current + "\n");
+                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                    f.write(current.getOptions());
+                }
+                f.write("\nAnswer(s) > " + current.getAnswer());
+            }
+
+
+        }catch (IOException e){
+            throw new IOException("An error occurred while writing to the file: " + e.getMessage());
+        }
     }
     public String toString(){
+        isValidQuizList(this.quizList);
+
         float averageTime = 0;
         int averageScore = 0;
         int numPasses = 0;
