@@ -10,6 +10,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 public class UserImpl implements User{
@@ -19,8 +20,26 @@ public class UserImpl implements User{
     List<Question> notSeen;
     List<Quiz> quizList;
 
-    public static boolean isValidUsername(){
-        //validates username
+    public static boolean isValidUsername(String username){
+        if(username.length() < 5 || username.length() > 15){
+            throw new IllegalArgumentException("username is too big");
+        }
+        boolean oneLowerCase = false;
+        boolean oneUpperCase = false;
+        boolean oneNum = false;
+        for(char c : username.toCharArray()){
+            if(c>= 65 && c <= 90){
+                oneUpperCase = true;
+            } else if (c >= 97 && c <= 122) {
+                oneLowerCase = true;
+            } else if (c >= 48 && c <= 57) {
+                oneNum = true;
+            }
+        }
+        if(!(oneNum || oneLowerCase || oneUpperCase)){
+            throw new IllegalArgumentException("username must contain at least 1 lower case letter, 1 upper case letter " +
+                    "and 1 number");
+        }
         return true;
     }
     public static boolean isValidQuizList(List<Quiz> quizList){
@@ -99,7 +118,7 @@ public class UserImpl implements User{
         combinedList.addAll(correct);
         return combinedList;
     }
-    public Quiz generateQuiz(int NId, List<Question> questionList){
+    public Quiz generateQuiz(List<Question> questionList){
         if(isValidCombinedQuestions(questionList)){
             Random r = new Random();
             int length = 0;
@@ -131,7 +150,7 @@ public class UserImpl implements User{
             }while (x < length);
 
             //adding new quiz to quizList
-            Quiz quiz = QuizImpl.getInstance(NId, chosenQuestions);
+            Quiz quiz = QuizImpl.getInstance(this.quizList.size() + 1, chosenQuestions);
             this.quizList.add(quiz);
             return quiz;
         }
@@ -292,7 +311,7 @@ public class UserImpl implements User{
     }
 
     public static User getInstance(String username){
-        if(isValidUsername()){
+        if(isValidUsername(username)){
             return new UserImpl(username);
         }
         //needed or error thrown, code will never reach this

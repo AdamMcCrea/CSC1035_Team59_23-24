@@ -18,7 +18,7 @@ public interface User {
     void setNotSeenList(List<Question> notSeenList);
     void setQuizList(List<Quiz> quizList);
     Quiz getQuiz(int quizId);
-    Quiz generateQuiz(int Nid, List<Question> questionList);
+    Quiz generateQuiz(List<Question> questionList);
     List<Question> combineRevisionLists();
     List<Question> combineQuestionLists();
     void setCorrect(Question question);
