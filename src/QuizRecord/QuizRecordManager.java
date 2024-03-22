@@ -24,8 +24,8 @@ public class QuizRecordManager implements QuizRecord {
     private static QuizRecordManager quizRecordInstance;
 
     // Constants for object file paths ---------
-    private static final String QUESTIONS_FILE = "questions.ser";
-    private static final String USERS_FILE = "users.ser";
+    private static final String QUESTIONS_FILE = "database/questions.ser";
+    private static final String USERS_FILE = "database/users.ser";
 
     // Object lists
     private List<User> users;

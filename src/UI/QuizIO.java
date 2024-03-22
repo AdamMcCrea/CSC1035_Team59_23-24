@@ -157,7 +157,7 @@ public class QuizIO {
      */
     public static void printMenu() {
         System.out.println("Please select an option from the following:\n");
-        System.out.println("1: Add a quesiton to the database");
+        System.out.println("1: Add a question to the database");
         System.out.println("2: Remove a question from the database");
         System.out.println("3: Modify a question in the database");
         System.out.println("4: List all current questions\n");
@@ -165,14 +165,14 @@ public class QuizIO {
         System.out.println("6: Generate and start a revision quiz\n");
         System.out.println("7: Give a summary of your performance on all previous quizzes");
         System.out.println("8: View your summary table");
-        System.out.println("9: Give a detailed summary of your performace on a previous quiz");
+        System.out.println("9: Give a detailed summary of your performance on a previous quiz");
         System.out.println("10: Generate a pen and paper version of a previous quiz\n");
         System.out.println("0: Exit\n");
     }
 
     /**
      * Allows user to select a command and run the respective method from another class to run command Tests
-     * @param args
+
      * @author - Jake Stephenson
      */
     public static void main(String[] args) {

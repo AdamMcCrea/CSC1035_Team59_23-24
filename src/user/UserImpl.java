@@ -4,16 +4,13 @@ import question.Question;
 import quiz.Quiz;
 import quiz.QuizImpl;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-public class UserImpl implements User {
+public class UserImpl implements User, Serializable {
     String username;
     List<Question> correct = new ArrayList<>();
     List<Question> incorrect = new ArrayList<>();
