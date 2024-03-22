@@ -64,4 +64,6 @@ public class UserImplTest {
     public void testIsValidQuestionEmpty(){
         UserImpl.isValidQuestions(new ArrayList<>());
     }
+
+
 }

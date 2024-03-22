@@ -281,7 +281,7 @@ public class UserImpl implements User{
             for(int i = 1; i <= quiz.getQuestionList().size(); i++){
                 Question current = quiz.getQuestionList().get(i - 1);
                 f.write(i + ". " + current + "\n");
-                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                if(quiz.getQuestionList().get(i - 1).getType() == Question.Type.MULTIPLECHOICE){
                     f.write(current.getOptions());
                 }
                 f.write("\n");
@@ -293,9 +293,9 @@ public class UserImpl implements User{
 
             //writing answers:
             for (int i = 1; i <= quiz.getQuestionList().size(); i++){
-                Question current = quiz.getQuestionList().get(i);
+                Question current = quiz.getQuestionList().get(i - 1);
                 f.write(i + ". " + current + "\n");
-                if(quiz.getQuestionList().get(i).getType() == Question.Type.MULTIPLECHOICE){
+                if(quiz.getQuestionList().get(i - 1).getType() == Question.Type.MULTIPLECHOICE){
                     f.write(current.getOptions());
                 }
                 f.write("\nAnswer(s) > " + current.getAnswer());
