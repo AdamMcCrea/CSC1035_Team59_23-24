@@ -280,13 +280,23 @@ public class QuizIO {
                                     Boolean existingQuestion = false;
                                     while (true) {
                                         do {
-                                            description = stringValidation("What is the description of the question?", scanner);
-                                        } 
+                                            try {
+                                                description = stringValidation("What is the description of the question?", scanner);
+                                            }catch (IllegalArgumentException e){
+                                                System.out.println(e.getMessage());
+                                                description = "";
+                                            }
+                                        }
                                         while (description.equals(""));
 
                                         do {
-                                            answer = stringValidation("What is the answer to the question?", scanner);
-                                        } 
+                                            try {
+                                                answer = stringValidation("What is the answer to the question?", scanner);
+                                            }catch (IllegalArgumentException e){
+                                                System.out.println(e.getMessage());
+                                                answer = "";
+                                            }
+                                        }
                                         while (answer.equals(""));
 
                                         for (int i=0; i<database.getQuestions().size(); i++) {
@@ -622,8 +632,7 @@ public class QuizIO {
                                 System.out.println("You currently have no questions that you haven't seen or have answered incorrectly set on the system, please add at least 1 question before you start a quiz");
                                 break;
                             }
-                            user.generateQuiz(user.combineRevisionLists());
-                            Quiz newRevisionQuiz = user.getQuizList().get(user.getQuizList().size() - 1);
+                            Quiz newRevisionQuiz = user.generateQuiz(user.combineRevisionLists());
                             newRevisionQuiz.takeQuiz();
                             break;
                         
